@@ -908,7 +908,7 @@
 
   /* --- duo 카드 (실제 유튜브 썸네일) --- */
   .duo{padding:64px 0 68px;}
-  .duo-grid{width:min(1240px,calc(100% - 40px));grid-template-columns:1fr 1fr;gap:22px;align-items:stretch;}
+  .duo-grid{width:min(1760px,calc(100% - 48px));grid-template-columns:1fr 1fr;gap:22px;align-items:stretch;}
   .duo-card{display:flex;flex-direction:column;min-height:0;padding:26px 26px 24px;border-radius:16px;overflow:hidden;transform:none;}
   .duo-card:hover{transform:none;box-shadow:0 10px 26px rgba(0,0,0,.16);}
   .duo-dawn{background:linear-gradient(160deg,#0b2b55 0%,#123f78 55%,#1e5c9a 100%);color:#fff;}
@@ -947,7 +947,7 @@
   .duo-yt .th-d{color:#0b8a54;}
   .duo-note{margin-top:12px;font-size:14px;color:#c9d9ef;line-height:1.55;}
   .duo-yt .duo-note{color:#5a6b82;}
-  .snsban{margin:24px auto 0;width:min(1240px,calc(100% - 40px));display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.9fr);gap:22px;align-items:center;background:#fff;border:1px solid #dfe4e8;border-radius:16px;padding:16px;}
+  .snsban{margin:24px auto 0;width:min(1760px,calc(100% - 48px));display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.9fr);gap:22px;align-items:center;background:#fff;border:1px solid #dfe4e8;border-radius:16px;padding:16px;}
   .snsban-img{position:relative;display:block;border-radius:10px;overflow:hidden;}
   .snsban-img img{width:100%;height:auto;display:block;}
   /* 2026-12-26 — QR 다섯 장을 각각 누를 수 있게(카드 한 장 크기 그대로 투명 링크), hover/누름 → 그 카드만 오렌지로 */
@@ -971,7 +971,7 @@
   .jubo-btn{font-size:15px;padding:11px 22px;}
   .jubo-btn.primary{background:var(--green);border-color:var(--green);color:#fff;}
   .jubo-btn.primary:hover{background:#078a44;}
-  .jubo-preview{display:block;max-width:980px;margin:0 auto;text-decoration:none;color:inherit;}
+  .jubo-preview{display:block;max-width:min(1400px,100%);margin:0 auto;text-decoration:none;color:inherit;}
   .sp-fit{position:relative;width:100%;overflow:hidden;border-radius:4px;}
   .sp-fit .sp{position:absolute;left:0;top:0;transform-origin:top left;}
   .jubo-preview-cap{display:block;text-align:center;margin-top:14px;font-size:14.5px;color:#6d7785;}
@@ -1010,8 +1010,10 @@
   .th-mini:hover{transform:translateY(-4px);border-color:rgba(255,215,122,.7);box-shadow:0 16px 32px rgba(0,0,0,.5);}
   .th-mini:hover img{transform:scale(1.05);}
   .th-ch{position:absolute;left:10px;bottom:10px;padding:4px 11px;border-radius:14px;background:rgba(6,12,24,.8);border:1px solid rgba(255,215,122,.55);color:#ffd77a;font-size:12.5px;font-weight:800;letter-spacing:.02em;line-height:1.25;}
-  .th-btns{display:flex;flex-direction:column;gap:10px;margin-top:0;}
-  .th-btns a{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:24px;padding:13px 20px;font-size:15.5px;font-weight:800;letter-spacing:-.2px;border:1px solid rgba(255,255,255,.4);color:#fff;}
+  .th-btns{display:flex;flex-direction:row;gap:10px;margin-top:0;flex:0 0 auto;align-items:center;}
+  .th-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;}
+  .th-title{min-width:0;}
+  .th-btns a{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:24px;padding:12px 24px;font-size:15.5px;font-weight:800;letter-spacing:-.2px;border:1px solid rgba(255,255,255,.4);color:#fff;white-space:nowrap;}
   .th-btns a:hover{border-color:#fff;background:rgba(255,255,255,.1);}
   .th-btns a.gold{background:linear-gradient(180deg,#FBE7AE 0%,#ECC970 42%,#D2A63C 100%);color:#1a1406;border-color:transparent;}
   .th-btns a.gold:hover{filter:brightness(1.04);background:linear-gradient(180deg,#FBE7AE 0%,#ECC970 42%,#D2A63C 100%);}
@@ -1060,6 +1062,8 @@
     .books-arrow.next{right:-10px;}
     .toonhome{padding:40px 0 46px;}
     .th-grid{grid-template-columns:1fr;gap:20px;}
+    .th-top{flex-direction:column;gap:14px;}
+    .th-btns{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;width:100%;}
     .th-left{width:100%;max-width:270px;margin:0 auto;}
     .th-body h2{font-size:38px;}
     .th-lead{font-size:15.5px;}
@@ -1788,15 +1792,19 @@
     <div class="th-grid">
       <div class="th-left">
         <a class="th-poster" href="toon.html"><img src="assets/toon/toon-main.jpg" alt="빛을 삼킨 소년 메인 포스터 — 2026 성탄 선물, GV청소년선교회 장편 웹툰"></a>
-        <div class="th-btns">
-          <a class="gold" href="https://aichurchsystem.github.io/Church/webtoon/app/" target="_blank" rel="noopener">웹툰 보러 가기 ↗</a>
-          <a href="toon.html">작품 소개 · 장별 포스터 →</a>
-        </div>
       </div>
       <div class="th-body">
-        <p class="th-k">GV청소년선교회 장편 웹툰 · 2026 성탄 선물</p>
-        <h2>빛을 <b>삼킨</b> 소년</h2>
-        <p class="th-en">THE BOY WHO SWALLOWED THE LIGHT</p>
+        <div class="th-top">
+          <div class="th-title">
+            <p class="th-k">GV청소년선교회 장편 기독교 웹툰 · 2026 성탄 선물</p>
+            <h2>빛을 <b>삼킨</b> 소년</h2>
+            <p class="th-en">THE BOY WHO SWALLOWED THE LIGHT</p>
+          </div>
+          <div class="th-btns">
+            <a class="gold" href="https://aichurchsystem.github.io/Church/webtoon/app/" target="_blank" rel="noopener">웹툰 보러 가기 ↗</a>
+            <a href="toon.html">작품 소개 · 장별 포스터 →</a>
+          </div>
+        </div>
         <p class="th-lead">어둠이 세상을 삼키려 할 때, 한 소년이 빛을 향해 걸어갑니다. 박재용 목사가 쓴 청소년 신앙 성장 판타지 소설을 <b>세로 스크롤 웹툰</b>으로 담았습니다. <b>182화 전편 완결</b> — 지금 바로 보실 수 있습니다.</p>
         <div class="th-minis">
           <a class="th-mini" href="toon.html#chapters"><img src="assets/toon/toon-ep1.jpg" alt="빛을 삼킨 소년 1장 포스터"><span class="th-ch">1장</span></a>
