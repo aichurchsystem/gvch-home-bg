@@ -30,6 +30,8 @@ h1,h2,h3,h4,p,blockquote,dl,dd,figure{margin:0;}
 .sh-nav ul{display:flex;justify-content:center;align-items:center;gap:34px;height:52px;padding:0 16px;}
 .sh-nav a{font-size:16px;font-weight:700;color:#2b2b2b;letter-spacing:-.4px;display:flex;align-items:center;height:52px;position:relative;white-space:nowrap;}
 .sh-nav a:hover,.sh-nav a.on{color:var(--green);}
+.sh-nav a.adm-link{color:#1b7f86;}
+.sh-nav a.adm-link:hover{color:var(--green);}
 .sh-nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--green);}
 
 /* ---------- page hero ---------- */

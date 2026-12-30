@@ -234,3 +234,26 @@
 .adm-echo{margin-top:10px;font-size:19px;font-weight:800;color:#17384d;letter-spacing:.04em;min-height:1.2em;word-break:break-all;}
 .adm-key{color:#0d2433 !important;background:#fff !important;-webkit-text-fill-color:#0d2433;caret-color:#1b6f7d;}
 :root{color-scheme:light;}
+
+/* ---------- 공통 게시판 (2026-12-30 · 4개 자료실 번호·제목·날짜 통일) ---------- */
+.bd-toolbar{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap;}
+.bd-search{flex:1;min-width:180px;border:1px solid #c8d5d8;border-radius:12px;padding:11px 14px;font-size:15px;font-family:inherit;color:#17384d;background:#fff;}
+.bd-search:focus{outline:2px solid #2b86b9;outline-offset:1px;border-color:#2b86b9;}
+.bd-table{border:1px solid #dbe5e2;border-radius:16px;background:#fff;overflow:auto;max-height:calc(100vh - 240px);min-height:120px;}
+.bd-thead,.bd-row{display:grid;grid-template-columns:76px minmax(0,1fr) 118px;align-items:center;gap:6px;width:100%;padding:11px 16px;text-align:left;}
+.bd-thead{position:sticky;top:0;z-index:1;background:#f4f8f8;border-bottom:1px solid #dbe5e2;font-size:13px;font-weight:800;color:#5b6a72;letter-spacing:.02em;}
+.bd-row{border:0;border-bottom:1px solid #eef3f2;background:#fff;font-family:inherit;cursor:pointer;color:#1c2b33;}
+.bd-row:last-child{border-bottom:0;}
+.bd-row:hover{background:#f2f8f8;}
+.bd-row.on{background:#e8f3f6;}
+.bd-no{font-size:13.5px;color:#7b8b93;font-variant-numeric:tabular-nums;text-align:center;}
+.bd-title{font-size:15.5px;font-weight:700;letter-spacing:-.2px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.bd-date{font-size:13.5px;color:#5b6a72;text-align:right;font-variant-numeric:tabular-nums;}
+.bd-empty{margin:0;padding:26px 16px;text-align:center;color:#7b8b93;font-size:14.5px;}
+.bd-detail{margin-top:16px;}
+.adm-user{display:inline-flex;align-items:center;gap:6px;}
+@media (max-width:640px){
+  .bd-thead,.bd-row{grid-template-columns:52px minmax(0,1fr) 92px;padding:10px 10px;}
+  .bd-title{font-size:14.5px;}
+  .bd-date{font-size:12.5px;}
+}
