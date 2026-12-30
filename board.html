@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css">
 <link rel="stylesheet" href="assets/sub.css?v=20261230e">
-<link rel="stylesheet" href="assets/admin.css?v=20261230e">
+<link rel="stylesheet" href="assets/admin.css?v=20261230f">
 </head>
 <body class="adm-page">
 
@@ -94,27 +94,41 @@
 
     <!-- 주일 헌금 내역 -->
     <section class="adm-panel" id="btabOffer" role="tabpanel" aria-labelledby="btabOfferBtn">
-      <div class="bd-toolbar">
-        <input class="bd-search" id="bOfferSearch" type="search" placeholder="날짜 · 제목으로 찾기" aria-label="주일 헌금 내역 검색">
-        <button type="button" class="adm-btn" id="bOfferNew">+ 새 헌금 내역 올리기</button>
-      </div>
-      <div class="bd-table" id="bOfferList" aria-label="주일 헌금 내역 목록"></div>
-      <div class="bd-detail" id="bOfferDetail" aria-live="polite"></div>
-      <section class="nw-card" id="bOfferCard" hidden aria-label="새 헌금 내역 올리기">
-        <div class="nw-head"><h3>새 헌금 내역 올리기</h3><span>여기서 저장한 헌금 내역은 <b>이 브라우저에만</b> 임시로 남습니다. 금액은 적지 않고 구분과 성명만 적습니다.</span></div>
-        <div class="nw-grid nw-two">
-          <label>주일 날짜<input type="date" id="bOfferDate"></label>
+      <section class="bd-lock" id="bOfferLock" aria-label="주일 헌금 내역 암호">
+        <span class="adm-lock" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V7.6a4 4 0 018 0v2.9"/><circle cx="12" cy="15.4" r="1.4" fill="currentColor" stroke="none"/><path d="M12 16.6v2"/></svg>
+        </span>
+        <h3>주일 헌금 내역</h3>
+        <p class="bd-lock-lead">주일 헌금 내역은 <b>자료실 암호</b>로 잠겨 있습니다. 암호를 넣으시면 바로 보입니다.</p>
+        <div class="bd-lock-form">
+          <input class="bd-search" id="bOfferPass" type="password" autocomplete="off" placeholder="자료실 암호" aria-label="자료실 암호">
+          <button type="button" class="adm-btn" id="bOfferPassGo">열기</button>
         </div>
-        <label class="nw-full">헌금 구분 · 성명 <span>한 줄에 「구분: 이름, 이름」</span>
-          <textarea id="bOfferText" rows="8" placeholder="주일헌금: 박재용, 전자옥, 김성미&#10;십일조: 박재용(전자옥)&#10;감사헌금: 박재용"></textarea>
-        </label>
-        <div class="nw-actions">
-          <button type="button" class="adm-btn" id="bOfferSave">임시 저장</button>
-          <button type="button" class="adm-btn line" id="bOfferCancel">닫기</button>
-        </div>
-        <p class="adm-err" id="bOfferErr" role="alert"></p>
+        <p class="adm-err" id="bOfferPassErr" role="alert"></p>
       </section>
-      <p class="adm-cap" id="bOfferCap"></p>
+      <div id="bOfferBody" hidden>
+        <div class="bd-toolbar">
+          <input class="bd-search" id="bOfferSearch" type="search" placeholder="날짜 · 제목으로 찾기" aria-label="주일 헌금 내역 검색">
+          <button type="button" class="adm-btn" id="bOfferNew">+ 새 헌금 내역 올리기</button>
+        </div>
+        <div class="bd-table" id="bOfferList" aria-label="주일 헌금 내역 목록"></div>
+        <div class="bd-detail" id="bOfferDetail" aria-live="polite"></div>
+        <section class="nw-card" id="bOfferCard" hidden aria-label="새 헌금 내역 올리기">
+          <div class="nw-head"><h3>새 헌금 내역 올리기</h3><span>여기서 저장한 헌금 내역은 <b>이 브라우저에만</b> 임시로 남습니다. 금액은 적지 않고 구분과 성명만 적습니다.</span></div>
+          <div class="nw-grid nw-two">
+            <label>주일 날짜<input type="date" id="bOfferDate"></label>
+          </div>
+          <label class="nw-full">헌금 구분 · 성명 <span>한 줄에 「구분: 이름, 이름」</span>
+            <textarea id="bOfferText" rows="8" placeholder="주일헌금: 박재용, 전자옥, 김성미&#10;십일조: 박재용(전자옥)&#10;감사헌금: 박재용"></textarea>
+          </label>
+          <div class="nw-actions">
+            <button type="button" class="adm-btn" id="bOfferSave">임시 저장</button>
+            <button type="button" class="adm-btn line" id="bOfferCancel">닫기</button>
+          </div>
+          <p class="adm-err" id="bOfferErr" role="alert"></p>
+        </section>
+        <p class="adm-cap" id="bOfferCap"></p>
+      </div>
     </section>
 
     <!-- 재정보고 자료실 -->
@@ -178,8 +192,9 @@
   var DRAFT = {
     jubo: 'gvch_board_jubo_v1', offer: 'gvch_board_offer_v1', fin: 'gvch_board_fin_v1', month: 'gvch_board_month_v1'
   };
+  var OFFER_SS_KEY = 'gvch_board_offer_pass_v1';   /* 주일 헌금 내역 — 이 탭에서 연 자료실 암호(성공한 뒤에만) */
   var dataLoaded = false;
-  var state = { sess: null, issues: [], imgs: {}, days: [], year: 'all', q: '', week: '', ofQ: '', ofDate: '', finQ: '', finSel: '', monthQ: '', monthSel: '', tab: 'jubo', serverOffer: false };
+  var state = { sess: null, issues: [], imgs: {}, days: [], year: 'all', q: '', week: '', ofQ: '', ofDate: '', finQ: '', finSel: '', monthQ: '', monthSel: '', tab: 'jubo', serverOffer: false, serverDays: [], encDays: [], offerUnlocked: false };
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function md(s){ return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
@@ -298,6 +313,37 @@
   }
 
   /* ---------------- 주일 헌금 내역 ---------------- */
+  /* 암호문(admin-data/board-offering-enc.js · window.BOARD_OFFERING_ENC)을 자료실 암호로 연다.
+     AES-256-GCM · PBKDF2-SHA256(200000회). 암호 정규화는 관리자 페이지와 같다(공백 제거 + 소문자). */
+  function b64d(b){
+    var bin = atob(b), out = new Uint8Array(bin.length);
+    for(var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function normPass(v){ return String(v || '').replace(/\s+/g, '').toLowerCase(); }
+  function decryptBoardOffering(pass){
+    var e = window.BOARD_OFFERING_ENC;
+    if(!e) return Promise.reject(new Error('헌금 자료(admin-data/board-offering-enc.js)를 찾지 못했습니다.'));
+    if(!(window.crypto && crypto.subtle)) return Promise.reject(new Error('이 브라우저에서는 헌금 내역을 열 수 없습니다. https 주소로 열어 주세요.'));
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey'])
+      .then(function(km){ return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64d(e.salt), iterations: e.iter, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']); })
+      .then(function(key){ return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(e.iv) }, key, b64d(e.ct)); })
+      .then(function(pt){ return JSON.parse(new TextDecoder().decode(pt)); });
+  }
+  function showOfferLock(on){ $('#bOfferLock').hidden = !on; $('#bOfferBody').hidden = on; }
+  function unlockOffer(pass){
+    var p = window.BOARD_OFFERING_ENC ? Promise.resolve() : loadScript('admin-data/board-offering-enc.js');
+    return p.then(function(){ return decryptBoardOffering(pass); }).then(function(pt){
+      state.encDays = (pt && pt.days) || [];
+      state.offerUnlocked = true;
+      try{ sessionStorage.setItem(OFFER_SS_KEY, pass); }catch(e){}
+      $('#bOfferPassErr').textContent = '';
+      showOfferLock(false);
+      mergeOffer();
+      return state.encDays.length;
+    });
+  }
   function ofLabel(d){ return d.label || d.date; }
   function nameTokens(names){
     var out = [];
@@ -319,7 +365,7 @@
     var arr = days.filter(function(d){ return !q || (ofLabel(d) + ' ' + d.date + ' 주일 헌금').toLowerCase().indexOf(q) >= 0; });
     var rows = arr.map(function(d){ return { k: d.date, num: days.length - days.indexOf(d), title: ofLabel(d) + ' 주일 헌금', date: fmtDot(d.date), tag: d._draft ? '임시' : '', tagCls: d._draft ? 'draft' : '' }; });
     boardRows('#bOfferList', rows, state.ofDate);
-    $('#bOfferCap').textContent = days.length ? ('모두 ' + days.length + '주' + (state.serverOffer ? ' · 서버 헌금 내역' : ' · 이 브라우저에 저장된 내역')) : '';
+    $('#bOfferCap').textContent = days.length ? ('모두 ' + days.length + '주 · ' + ofLabel(days[days.length - 1]) + ' ~ ' + ofLabel(days[0])) : '';
     renderOfferDetail();
   }
   function renderOfferDetail(){
@@ -327,7 +373,7 @@
     for(var i = 0; i < state.days.length; i++) if(state.days[i].date === state.ofDate) d = state.days[i];
     if(!d) d = state.days[0];
     var box = $('#bOfferDetail');
-    if(!d){ box.innerHTML = '<p class="jlist-empty">헌금 내역이 없습니다.' + (state.serverOffer ? '' : ' 서버의 주일 헌금 내역은 관리자 승인 뒤 표시됩니다.') + '</p>'; return; }
+    if(!d){ box.innerHTML = '<p class="jlist-empty">헌금 내역이 없습니다.</p>'; return; }
     var st = ofStats(d);
     var h = '<header class="of-head2"><p class="jlist-kicker">' + esc(d.band || '향기로운 예물') + '</p><h3>' + esc(ofLabel(d)) + ' 주일 헌금</h3>'
       + '<p class="of-sub">' + (d._draft ? '이 브라우저에 임시로 저장한 주차입니다. ' : '') + '헌금 구분 ' + st.groups + ' · 이름(연인원) ' + st.total + ' · 중복 제외 ' + st.uniq + '</p></header>'
@@ -419,6 +465,20 @@
     state.week = w; reloadJubo(); $('#bJuboCard').hidden = true;
   });
 
+  function tryOfferPass(){
+    var inp = $('#bOfferPass'), err = $('#bOfferPassErr');
+    err.textContent = '';
+    var pass = normPass(inp.value);
+    if(!pass){ err.textContent = '자료실 암호를 넣어 주세요.'; inp.focus(); return; }
+    var btn = $('#bOfferPassGo'); btn.disabled = true;
+    unlockOffer(pass).then(function(){ inp.value = ''; }).catch(function(e){
+      try{ sessionStorage.removeItem(OFFER_SS_KEY); }catch(_){}
+      err.textContent = (e && e.name === 'OperationError') ? '암호가 맞지 않습니다. 다시 확인해 주세요.' : ((e && e.message) || '헌금 내역을 열지 못했습니다.');
+      inp.select();
+    }).then(function(){ btn.disabled = false; });
+  }
+  $('#bOfferPassGo').addEventListener('click', tryOfferPass);
+  $('#bOfferPass').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); tryOfferPass(); } });
   $('#bOfferSearch').addEventListener('input', function(e){ state.ofQ = e.target.value || ''; renderOffer(); });
   $('#bOfferList').addEventListener('click', function(e){ var b = e.target.closest('.bd-row'); if(!b) return; state.ofDate = b.getAttribute('data-k'); renderOffer(); });
   $('#bOfferNew').addEventListener('click', function(){ $('#bOfferCard').hidden = false; $('#bOfferErr').textContent = ''; $('#bOfferDate').value = ''; $('#bOfferText').value = ''; $('#bOfferCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
@@ -434,7 +494,8 @@
     state.ofDate = date; mergeOffer(); $('#bOfferCard').hidden = true;
   });
   function mergeOffer(){
-    var days = (state.serverDays || []).slice();
+    var base = (state.serverDays && state.serverDays.length) ? state.serverDays : (state.offerUnlocked ? (state.encDays || []) : []);
+    var days = base.slice();
     lsGet(DRAFT.offer).forEach(function(d){ var y = Object.assign({}, d); y._draft = true; for(var i = 0; i < days.length; i++) if(days[i].date === y.date){ days[i] = y; return; } days.push(y); });
     days.sort(function(a, b){ return a.date < b.date ? 1 : -1; });
     state.days = days;
@@ -472,6 +533,7 @@
   $('#bdOut').addEventListener('click', function(){
     if(state.sess && state.sess.token){ api('logout', { token: state.sess.token }).catch(function(){}); }
     try{ localStorage.removeItem(SESSION_KEY); }catch(e){}
+    try{ sessionStorage.removeItem(OFFER_SS_KEY); }catch(e){}
     location.href = 'login.html';
   });
 
@@ -503,10 +565,14 @@
       renderJuboList(); renderJuboDetail();
       renderFin(); renderMonth();
       mergeOffer();
+      /* 주일 헌금 내역 — 이 탭에서 이미 연 자료실 암호가 있으면 다시 묻지 않고 연다 */
+      var savedPass = '';
+      try{ savedPass = sessionStorage.getItem(OFFER_SS_KEY) || ''; }catch(e){}
+      if(savedPass) unlockOffer(savedPass).catch(function(){ try{ sessionStorage.removeItem(OFFER_SS_KEY); }catch(e){} });
       /* 서버 헌금 내역 — 서버 로그인 토큰이 있고 권한이 있으면 불러온다 */
       if(sess.token){
         api('offering', { token: sess.token }).then(function(r){
-          if(r && r.ok && r.days && r.days.length){ state.serverDays = r.days; state.serverOffer = true; mergeOffer(); }
+          if(r && r.ok && r.days && r.days.length){ state.serverDays = r.days; state.serverOffer = true; showOfferLock(false); mergeOffer(); }
         }).catch(function(){});
       }
     });

@@ -257,3 +257,15 @@
   .bd-title{font-size:14.5px;}
   .bd-date{font-size:12.5px;}
 }
+
+/* ---------- 자료실 암호 잠금 칸 (board.html · 주일 헌금 내역) ---------- */
+.bd-lock{display:flex;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(180deg,#fbfdfd,#fff);border:1px solid #dbe5e2;border-radius:20px;box-shadow:0 14px 34px rgba(15,50,40,.07);padding:34px 24px 28px;}
+.bd-lock[hidden]{display:none;}
+.bd-lock h3{font-size:24px;font-weight:800;letter-spacing:-.6px;margin-top:2px;}
+.bd-lock-lead{font-size:15.5px;color:#48545c;margin-top:8px;line-height:1.65;letter-spacing:-.2px;}
+.bd-lock-lead b{color:#1b6f7d;}
+.bd-lock-form{display:flex;gap:8px;margin-top:18px;width:min(380px,100%);}
+.bd-lock-form .bd-search{flex:1;min-width:0;}
+.bd-lock .adm-err{min-height:1.3em;margin-bottom:0;}
+.bd-lock-form button{font-size:16px;padding:12px 22px;}
+@media (max-width:480px){ .bd-lock{padding:28px 18px 22px;} .bd-lock-form{flex-direction:column;} }
