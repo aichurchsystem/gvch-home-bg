@@ -987,22 +987,29 @@
   .books-track .book p{font-size:14px;}
   .books-track .book .buy{font-size:13px;}
 
-  /* --- 웹툰 「빛을 삼킨 소년」 --- */
-  .toonhome{background:radial-gradient(120% 100% at 20% 0%, #162c4a 0%, #0b1526 60%, #070d18 100%);color:#fff;padding:66px 0 70px;}
-  .th-grid{display:grid;grid-template-columns:330px minmax(0,1fr);gap:38px;align-items:center;}
-  .th-poster img{border-radius:16px;box-shadow:0 24px 50px rgba(0,0,0,.55);}
+  /* --- 웹툰 「빛을 삼킨 소년」 — 왼쪽: 표지+버튼, 오른쪽: 제목+1~7장 포스터(4+3) --- */
+  .toonhome{background:radial-gradient(120% 100% at 20% 0%, #162c4a 0%, #0b1526 60%, #070d18 100%);color:#fff;padding:48px 0 60px;}
+  .th-grid{display:grid;grid-template-columns:330px minmax(0,1fr);gap:38px;align-items:start;}
+  .th-left{display:flex;flex-direction:column;gap:16px;min-width:0;}
+  .th-poster{display:block;}
+  .th-poster img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 24px 50px rgba(0,0,0,.55);}
   .th-k{font-size:14px;font-weight:800;letter-spacing:.08em;color:#ffd77a;}
   .th-body h2{font-size:54px;font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-top:8px;}
   .th-body h2 b{color:#ffd77a;}
   .th-en{font-size:14px;letter-spacing:.28em;color:#93a7c4;margin-top:8px;}
   .th-lead{font-size:17px;color:#d6e1f2;line-height:1.85;margin-top:14px;max-width:720px;}
   .th-lead b{color:#ffd77a;}
-  .th-minis{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:18px;max-width:560px;}
-  .th-minis img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:6px;border:1px solid rgba(255,255,255,.14);}
-  .th-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;}
-  .th-btns a{display:inline-flex;align-items:center;border-radius:24px;padding:12px 24px;font-size:15.5px;font-weight:800;letter-spacing:-.2px;border:1px solid rgba(255,255,255,.4);color:#fff;}
+  .th-minis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px;max-width:none;width:100%;}
+  .th-mini{position:relative;display:block;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.14);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;}
+  .th-mini img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;transition:transform .45s cubic-bezier(.2,.7,.2,1);}
+  .th-mini:hover{transform:translateY(-4px);border-color:rgba(255,215,122,.7);box-shadow:0 16px 32px rgba(0,0,0,.5);}
+  .th-mini:hover img{transform:scale(1.05);}
+  .th-ch{position:absolute;left:10px;bottom:10px;padding:4px 11px;border-radius:14px;background:rgba(6,12,24,.8);border:1px solid rgba(255,215,122,.55);color:#ffd77a;font-size:12.5px;font-weight:800;letter-spacing:.02em;line-height:1.25;}
+  .th-btns{display:flex;flex-direction:column;gap:10px;margin-top:0;}
+  .th-btns a{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:24px;padding:13px 20px;font-size:15.5px;font-weight:800;letter-spacing:-.2px;border:1px solid rgba(255,255,255,.4);color:#fff;}
   .th-btns a:hover{border-color:#fff;background:rgba(255,255,255,.1);}
   .th-btns a.gold{background:linear-gradient(180deg,#FBE7AE 0%,#ECC970 42%,#D2A63C 100%);color:#1a1406;border-color:transparent;}
+  .th-btns a.gold:hover{filter:brightness(1.04);background:linear-gradient(180deg,#FBE7AE 0%,#ECC970 42%,#D2A63C 100%);}
 
   @media (max-width:1080px){
     .vgrid{grid-template-columns:1fr;}
@@ -1045,12 +1052,13 @@
     .books-arrow{width:38px;height:38px;}
     .books-arrow.prev{left:-10px;}
     .books-arrow.next{right:-10px;}
-    .toonhome{padding:42px 0 46px;}
+    .toonhome{padding:40px 0 46px;}
     .th-grid{grid-template-columns:1fr;gap:20px;}
-    .th-poster{max-width:270px;margin:0 auto;}
+    .th-left{width:100%;max-width:270px;margin:0 auto;}
     .th-body h2{font-size:38px;}
     .th-lead{font-size:15.5px;}
-    .th-minis{gap:5px;}
+    .th-minis{gap:7px;margin-top:16px;}
+    .th-ch{left:6px;bottom:6px;padding:2px 8px;font-size:11px;}
     .th-btns a{padding:11px 18px;font-size:14.5px;}
   }
 
@@ -1776,18 +1784,26 @@
 <section class="toonhome" id="toon" aria-label="웹툰 빛을 삼킨 소년">
   <div class="wrap">
     <div class="th-grid">
-      <a class="th-poster" href="toon.html"><img src="assets/toon/toon-main.jpg" alt="빛을 삼킨 소년 메인 포스터 — 2026 성탄 선물, GV청소년선교회 장편 웹툰"></a>
+      <div class="th-left">
+        <a class="th-poster" href="toon.html"><img src="assets/toon/toon-main.jpg" alt="빛을 삼킨 소년 메인 포스터 — 2026 성탄 선물, GV청소년선교회 장편 웹툰"></a>
+        <div class="th-btns">
+          <a class="gold" href="https://aichurchsystem.github.io/Church/webtoon/app/" target="_blank" rel="noopener">웹툰 보러 가기 ↗</a>
+          <a href="toon.html">작품 소개 · 장별 포스터 →</a>
+        </div>
+      </div>
       <div class="th-body">
         <p class="th-k">GV청소년선교회 장편 웹툰 · 2026 성탄 선물</p>
         <h2>빛을 <b>삼킨</b> 소년</h2>
         <p class="th-en">THE BOY WHO SWALLOWED THE LIGHT</p>
         <p class="th-lead">어둠이 세상을 삼키려 할 때, 한 소년이 빛을 향해 걸어갑니다. 박재용 목사가 쓴 청소년 신앙 성장 판타지 소설을 <b>세로 스크롤 웹툰</b>으로 담았습니다. <b>182화 전편 완결</b> — 지금 바로 보실 수 있습니다.</p>
-        <div class="th-minis" aria-hidden="true">
-          <img src="assets/toon/toon-ep1.jpg" alt=""><img src="assets/toon/toon-ep2.jpg" alt=""><img src="assets/toon/toon-ep3.jpg" alt=""><img src="assets/toon/toon-ep4.jpg" alt=""><img src="assets/toon/toon-ep5.jpg" alt=""><img src="assets/toon/toon-ep6.jpg" alt=""><img src="assets/toon/toon-ep7.jpg" alt="">
-        </div>
-        <div class="th-btns">
-          <a class="gold" href="https://aichurchsystem.github.io/Church/webtoon/app/" target="_blank" rel="noopener">웹툰 보러 가기 ↗</a>
-          <a href="toon.html">작품 소개 · 장별 포스터 →</a>
+        <div class="th-minis">
+          <a class="th-mini" href="toon.html#chapters"><img src="assets/toon/toon-ep1.jpg" alt="빛을 삼킨 소년 1장 포스터"><span class="th-ch">1장</span></a>
+          <a class="th-mini" href="toon.html#chapters"><img src="assets/toon/toon-ep2.jpg" alt="빛을 삼킨 소년 2장 포스터"><span class="th-ch">2장</span></a>
+          <a class="th-mini" href="toon.html#chapters"><img src="assets/toon/toon-ep3.jpg" alt="빛을 삼킨 소년 3장 포스터"><span class="th-ch">3장</span></a>
+          <a class="th-mini" href="toon.html#chapters"><img src="assets/toon/toon-ep4.jpg" alt="빛을 삼킨 소년 4장 포스터"><span class="th-ch">4장</span></a>
+          <a class="th-mini" href="toon.html#chapters"><img src="assets/toon/toon-ep5.jpg" alt="빛을 삼킨 소년 5장 포스터"><span class="th-ch">5장</span></a>
+          <a class="th-mini" href="toon.html#chapters"><img src="assets/toon/toon-ep6.jpg" alt="빛을 삼킨 소년 6장 포스터"><span class="th-ch">6장</span></a>
+          <a class="th-mini" href="toon.html#chapters"><img src="assets/toon/toon-ep7.jpg" alt="빛을 삼킨 소년 7장 포스터"><span class="th-ch">7장</span></a>
         </div>
       </div>
     </div>
