@@ -41,6 +41,7 @@
     <p class="crumb"><a href="index.html">홈</a><span>›</span>교회 주보</p>
     <h1>교회 <b>주보</b></h1>
     <p class="plead">매주 주일 새로 올라오는 글로벌비전교회 주보 — 실제 발행본 그대로, 가로로 펼쳐 보고 누르면 크게 보실 수 있습니다.</p>
+    <a class="phero-ppt" href="assets/jubo/ppt/jubo-2026-12-27.pptx" download="글로벌비전교회-예배주보-2026-12-27.pptx">주보 PPT 내려받기 ↓</a>
   </div>
 </section>
 
@@ -56,6 +57,7 @@
         <p class="jv-notice" id="jvNotice" hidden></p>
       </div>
       <div class="jv-tools">
+        <a class="jv-btn primary" id="jvPpt" href="#" download hidden>주보 PPT 내려받기 ↓</a>
         <button class="jv-btn" id="jvNewer" type="button">최신 주보 →</button>
         <button class="jv-btn" id="jvOlder" type="button">← 지난 주보</button>
         <a class="jv-btn primary" href="#list">목록 보기 ↓</a>
@@ -91,6 +93,7 @@
       <div class="jb-mtabs" role="tablist" aria-label="주보 면 선택">
         <button class="jb-mtab on" type="button" data-side="front" role="tab" aria-selected="true">앞면</button>
         <button class="jb-mtab" type="button" data-side="back" role="tab" aria-selected="false">뒷면</button>
+        <a class="jb-mtab jb-mppt" id="jbPptTab" href="#" download hidden style="text-decoration:none;display:flex;align-items:center;justify-content:center;">PPT ↓</a>
       </div>
       <button class="jb-mimg" id="jbMImgBtn" type="button" aria-label="주보를 원본 크기로 크게 보기">
         <img id="jbMImg" alt="주보" decoding="async">
@@ -202,6 +205,8 @@
 (function(){
   var D = window.JUBO || {issues:[], times:[]};
   var IMG = window.JUBO_IMG || {};
+  /* 주보 PPT 파일 — 날짜별. 없으면 PPT 탭은 숨김 */
+  var PPT = {'2026-12-27':'assets/jubo/ppt/jubo-2026-12-27.pptx'};
   var $ = function(s){ return document.querySelector(s); };
   var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var issues = D.issues || [], TIMES = D.times || [], byWeek = {};
@@ -414,6 +419,12 @@
     var im = hasImg(d);
     v.setAttribute('data-mode', im ? 'img' : 'txt');
     $('#jvRecon').hidden = im;
+    var pfile = PPT[d.week] || '';
+    [$('#jvPpt'), $('#jbPptTab')].forEach(function(a){
+      if(!a) return;
+      a.hidden = !pfile;
+      if(pfile){ a.href = pfile; a.download = '글로벌비전교회-예배주보-' + d.week + '.pptx'; }
+    });
     updateWeekNav(d);
     if(im){
       renderImage(d);
@@ -561,7 +572,7 @@
     $('#jbNext').addEventListener('click', function(){ stepWeek(-1); });   /* 오른쪽 = 최신 쪽 */
     $$('.jb-zoom').forEach(function(b){ b.addEventListener('click', function(){ lbOpen(b.getAttribute('data-side')); }); });
     $('#jbMImgBtn').addEventListener('click', function(){ lbOpen(state.mSide || 'front'); });
-    $$('.jb-mtab').forEach(function(b){ b.addEventListener('click', function(){ setMobileImg(b.getAttribute('data-side')); }); });
+    $$('.jb-mtab[data-side]').forEach(function(b){ b.addEventListener('click', function(){ setMobileImg(b.getAttribute('data-side')); }); });
 
     /* 라이트박스 */
     $('#jblClose').addEventListener('click', lbClose);

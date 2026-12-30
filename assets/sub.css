@@ -540,3 +540,7 @@ h1,h2,h3,h4,p,blockquote,dl,dd,figure{margin:0;}
   .ms-h2b{margin-top:30px;}
   .ms-year{padding:18px 0;}
 }
+
+/* 주보 페이지 상단 PPT 내려받기 (2026-12-30) */
+.phero-ppt{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding:11px 20px;border-radius:999px;background:#ffb13b;color:#17384d;font-weight:800;font-size:15.5px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.18);}
+.phero-ppt:hover{background:#ffc15e;}
