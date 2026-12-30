@@ -2540,15 +2540,32 @@
   setTimeout(fitSpreads, 400);
 
   /* ---------- 영상 카드: 누르면 이 자리에서 16:9 전체로 펼쳐 재생, 끝나거나 닫으면 원래 카드로 (한 번에 하나만) ---------- */
-  var playingCard = null, playingIfr = null;
+  var playingCard = null;
+  var ytApiReady = null;
+  function loadYtApi(){
+    if(window.YT && window.YT.Player) return Promise.resolve();
+    if(ytApiReady) return ytApiReady;
+    ytApiReady = new Promise(function(res){
+      var prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function(){
+        if(typeof prev === 'function'){ try{ prev(); }catch(err){} }
+        res();
+      };
+      var sc = document.createElement('script');
+      sc.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(sc);
+    });
+    return ytApiReady;
+  }
   function restoreVcard(){
     if(!playingCard) return;
     var a = playingCard;
+    var pl = a._ytplayer; a._ytplayer = null;
+    if(a._stateTimer){ clearInterval(a._stateTimer); a._stateTimer = null; }
+    if(pl){ try{ pl.destroy(); }catch(err){} }
     if(a._orig !== undefined) a.innerHTML = a._orig;
     a.classList.remove('playing');
-    if(playingIfr && playingIfr._msgHandler) window.removeEventListener('message', playingIfr._msgHandler);
-    if(playingIfr && playingIfr._listenTimer) clearInterval(playingIfr._listenTimer);
-    playingCard = null; playingIfr = null;
+    playingCard = null;
   }
   $$('.vcard[data-yt]').forEach(function(a){
     a.addEventListener('click', function(e){
@@ -2557,12 +2574,7 @@
       restoreVcard();
       if(a._orig === undefined) a._orig = a.innerHTML;
       var id = a.getAttribute('data-yt');
-      var ifr = document.createElement('iframe');
-      var origin = (location.origin && location.origin !== 'null') ? ('&origin=' + encodeURIComponent(location.origin)) : '';
-      ifr.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1' + origin;
-      ifr.title = a.getAttribute('aria-label') || 'YouTube 영상';
-      ifr.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
-      ifr.setAttribute('allowfullscreen', '');
+      var host = document.createElement('div');
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'vclose';
@@ -2571,27 +2583,24 @@
       btn.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); restoreVcard(); });
       a.classList.add('playing');
       a.innerHTML = '';
-      a.appendChild(ifr);
+      a.appendChild(host);
       a.appendChild(btn);
-      playingCard = a; playingIfr = ifr;
-      var ytListen = function(){ try{ ifr.contentWindow.postMessage(JSON.stringify({event:'listening', id:'vcard-' + (a.getAttribute('data-yt') || 'yt'), channel:'widget'}), '*'); }catch(err){} };
-      ifr._listenTimer = setInterval(ytListen, 700);
-      ifr.addEventListener('load', ytListen);
-      ifr._msgHandler = function(ev){
-        if(playingIfr !== ifr) return;
-        if(ev.source !== ifr.contentWindow) return;
-        try{
-          var d = JSON.parse(ev.data);
-          if(!d) return;
-          if(d.event === 'onReady'){ ytListen(); }
-          if(d.event === 'onStateChange' || d.event === 'infoDelivery'){
-            if(ifr._listenTimer){ clearInterval(ifr._listenTimer); ifr._listenTimer = null; }
+      playingCard = a;
+      loadYtApi().then(function(){
+        if(playingCard !== a) return;
+        a._ytplayer = new YT.Player(host, {
+          width: '100', height: '100', videoId: id,
+          playerVars: { autoplay: 1, rel: 0, playsinline: 1 },
+          events: {
+            onStateChange: function(ev){ if(ev && ev.data === 0) restoreVcard(); }
           }
-          if(d.event === 'onStateChange' && d.info === 0) restoreVcard();
-          if(d.event === 'infoDelivery' && d.info && d.info.playerState === 0) restoreVcard();
-        }catch(err){}
-      };
-      window.addEventListener('message', ifr._msgHandler);
+        });
+        a._stateTimer = setInterval(function(){
+          if(playingCard !== a){ clearInterval(a._stateTimer); a._stateTimer = null; return; }
+          var p = a._ytplayer;
+          try{ if(p && p.getPlayerState && p.getPlayerState() === 0) restoreVcard(); }catch(err){}
+        }, 1000);
+      });
     });
   });
 
