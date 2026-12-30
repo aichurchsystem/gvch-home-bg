@@ -269,3 +269,47 @@
 .bd-lock .adm-err{min-height:1.3em;margin-bottom:0;}
 .bd-lock-form button{font-size:16px;padding:12px 22px;}
 @media (max-width:480px){ .bd-lock{padding:28px 18px 22px;} .bd-lock-form{flex-direction:column;} }
+
+/* ---------- 예배 담당자 · 예배 설교자 (2026-12-30 · 교육자 사역 앱 연동) ---------- */
+.adm-tabs{flex-wrap:wrap;}
+.adm-tabs .ms-tab{flex:1 1 150px;}
+.rs-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px;}
+.rs-month{font-size:20px;font-weight:800;color:#17384d;letter-spacing:-.4px;min-width:150px;text-align:center;}
+.rs-status{display:inline-flex;align-items:center;gap:7px;margin-left:6px;font-size:13.5px;font-weight:700;color:#5b6a72;letter-spacing:-.1px;}
+.rs-status::before{content:"";width:9px;height:9px;border-radius:50%;background:#b9c4c8;flex:0 0 auto;}
+.rs-status[data-state="live"]{color:#1f6b47;}
+.rs-status[data-state="live"]::before{background:#2fa36b;}
+.rs-status[data-state="saving"]::before,.rs-status[data-state="connecting"]::before{background:#d79a3b;}
+.rs-status[data-state="err"]{color:#b3472f;}
+.rs-status[data-state="err"]::before{background:#cf5a3f;}
+.rs-list{display:grid;gap:14px;}
+.rs-empty{padding:26px 16px;text-align:center;color:#7b8b93;font-size:14.5px;border:1px solid #dbe5e2;border-radius:16px;background:#fff;margin:0;}
+.rs-week{border:1px solid #dbe5e2;border-radius:16px;background:#fff;padding:14px 16px 16px;}
+.rs-wkhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px;}
+.rs-no{font-size:14px;font-weight:800;color:#2a8b96;letter-spacing:-.1px;}
+.rs-date{font-size:18px;font-weight:800;color:#17384d;letter-spacing:-.4px;}
+.rs-range{font-size:13px;color:#7b8b93;font-weight:700;}
+.rs-tag{display:inline-block;font-size:11.5px;font-weight:800;border-radius:7px;padding:2px 7px;background:#e8f3f6;color:#1b6f7d;}
+.rs-tag.gold{background:#f8efe0;color:#8a5a1f;}
+.rs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px 10px;}
+.rs-f{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.rs-f > span{font-size:12.5px;font-weight:800;color:#48545c;letter-spacing:-.1px;}
+.rs-f input{width:100%;box-sizing:border-box;border:1px solid #cfd8da;border-radius:10px;padding:9px 11px;font-size:15px;font-family:inherit;color:#17384d;background:#fff;}
+.rs-f input:focus{outline:2px solid #2b86b9;outline-offset:1px;border-color:#2b86b9;}
+.rs-f input::placeholder{color:#9aa8ae;font-weight:600;}
+.rs-sub{margin-top:12px;border-top:1px dashed #dbe5e2;padding-top:10px;}
+.rs-sub > b{display:block;font-size:14.5px;font-weight:800;color:#8a5a1f;margin-bottom:7px;}
+.rs-sub > b small{font-size:12px;color:#7b8b93;font-weight:700;margin-left:4px;}
+.rs-svc{border:1px solid #e4ecec;border-radius:12px;background:#fbfdfd;padding:11px 12px 12px;margin-top:10px;}
+.rs-svc-h{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:8px;}
+.rs-svc-h b{font-size:15.5px;font-weight:800;color:#17384d;letter-spacing:-.2px;}
+.rs-svc-h small{font-size:12.5px;color:#7b8b93;font-weight:700;}
+.rs-pnote{margin-top:7px;font-size:12.5px;color:#5b6a72;font-weight:700;letter-spacing:-.1px;}
+.rs-meta{margin-top:4px;font-size:12px;color:#93a2a9;font-weight:700;}
+.rs-foot{margin-top:14px;font-size:13px;color:#7b8b93;line-height:1.65;letter-spacing:-.1px;}
+@media (max-width:640px){
+  .rs-week{padding:12px 12px 13px;}
+  .rs-grid{grid-template-columns:1fr 1fr;}
+  .rs-month{font-size:18px;min-width:120px;}
+  .rs-status{margin-left:0;font-size:12.5px;flex-basis:100%;}
+}
