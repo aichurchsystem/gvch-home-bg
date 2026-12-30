@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /join.html
+Disallow: /board.html
+Disallow: /admin-data/
+Disallow: /preview/
+
+User-agent: Yeti
+Allow: /
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /join.html
+Disallow: /board.html
+Disallow: /admin-data/
+Disallow: /preview/
+
+Sitemap: https://gvchurch.kr/sitemap.xml
