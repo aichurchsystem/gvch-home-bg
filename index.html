@@ -911,7 +911,7 @@
   .duo-grid{width:min(1760px,calc(100% - 48px));grid-template-columns:1fr 1fr;gap:22px;align-items:stretch;}
   .duo-card{display:flex;flex-direction:column;min-height:0;padding:26px 26px 24px;border-radius:16px;overflow:hidden;transform:none;}
   .duo-card:hover{transform:none;box-shadow:0 10px 26px rgba(0,0,0,.16);}
-  .duo-dawn{background:linear-gradient(160deg,#0b2b55 0%,#123f78 55%,#1e5c9a 100%);color:#fff;}
+  .duo-dawn{background:linear-gradient(160deg,#0b2b55 0%,#123f78 55%,#1e5c9a 100%);color:#fff;justify-content:space-between;}
   .duo-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
   .duo-head .sym{position:static;width:46px;height:auto;transform:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));flex:0 0 auto;}
   .duo-hd-txt{flex:1 1 190px;min-width:0;}
@@ -925,8 +925,8 @@
   .duo-yt .yt-badge{width:46px;height:34px;border-radius:10px;flex:0 0 auto;}
   .duo-yt .yt-badge svg{width:22px;height:22px;}
   .duo-yt .duo-kicker{margin-top:0;}
-  .dawn-hero{position:relative;display:flex;flex:1 1 auto;min-height:185px;margin-top:16px;border-radius:12px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.25);}
-  .dawn-hero img{width:100%;height:100%;min-height:185px;object-fit:cover;object-position:center top;display:block;}
+  .dawn-hero{position:relative;display:block;flex:0 0 auto;aspect-ratio:16/9;margin-top:16px;border-radius:12px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.25);}
+  .dawn-hero img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
   .dh-cap{position:absolute;left:0;right:0;bottom:0;padding:18px 16px 12px;font-size:14px;color:#fff;background:linear-gradient(0deg,rgba(6,16,34,.84),rgba(6,16,34,0));}
   .dh-cap b{display:inline-block;background:var(--green);border-radius:4px;padding:1px 6px;font-size:13px;margin-right:6px;}
   .vthumbs{display:grid;gap:10px;margin-top:14px;}
@@ -1046,8 +1046,8 @@
     .duo-grid{width:calc(100% - 32px);gap:14px;}
     .duo-card{padding:18px 16px 16px;}
     .duo-title,.duo-yt .duo-title{font-size:24px;}
-    .dawn-hero{min-height:150px;}
-    .dawn-hero img{min-height:150px;}
+    .dawn-hero{min-height:0;}
+    .dawn-hero img{min-height:0;}
     .dawn-thumbs{grid-template-columns:repeat(3,1fr);gap:8px;}
     .yt-thumbs{grid-template-columns:repeat(2,1fr);gap:8px;}
     .th-t{font-size:12.5px;}
