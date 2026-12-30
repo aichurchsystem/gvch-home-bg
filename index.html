@@ -870,9 +870,12 @@
   .card-avatar img{width:100%;height:100%;object-fit:cover;object-position:center 16%;border-radius:50%;}
 
   /* --- 영상 섹션 (#videos) --- */
-  .vsec{padding:38px 0 42px;background:linear-gradient(180deg,#f4f7f9 0%,#ffffff 100%);border-bottom:1px solid #eef1f2;}
+  .vhead-over{position:absolute;left:0;right:0;top:0;z-index:3;padding:22px 26px 44px;font-size:30px;font-weight:800;letter-spacing:-1px;color:#fff;text-shadow:0 2px 18px rgba(0,8,18,.8),0 1px 2px rgba(0,8,18,.6);background:linear-gradient(180deg,rgba(6,16,30,.62) 0%,rgba(6,16,30,0) 100%);pointer-events:none;}
+  .vhead-over b{color:#ffd98a;}
+  .vsec{padding:26px 0 34px;background:linear-gradient(180deg,#f4f7f9 0%,#ffffff 100%);border-bottom:1px solid #eef1f2;}
   .vsec .wrap{width:min(1760px,calc(100% - 48px));}
   .vsec-head{text-align:center;margin-bottom:20px;}
+  @media (max-width:760px){.vhead-over{font-size:19px;padding:14px 16px 30px;}}
   .vk{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--green);}
   .vsec-head .sec-title{font-size:34px;margin-top:2px;}
   .vsec-lead{margin-top:8px;font-size:15.5px;color:#5f6a78;letter-spacing:-.2px;}
@@ -1430,13 +1433,9 @@
 <!-- ============================================================ VIDEO : 말씀과 찬양 (메인 영상 · BTL 3분 · 청소년 찬양) ============================================================ -->
 <section class="vsec" id="videos" aria-label="교회 영상">
   <div class="wrap">
-    <div class="vsec-head">
-      <p class="vk">VIDEO · 함께하는 교회</p>
-      <h2 class="sec-title">말씀과 찬양이 <b>흐르는</b> 교회</h2>
-      <p class="vsec-lead">다음 세대가 예배당에서 함께 찬양하는 현장, 그리고 2027년 성경 일독을 여는 BTL 바이블 타임라인을 영상으로 만나 보세요.</p>
-    </div>
     <div class="vgrid">
       <figure class="vmain">
+        <h2 class="vhead-over">찬양과 말씀이 <b>흐르는</b> 교회</h2>
         <video id="mainVideo" src="assets/main-video.mp4" poster="assets/main-video-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="예배당에서 함께 찬양하는 다음 세대"></video>
         <figcaption><span class="vp">함께 찬양</span><b>다음 세대가 찬양하는 예배당</b><em>아이들이 예배당에서 함께 찬양하며 기뻐하는 현장</em></figcaption>
       </figure>
