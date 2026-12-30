@@ -1299,13 +1299,6 @@
 <header id="tnb">
   <div class="hd-top">
     <div class="hd-left">
-      <div class="notice" aria-label="교회 공지">
-        <span class="ic"><svg><use href="#i-doc"/></svg></span>
-        <a href="jubo.html" class="nt-text" id="ntText">[주보] 제52주 주보 — 남아 있는 숯불을 끄고</a>
-        <span class="nt-date" id="ntDate">12-27</span>
-        <button class="nt-prev" id="ntPrev" aria-label="이전 공지"><svg><use href="#i-chev-l"/></svg></button>
-        <button class="nt-next" id="ntNext" aria-label="다음 공지"><svg><use href="#i-chev-r"/></svg></button>
-      </div>
     </div>
 
     <div class="hd-right">
@@ -2113,29 +2106,6 @@
     el.addEventListener('click', function(e){ e.preventDefault(); toast(el.getAttribute('data-toast')); });
   });
   $$('a[href="#"]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); }); });
-
-  /* ---------- notice rotator ---------- */
-  var notices = [
-    ['[주보] 제52주 주보 — 남아 있는 숯불을 끄고','12-27','jubo.html'],
-    ['[새벽예배] 매일 아침 7시 — 이사야 강해가 올라옵니다','12-26','#videos'],
-    ['[BTL] 2027년 1월 4일 오픈 — 1년 성경 일독 바이블 타임라인','12-25','btl.html'],
-    ['[UUPG] 제564번째 인도의 본도 포라자 종족을 위해 함께 기도해 주세요','12-22','uupg.html'],
-    ['[웹툰] 「빛을 삼킨 소년」 182화 완결 — 2026 성탄 선물','12-25','toon.html']
-  ];
-  var ni = 0, ntText = $('#ntText'), ntDate = $('#ntDate');
-  function showNotice(i){
-    ni = (i + notices.length) % notices.length;
-    ntText.classList.add('fade');
-    setTimeout(function(){
-      ntText.textContent = notices[ni][0];
-      ntDate.textContent = notices[ni][1];
-      if(notices[ni][2]) ntText.setAttribute('href', notices[ni][2]);
-      ntText.classList.remove('fade');
-    }, 220);
-  }
-  $('#ntNext').addEventListener('click', function(){ showNotice(ni + 1); });
-  $('#ntPrev').addEventListener('click', function(){ showNotice(ni - 1); });
-  setInterval(function(){ showNotice(ni + 1); }, 4500);
 
   /* ---------- hero 1번 슬라이드 — 군청 바탕 위 청록·에메랄드·연금 보케 캔버스 ---------- */
   (function(){
