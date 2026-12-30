@@ -2547,6 +2547,7 @@
     if(a._orig !== undefined) a.innerHTML = a._orig;
     a.classList.remove('playing');
     if(playingIfr && playingIfr._msgHandler) window.removeEventListener('message', playingIfr._msgHandler);
+    if(playingIfr && playingIfr._listenTimer) clearInterval(playingIfr._listenTimer);
     playingCard = null; playingIfr = null;
   }
   $$('.vcard[data-yt]').forEach(function(a){
@@ -2573,12 +2574,19 @@
       a.appendChild(ifr);
       a.appendChild(btn);
       playingCard = a; playingIfr = ifr;
+      var ytListen = function(){ try{ ifr.contentWindow.postMessage(JSON.stringify({event:'listening', id:'vcard-' + (a.getAttribute('data-yt') || 'yt'), channel:'widget'}), '*'); }catch(err){} };
+      ifr._listenTimer = setInterval(ytListen, 700);
+      ifr.addEventListener('load', ytListen);
       ifr._msgHandler = function(ev){
         if(playingIfr !== ifr) return;
         if(ev.source !== ifr.contentWindow) return;
         try{
           var d = JSON.parse(ev.data);
           if(!d) return;
+          if(d.event === 'onReady'){ ytListen(); }
+          if(d.event === 'onStateChange' || d.event === 'infoDelivery'){
+            if(ifr._listenTimer){ clearInterval(ifr._listenTimer); ifr._listenTimer = null; }
+          }
           if(d.event === 'onStateChange' && d.info === 0) restoreVcard();
           if(d.event === 'infoDelivery' && d.info && d.info.playerState === 0) restoreVcard();
         }catch(err){}
