@@ -41,7 +41,7 @@
   h1,h2,h3,h4,p{margin:0;}
   :focus-visible{outline:2px solid var(--green);outline-offset:2px;}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
-  .wrap{width:min(1290px,calc(100% - 40px));margin:0 auto;}
+  .wrap{width:min(1780px,calc(100% - 48px));margin:0 auto;}
   section{scroll-margin-top:16px;}
 
   /* ============================================================ HEADER ============================================================ */
@@ -252,17 +252,18 @@
   }
 
   /* ============================================================ TEAL CARDS ============================================================ */
-  .intro{position:relative;padding:64px 0 60px;color:#fff;
+  .intro{position:relative;padding:40px 0 38px;color:#fff;
     background:
       repeating-linear-gradient(0deg,rgba(255,255,255,.055) 0 1px,rgba(255,255,255,0) 1px 3px),
       repeating-linear-gradient(90deg,rgba(0,0,0,.045) 0 1px,rgba(0,0,0,0) 1px 3px),
       linear-gradient(100deg,#2ab5a9 0%,#27a9b2 34%,#2695b8 68%,#2a86b9 100%);
     background-blend-mode:overlay,overlay,normal;
   }
-  .intro-head{text-align:center;margin-bottom:46px;}
-  .intro-head h2{font-size:38px;font-weight:400;letter-spacing:-1px;}
+  .intro .wrap{width:min(1760px,calc(100% - 48px));}
+  .intro-head{text-align:center;margin-bottom:22px;}
+  .intro-head h2{font-size:32px;font-weight:400;letter-spacing:-1px;}
   .intro-head h2 b{font-weight:800;}
-  .intro-head .rule{display:block;width:150px;height:1px;background:rgba(255,255,255,.75);margin:22px auto 0;}
+  .intro-head .rule{display:block;width:150px;height:1px;background:rgba(255,255,255,.75);margin:12px auto 0;}
   .cards-viewport{overflow:hidden;}
   .cards-track{display:flex;gap:18px;}
   .card{flex:1 1 0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.12);display:flex;flex-direction:column;text-align:center;color:#222;transition:transform .25s,box-shadow .25s;}
@@ -275,7 +276,7 @@
   .card-body .cl{width:38px;height:1px;background:#666;margin:16px 0 16px;}
   .view{display:inline-block;background:#333;color:#fff;font-size:11.5px;letter-spacing:1.5px;padding:5px 18px 4px;border-radius:15px;font-weight:400;}
   .card:hover .view{background:var(--green);}
-  .cards-dots{display:none;justify-content:center;align-items:center;gap:6px;margin-top:22px;}
+  .cards-dots{display:none;justify-content:center;align-items:center;gap:6px;margin-top:16px;}
   .cards-dots li{width:10px;height:10px;border-radius:50%;background:#fff;opacity:.95;cursor:pointer;}
   .cards-dots li.on{width:32px;border-radius:5px;background:#f3000a;}
 
@@ -361,7 +362,7 @@
   .sec-title b{font-weight:800;}
   .more-btn{display:block;width:max-content;margin:16px auto 0;border:1px solid #333;border-radius:22px;padding:7px 22px 6px;font-size:12px;letter-spacing:1px;color:#222;}
   .more-btn:hover{background:#222;color:#fff;}
-  .dawn-grid{display:grid;grid-template-columns:590px 1fr;gap:44px 48px;align-items:start;margin-top:44px;}
+  .dawn-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:30px;align-items:start;margin-top:32px;}
   .dawn-big{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:590/490;display:block;color:#fff;}
   .dawn-big img{width:100%;height:100%;object-fit:cover;}
   .dawn-big .ov{position:absolute;inset:auto 0 0 0;padding:46px 26px 22px;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(10,20,40,.72) 100%);}
@@ -776,7 +777,7 @@
     .hero-dots{right:10px;}
     .hero-dots li{width:7px;height:7px;}
     .hero-dots li.on{height:20px;}
-    .intro{padding:44px 0 44px;}
+    .intro{padding:28px 0 30px;}
     .intro-head h2{font-size:25px;}
     .intro-head{margin-bottom:28px;}
     .intro-head .rule{width:100px;margin-top:14px;}
@@ -869,14 +870,15 @@
   .card-avatar img{width:100%;height:100%;object-fit:cover;object-position:center 16%;border-radius:50%;}
 
   /* --- 영상 섹션 (#videos) --- */
-  .vsec{padding:58px 0 60px;background:linear-gradient(180deg,#f4f7f9 0%,#ffffff 100%);border-bottom:1px solid #eef1f2;}
-  .vsec-head{text-align:center;margin-bottom:28px;}
-  .vk{font-size:13.5px;font-weight:800;letter-spacing:.14em;color:var(--green);}
-  .vsec-head .sec-title{font-size:40px;margin-top:4px;}
-  .vsec-lead{margin-top:10px;font-size:16px;color:#5f6a78;letter-spacing:-.2px;}
-  .vgrid{display:grid;grid-template-columns:1.25fr .85fr;gap:20px;align-items:stretch;}
+  .vsec{padding:38px 0 42px;background:linear-gradient(180deg,#f4f7f9 0%,#ffffff 100%);border-bottom:1px solid #eef1f2;}
+  .vsec .wrap{width:min(1760px,calc(100% - 48px));}
+  .vsec-head{text-align:center;margin-bottom:20px;}
+  .vk{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--green);}
+  .vsec-head .sec-title{font-size:34px;margin-top:2px;}
+  .vsec-lead{margin-top:8px;font-size:15.5px;color:#5f6a78;letter-spacing:-.2px;}
+  .vgrid{display:grid;grid-template-columns:1.4fr .8fr;gap:20px;align-items:stretch;}
   .vgrid>*,.duo-grid>*,.th-grid>*,.snsban>*{min-width:0;}
-  .vmain{position:relative;border-radius:16px;overflow:hidden;background:#0b1830;box-shadow:0 16px 40px rgba(10,25,50,.24);min-height:360px;}
+  .vmain{position:relative;border-radius:16px;overflow:hidden;background:#0b1830;box-shadow:0 16px 40px rgba(10,25,50,.24);aspect-ratio:16/9;min-height:0;}
   .vmain video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
   .vmain figcaption{position:absolute;left:0;right:0;bottom:0;padding:52px 24px 18px;color:#fff;background:linear-gradient(0deg,rgba(6,14,28,.86),rgba(6,14,28,0));}
   .vmain figcaption .vp{display:inline-block;background:var(--green);border-radius:4px;padding:2px 8px;font-size:13px;font-weight:800;margin-bottom:6px;}
@@ -1013,7 +1015,7 @@
 
   @media (max-width:1080px){
     .vgrid{grid-template-columns:1fr;}
-    .vmain{min-height:320px;aspect-ratio:16/9;}
+    .vmain{min-height:0;aspect-ratio:16/9;}
     .vcard{grid-template-columns:200px minmax(0,1fr);flex:0 0 auto;}
     .duo-grid{grid-template-columns:1fr;}
     .snsban{grid-template-columns:1fr;}
@@ -1025,7 +1027,8 @@
     body{font-size:16.5px;}
     .nt-text{font-size:13px;}
     .card-avatar{width:52px;height:52px;right:8px;bottom:8px;}
-    .vsec{padding:40px 0 42px;}
+    .vsec{padding:28px 0 30px;}
+    .vsec .wrap,.intro .wrap{width:calc(100% - 28px);}
     .vsec-head .sec-title{font-size:28px;}
     .vsec-lead{font-size:14.5px;}
     .vcard{grid-template-columns:132px minmax(0,1fr);gap:10px;flex:0 0 auto;}
