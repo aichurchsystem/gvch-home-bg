@@ -1,6 +1,6 @@
 # 글로벌비전교회 홈페이지 시안 — 아름다운은혜교회 스타일 (gvch-home-bg)
 
-- 라이브: https://gvchurch.kr/ (2026-12-30 연결 · https://aichurchsystem.github.io/gvch-home-bg/ 는 여기로 리디렉트)
+- 라이브: https://aichurchsystem.github.io/gvch-home-bg/
 - 배포 소스: `work/_pages-aichurchsystem/gvch-home-bg/`
 - 2026-12-26 밤(v3) — 주보 펼침면·영상·웹툰·교회 소개 탭 개편 (커밋 `0418d8`)
 - 2026-12-26 17시(v4) — **12-27 주보(제49주) 반영 → 556회** · **UUPG 중보 전체 548편 이전**(`uupg-data.js`, 목록·검색·상세) — 배포 전
