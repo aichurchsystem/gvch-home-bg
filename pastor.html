@@ -437,6 +437,7 @@ h1,h2,h3,h4,p{margin:0}
 
   /* ---------- 잠금 · 열기 ---------- */
   function lock(){
+    try{ sessionStorage.removeItem('gvch_adm_key'); }catch(e){}
     if(token){ api('logout', { token: token }).catch(function(){}); token = null; }
     data = null;
     $('#psList').innerHTML = ''; $('#psPre').innerHTML = ''; $('#psNav').innerHTML = '';
@@ -483,6 +484,12 @@ h1,h2,h3,h4,p{margin:0}
     doLogin(keyIn.value);
   });
   $('#psLock').addEventListener('click', lock);
+
+  /* 관리자 페이지에서 마스터로 들어온 경우 — 같은 창이면 다시 묻지 않고 바로 연다 */
+  try{
+    var sk = sessionStorage.getItem('gvch_adm_key');
+    if(sk){ keyIn.value = sk; doLogin(sk); }
+  }catch(e){}
   $('#psPrint').addEventListener('click', function(){ window.print(); });
 })();
 </script>

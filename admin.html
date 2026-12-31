@@ -492,6 +492,7 @@
         return;
       }
       saveSess({ token: r.token, role: r.role, name: r.name, loginId: r.loginId || '', grade: r.grade, authorName: r.authorName, keep: !!(keepIn && keepIn.checked) }, !!(keepIn && keepIn.checked));
+      try{ if(r.role === 'master') sessionStorage.setItem('gvch_adm_key', payload.pw); else sessionStorage.removeItem('gvch_adm_key'); }catch(e){}
       return boot(state.sess, payload.pw).then(function(){
         keyIn.value = ''; echoKey();
       });
@@ -507,6 +508,7 @@
   });
   $('#admLock').addEventListener('click', function(){
     if(state.sess && state.sess.token){ api('logout', { token: state.sess.token }).catch(function(){}); }
+    try{ sessionStorage.removeItem('gvch_adm_key'); }catch(e){}
     saveSess(null);
     if(keepIn) keepIn.checked = false;
     app.hidden = true; gate.hidden = false; keyIn.value = ''; echoKey(); errEl.textContent = '';
