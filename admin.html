@@ -16,6 +16,10 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css">
 <link rel="stylesheet" href="assets/sub.css?v=20261230e">
 <link rel="stylesheet" href="assets/admin.css?v=20261230h">
+<style>
+#atabPastor{padding:0;}
+.pa-frame{display:block;width:100%;height:calc(100vh - 230px);min-height:780px;border:1.5px solid rgba(18,55,126,.16);border-radius:22px;background:#f4f7fc;box-shadow:0 24px 60px rgba(12,40,90,.12);}
+</style>
 </head>
 <body class="adm-page">
 
@@ -74,6 +78,7 @@
       <button type="button" class="ms-tab" role="tab" id="atabSermonBtn" aria-controls="atabSermon" aria-selected="false" data-atab="sermon">예배 설교자</button>
       <button type="button" class="ms-tab" role="tab" id="atabAccountBtn" aria-controls="atabAccount" aria-selected="false" data-atab="account" hidden>계정 관리</button>
       <button type="button" class="ms-tab" role="tab" id="atabSiteBtn" aria-controls="atabSite" aria-selected="false" data-atab="site" hidden>홈페이지 관리</button>
+      <button type="button" class="ms-tab" role="tab" id="atabPastorBtn" aria-controls="atabPastor" aria-selected="false" data-atab="pastor" hidden>담임 목사 페이지</button>
     </div>
 
     <!-- ================= 주보 자료실 ================= -->
@@ -358,6 +363,11 @@
         <p class="ac-ok" id="postOk"></p>
       </section>
     </section>
+
+    <!-- ================= 담임 목사 페이지 (마스터 전용) ================= -->
+    <section class="adm-panel" id="atabPastor" role="tabpanel" aria-labelledby="atabPastorBtn">
+      <iframe class="pa-frame" id="pastorFrame" title="담임 목사 페이지 — 2027년 52주 설교 본문·묵도문" src="about:blank"></iframe>
+    </section>
   </section>
 </main>
 
@@ -562,6 +572,9 @@
     if(siteBtn) siteBtn.hidden = !isMaster;
     var pBtn = $('#admPastor');
     if(pBtn) pBtn.hidden = !isMaster;
+    var psBtn = $('#atabPastorBtn');
+    if(psBtn) psBtn.hidden = !isMaster;
+    if(!isMaster && state.tab === 'pastor') setTab('jubo');
     if(!isMaster && (state.tab === 'account' || state.tab === 'site')) setTab('jubo');
   }
   function openApp(){
@@ -575,7 +588,7 @@
   }
 
   /* ---------------- 탭 ---------------- */
-  var TAB_PANEL = { jubo: 'atabJubo', offer: 'atabOffer', fin: 'atabFin', month: 'atabMonth', worship: 'atabWorship', sermon: 'atabSermon', account: 'atabAccount', site: 'atabSite' };
+  var TAB_PANEL = { jubo: 'atabJubo', offer: 'atabOffer', fin: 'atabFin', month: 'atabMonth', worship: 'atabWorship', sermon: 'atabSermon', account: 'atabAccount', site: 'atabSite' , pastor: 'atabPastor' };
   function setTab(n){
     if(!TAB_PANEL[n]) n = 'jubo';
     state.tab = n;
@@ -585,6 +598,7 @@
     if(n === 'month') renderMonth();
     if(n === 'account') loadMembers();
     if(n === 'site') loadSiteTab();
+    if(n === 'pastor'){ var pf = $('#pastorFrame'); if(pf && pf.getAttribute('src') === 'about:blank') pf.setAttribute('src', 'pastor.html'); }
     if(n === 'worship' || n === 'sermon') rsOpenTab();
   }
   $$('.ms-tab[data-atab]').forEach(function(b){
