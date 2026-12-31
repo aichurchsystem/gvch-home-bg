@@ -40,7 +40,8 @@
       <p class="adm-gate-lead">관리자 페이지는 목사님(마스터)만 들어옵니다.<br>관리자 키를 넣어 주세요.</p>
       <form id="admForm" autocomplete="off" novalidate>
         <label class="sr" for="admKey">관리자 키</label>
-        <input type="text" id="admKey" class="adm-key" placeholder="관리자 키 (입력한 글자가 그대로 보입니다)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" lang="ko">
+        <input type="password" id="admKey" class="adm-key" placeholder="관리자 키를 입력해 주세요" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" lang="ko">
+        <button type="button" class="adm-btn line" id="admKeyTog" aria-label="관리자 키 보기">보기</button>
         <button type="submit" class="adm-btn" id="admGo">들어가기</button>
       </form>
       <label class="adm-keep" for="admKeep"><input type="checkbox" id="admKeep"><span>이 컴퓨터에서 계속 로그인</span><small>창을 닫았다 다시 와도 이 컴퓨터에서는 바로 들어갑니다. 공용 컴퓨터에서는 끄세요.</small></label>
@@ -393,6 +394,13 @@
   /* ---------------- 잠금 · 열기 (서버 로그인) ---------------- */
   var gate = $('#admGate'), app = $('#admApp'), keyIn = $('#admKey'), errEl = $('#admErr'), goBtn = $('#admGo');
   var echoEl = $('#admEcho');
+  var keyTog = $('#admKeyTog');
+  if (keyTog) keyTog.addEventListener('click', function(){
+    var hidden = keyIn.type === 'password';
+    keyIn.type = hidden ? 'text' : 'password';
+    keyTog.textContent = hidden ? '가리기' : '보기';
+    keyTog.setAttribute('aria-label', hidden ? '관리자 키 가리기' : '관리자 키 보기');
+  });
   function echoKey(){ if(echoEl) echoEl.textContent = keyIn.value ? '입력한 글자: ' + keyIn.value : ''; }
   keyIn.addEventListener('input', echoKey);
   keyIn.addEventListener('keyup', echoKey);
