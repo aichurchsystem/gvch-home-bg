@@ -60,6 +60,7 @@
       </div>
       <div class="adm-head-act">
         <span class="adm-sess" id="admSess"></span>
+        <a class="adm-btn line sm" id="admPastor" href="pastor.html" hidden>담임 목사 페이지</a>
         <button type="button" class="adm-btn line sm" id="admLock">로그아웃</button>
       </div>
     </div>
@@ -557,6 +558,8 @@
     if(accBtn) accBtn.hidden = !isMaster;
     var siteBtn = $('#atabSiteBtn');
     if(siteBtn) siteBtn.hidden = !isMaster;
+    var pBtn = $('#admPastor');
+    if(pBtn) pBtn.hidden = !isMaster;
     if(!isMaster && (state.tab === 'account' || state.tab === 'site')) setTab('jubo');
   }
   function openApp(){
