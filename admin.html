@@ -89,6 +89,7 @@
         <button type="button" class="adm-btn" id="admNew">+ 새 주보 올리기</button>
         <button type="button" class="adm-btn line" id="admTplBtn">주보 PPT 템플릿</button>
       </div>
+      <div class="jb-pager" id="jbPager" aria-live="polite"></div>
       <div class="bd-table" id="jbList" aria-label="주보 목록"></div>
       <article class="jb-detail bd-detail" id="jbDetail" aria-live="polite"></article>
 
@@ -172,6 +173,8 @@
         <input class="bd-search" id="ofSearch" type="search" placeholder="날짜 · 제목으로 찾기" aria-label="주일 헌금 내역 검색">
         <button type="button" class="adm-btn" id="ofNew">+ 새 헌금 내역 올리기</button>
       </div>
+      <div class="uupg-chips" id="ofYears" role="tablist" aria-label="헌금 연도 선택"></div>
+      <div class="jb-pager" id="ofPager" aria-live="polite"></div>
       <div class="bd-table" id="ofList" aria-label="주일 헌금 내역 목록"></div>
       <div class="bd-detail" id="ofDetail" aria-live="polite"></div>
 
@@ -202,6 +205,8 @@
         <input class="bd-search" id="finSearch" type="search" placeholder="제목 · 날짜로 찾기" aria-label="재정보고 자료실 검색">
         <button type="button" class="adm-btn" id="finNew">+ 새 글 올리기</button>
       </div>
+      <div class="uupg-chips" id="finYears" role="tablist" aria-label="재정보고 연도 선택"></div>
+      <div class="jb-pager" id="finPager" aria-live="polite"></div>
       <div class="bd-table" id="finList" aria-label="재정보고 자료실 목록"></div>
       <div class="bd-detail" id="finDetail" aria-live="polite"></div>
 
@@ -255,6 +260,8 @@
         <input class="bd-search" id="monthSearch" type="search" placeholder="제목 · 날짜로 찾기" aria-label="자료실 검색">
         <button type="button" class="adm-btn" id="monthNew">+ 새 글 올리기</button>
       </div>
+      <div class="uupg-chips" id="monthYears" role="tablist" aria-label="자료실 연도 선택"></div>
+      <div class="jb-pager" id="monthPager" aria-live="polite"></div>
       <div class="bd-table" id="monthList" aria-label="자료실 목록"></div>
       <div class="bd-detail" id="monthDetail" aria-live="polite"></div>
 
@@ -439,7 +446,7 @@
   var DRAFT_FIN = 'gvch_adm_fin_v1';
   var DRAFT_MONTH = 'gvch_adm_month_v1';
   var loaded = false;
-  var state = { issues: [], imgs: {}, days: [], year: 'all', q: '', week: '', ofDate: '', ofQ: '', finQ: '', monthQ: '', finSel: '', monthSel: '', tab: 'jubo', editing: false, sess: null };
+  var state = { issues: [], imgs: {}, days: [], year: 'all', jbPage: 0, ofYear: 'all', ofPage: 0, finYear: 'all', finPage: 0, monthYear: 'all', monthPage: 0, q: '', week: '', ofDate: '', ofQ: '', finQ: '', monthQ: '', finSel: '', monthSel: '', tab: 'jubo', editing: false, sess: null };
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function md(s){ return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
@@ -591,7 +598,9 @@
     days.sort(function(a, b){ return a.date < b.date ? 1 : -1; });
     state.days = days;
 
-    state.year = 'all';
+    var ys0 = yearsOf();
+    state.year = ys0.length ? ys0[0] : 'all';
+    state.jbPage = 0;
     state.week = base.length ? base[0].week : '';
     state.ofDate = days.length ? days[0].date : '';
   }
@@ -700,27 +709,72 @@
     if(!rows.length) h += '<p class="bd-empty">해당하는 글이 없습니다.</p>';
     $(sel).innerHTML = h;
   }
+  var JB_PER = 4;
+  function yearsOfDates(arr, getD){
+    var ys = [];
+    arr.forEach(function(it){ var y = String(getD(it) || '').slice(0, 4); if(y && ys.indexOf(y) < 0) ys.push(y); });
+    ys.sort(function(a, b){ return a < b ? 1 : -1; });
+    return ys;
+  }
+  function yearChipsHTML(selKey, ys, curYear, arr, getD, allLabel){
+    var h = '<button type="button" class="uupg-chip' + (curYear === 'all' ? ' on' : '') + '" data-y="all">' + allLabel + ' <small>(' + arr.length + ')</small></button>';
+    ys.forEach(function(y){
+      var n = arr.filter(function(it){ return String(getD(it) || '').slice(0, 4) === y; }).length;
+      h += '<button type="button" class="uupg-chip' + (curYear === y ? ' on' : '') + '" data-y="' + y + '">' + y + '년 <small>(' + n + ')</small></button>';
+    });
+    return h;
+  }
+  function pagerHTML(sel, page, total, unit){
+    var pages = Math.max(1, Math.ceil(total / JB_PER));
+    if(page > pages - 1) page = pages - 1;
+    if(page < 0) page = 0;
+    var from = page * JB_PER;
+    if(total <= JB_PER) return '<span class="jb-pg-now">' + total + unit + '</span>';
+    return '<button type="button" class="jb-pg-btn" data-pg="-1"' + (page <= 0 ? ' disabled' : '') + ' aria-label="이전 4' + unit + '">‹ 이전</button>'
+      + '<span class="jb-pg-now">' + (from + 1) + '–' + Math.min(from + JB_PER, total) + ' / ' + total + unit + ' · ' + (page + 1) + '/' + pages + '</span>'
+      + '<button type="button" class="jb-pg-btn" data-pg="1"' + (page >= pages - 1 ? ' disabled' : '') + ' aria-label="다음 4' + unit + '">다음 ›</button>';
+  }
   function renderList(){
     var arr = filteredIssues();
     var total = state.issues.length;
-    var rows = arr.map(function(it){
+    var pages = Math.max(1, Math.ceil(arr.length / JB_PER));
+    if(state.jbPage > pages - 1) state.jbPage = pages - 1;
+    if(state.jbPage < 0) state.jbPage = 0;
+    var from = state.jbPage * JB_PER;
+    var pageArr = arr.slice(from, from + JB_PER);
+    var rows = pageArr.map(function(it){
       var idx = state.issues.indexOf(it);
       var tag = it._draft ? '임시' : (state.imgs[it.week] ? '발행본' : '');
       return { k: it.week, num: total - idx, title: issueLabel(it) + (it.issue ? ' [' + esc(it.issue) + ']' : '') + (it.sermon ? ' · ' + it.sermon : ''), date: fmtDot(it.week), tag: tag, tagCls: it._draft ? 'draft' : '' };
     });
     boardRows('#jbList', rows, state.week);
-    $('#jbCap').textContent = '전체 ' + state.issues.length + '회 · 보이는 주보 ' + arr.length + '회 · 발행본 이미지 ' + Object.keys(state.imgs).length + '주';
+    var pg = $('#jbPager');
+    if(arr.length <= JB_PER){
+      pg.innerHTML = '<span class="jb-pg-now">' + (state.year === 'all' ? '전체' : state.year + '년') + ' · ' + arr.length + '주</span>';
+    } else {
+      pg.innerHTML = '<button type="button" class="jb-pg-btn" data-pg="-1"' + (state.jbPage <= 0 ? ' disabled' : '') + ' aria-label="이전 4주">‹ 이전</button>'
+        + '<span class="jb-pg-now">' + (from + 1) + '–' + Math.min(from + JB_PER, arr.length) + ' / ' + arr.length + '주 · ' + (state.jbPage + 1) + '/' + pages + '</span>'
+        + '<button type="button" class="jb-pg-btn" data-pg="1"' + (state.jbPage >= pages - 1 ? ' disabled' : '') + ' aria-label="다음 4주">다음 ›</button>';
+    }
+    $('#jbCap').textContent = (state.year === 'all' ? '전체 ' : state.year + '년 ') + arr.length + '주 중 ' + pageArr.length + '주만 보임 · 발행본 이미지 ' + Object.keys(state.imgs).length + '주';
   }
+  $('#jbPager').addEventListener('click', function(e){
+    var b = e.target.closest('.jb-pg-btn'); if(!b || b.disabled) return;
+    state.jbPage += parseInt(b.getAttribute('data-pg'), 10);
+    renderList();
+    var l = $('#jbList'); if(l && l.scrollIntoView) l.scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
   $('#admYears').addEventListener('click', function(e){
     var b = e.target.closest('.uupg-chip'); if(!b) return;
-    state.year = b.getAttribute('data-y'); renderYears(); renderList();
+    state.year = b.getAttribute('data-y'); state.jbPage = 0; renderYears(); renderList();
   });
-  $('#admSearch').addEventListener('input', function(e){ state.q = e.target.value || ''; renderList(); });
+  $('#admSearch').addEventListener('input', function(e){ state.q = e.target.value || ''; state.jbPage = 0; renderList(); });
   $('#jbList').addEventListener('click', function(e){
     var b = e.target.closest('.bd-row'); if(!b) return;
     state.week = b.getAttribute('data-k');
     $$('#jbList .bd-row').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-k') === state.week); });
     renderDetail();
+    var d = $('#jbDetail'); if(d && d.scrollIntoView) d.scrollIntoView({behavior:'smooth', block:'nearest'});
   });
   function findIssue(w){ for(var i = 0; i < state.issues.length; i++) if(state.issues[i].week === w) return state.issues[i]; return null; }
 
@@ -927,7 +981,10 @@
       if(r.offering){ var da = lsGet(DRAFT_OFFER); putDay(da, r.offering); lsSet(DRAFT_OFFER, da); }
       state.week = r.issue.week;
       var off = { days: (state.days || []).filter(function(d){ return !d._draft; }) };
-      initData(off); state.week = r.issue.week; if(r.offering) state.ofDate = r.offering.date;
+      initData(off); state.week = r.issue.week;
+      state.year = String(r.issue.week || '').slice(0,4) || state.year;
+      var fIdx = filteredIssues().findIndex(function(x){ return x.week === r.issue.week; });
+      state.jbPage = fIdx >= 0 ? Math.floor(fIdx / JB_PER) : 0; if(r.offering) state.ofDate = r.offering.date;
       renderYears(); renderList(); renderDetail(); renderOffer();
       closeForm();
       alert('이 브라우저에 임시로 저장했습니다. 실제 홈페이지에 올리려면 [JSON 내려받기]로 받은 파일을 에스더에게 넘겨 주세요.');
@@ -973,14 +1030,35 @@
   function renderOffer(){
     var days = state.days || [];
     var q = String(state.ofQ || '').trim().toLowerCase();
-    var arr = days.filter(function(d){ return !q || (ofLabel(d) + ' ' + d.date + ' 주일 헌금').toLowerCase().indexOf(q) >= 0; });
-    var rows = arr.map(function(d){
+    var getD = function(d){ return d.date; };
+    var ys = yearsOfDates(days, getD);
+    if(state.ofYear === 'all' && ys.length && !state._ofYearSet){ state.ofYear = ys[0]; state._ofYearSet = true; }
+    $('#ofYears').innerHTML = yearChipsHTML('#ofYears', ys, state.ofYear, days, getD, '전체');
+    var arr = days.filter(function(d){
+      if(state.ofYear !== 'all' && String(d.date || '').slice(0, 4) !== state.ofYear) return false;
+      return !q || (ofLabel(d) + ' ' + d.date + ' 주일 헌금').toLowerCase().indexOf(q) >= 0;
+    });
+    var pages = Math.max(1, Math.ceil(arr.length / JB_PER));
+    if(state.ofPage > pages - 1) state.ofPage = pages - 1;
+    if(state.ofPage < 0) state.ofPage = 0;
+    var from = state.ofPage * JB_PER;
+    var pageArr = arr.slice(from, from + JB_PER);
+    var rows = pageArr.map(function(d){
       return { k: d.date, num: days.length - days.indexOf(d), title: ofLabel(d) + ' 주일 헌금', date: fmtDot(d.date), tag: d._draft ? '임시' : '', tagCls: d._draft ? 'draft' : '' };
     });
     boardRows('#ofList', rows, state.ofDate);
-    $('#ofCap').textContent = days.length ? ('모두 ' + days.length + '주 · ' + ofLabel(days[days.length - 1]) + ' ~ ' + ofLabel(days[0])) : '';
+    $('#ofPager').innerHTML = pagerHTML('#ofPager', state.ofPage, arr.length, '주');
+    $('#ofCap').textContent = days.length ? ((state.ofYear === 'all' ? '전체 ' : state.ofYear + '년 ') + arr.length + '주 중 ' + pageArr.length + '주만 보임 · ' + ofLabel(days[days.length - 1]) + ' ~ ' + ofLabel(days[0])) : '';
     renderOfferDetail();
   }
+  $('#ofYears').addEventListener('click', function(e){
+    var b = e.target.closest('.uupg-chip'); if(!b) return;
+    state.ofYear = b.getAttribute('data-y'); state._ofYearSet = true; state.ofPage = 0; renderOffer();
+  });
+  $('#ofPager').addEventListener('click', function(e){
+    var b = e.target.closest('.jb-pg-btn'); if(!b || b.disabled) return;
+    state.ofPage += parseInt(b.getAttribute('data-pg'), 10); renderOffer();
+  });
   function renderOfferDetail(){
     var d = null;
     for(var i = 0; i < state.days.length; i++) if(state.days[i].date === state.ofDate) d = state.days[i];
@@ -1011,6 +1089,7 @@
     var b = e.target.closest('.bd-row'); if(!b) return;
     state.ofDate = b.getAttribute('data-k');
     renderOffer();
+    var d = $('#ofDetail'); if(d && d.scrollIntoView) d.scrollIntoView({behavior:'smooth', block:'nearest'});
   });
 
   /* ---------------- 계정 관리 (마스터만) ---------------- */
@@ -1273,7 +1352,7 @@
     ofCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   $('#ofCancel').addEventListener('click', function(){ ofCard.hidden = true; });
-  $('#ofSearch').addEventListener('input', function(e){ state.ofQ = e.target.value || ''; renderOffer(); });
+  $('#ofSearch').addEventListener('input', function(e){ state.ofQ = e.target.value || ''; state.ofPage = 0; renderOffer(); });
   function parseOfferingText(txt){
     var lines = String(txt || '').split(/\n/).map(function(s){ return s.trim(); }).filter(Boolean);
     var groups = lines.map(function(l){
@@ -1321,11 +1400,25 @@
     var isFin = kind === 'fin';
     var arr = boardExtra(kind);
     var q = String((isFin ? state.finQ : state.monthQ) || '').trim().toLowerCase();
-    var view = arr.filter(function(x){ return !q || (x.title + ' ' + x.date + ' ' + (x.body || '')).toLowerCase().indexOf(q) >= 0; });
+    var getD = function(x){ return x.date; };
+    var ys = yearsOfDates(arr, getD);
+    var yKey = isFin ? 'finYear' : 'monthYear', pKey = isFin ? 'finPage' : 'monthPage', setKey = '_' + kind + 'YearSet';
+    if(state[yKey] === 'all' && ys.length && !state[setKey]){ state[yKey] = ys[0]; state[setKey] = true; }
+    $(isFin ? '#finYears' : '#monthYears').innerHTML = yearChipsHTML('', ys, state[yKey], arr, getD, '전체');
+    var view = arr.filter(function(x){
+      if(state[yKey] !== 'all' && String(x.date || '').slice(0, 4) !== state[yKey]) return false;
+      return !q || (x.title + ' ' + x.date + ' ' + (x.body || '')).toLowerCase().indexOf(q) >= 0;
+    });
+    var pages = Math.max(1, Math.ceil(view.length / JB_PER));
+    if(state[pKey] > pages - 1) state[pKey] = pages - 1;
+    if(state[pKey] < 0) state[pKey] = 0;
+    var from = state[pKey] * JB_PER;
+    var pageArr = view.slice(from, from + JB_PER);
     var sel = isFin ? state.finSel : state.monthSel;
-    var rows = view.map(function(x, i){ return { k: x.id, num: view.length - i, title: x.title, date: fmtDot(x.date), tag: x._draft ? '임시' : '', tagCls: x._draft ? 'draft' : '' }; });
+    var rows = pageArr.map(function(x, i){ return { k: x.id, num: view.length - (from + i), title: x.title, date: fmtDot(x.date), tag: x._draft ? '임시' : '', tagCls: x._draft ? 'draft' : '' }; });
     boardRows(isFin ? '#finList' : '#monthList', rows, sel);
-    $(isFin ? '#finCap' : '#monthCap').textContent = '모두 ' + arr.length + '건 · 보이는 글 ' + view.length + '건';
+    $(isFin ? '#finPager' : '#monthPager').innerHTML = pagerHTML('', state[pKey], view.length, '건');
+    $(isFin ? '#finCap' : '#monthCap').textContent = '모두 ' + arr.length + '건 · ' + (state[yKey] === 'all' ? '' : state[yKey] + '년 ') + view.length + '건 중 ' + pageArr.length + '건만 보임';
     var cur = null; for(var i = 0; i < arr.length; i++) if(arr[i].id === sel) cur = arr[i];
     if(!cur) cur = arr[0];
     var box = $(isFin ? '#finDetail' : '#monthDetail');
@@ -1370,8 +1463,10 @@
     $(selId + 'New').addEventListener('click', function(){ openBoardCard(kind); });
     $(selId + 'Cancel').addEventListener('click', function(){ $(selId + 'Card').hidden = true; });
     $(selId + 'Save').addEventListener('click', function(){ saveBoardCard(kind); });
-    $(selId + 'Search').addEventListener('input', function(e){ if(isFin) state.finQ = e.target.value || ''; else state.monthQ = e.target.value || ''; renderBoard(kind); });
-    $(selId + 'List').addEventListener('click', function(e){ var b = e.target.closest('.bd-row'); if(!b) return; if(isFin) state.finSel = b.getAttribute('data-k'); else state.monthSel = b.getAttribute('data-k'); renderBoard(kind); });
+    $(selId + 'Search').addEventListener('input', function(e){ if(isFin){ state.finQ = e.target.value || ''; state.finPage = 0; } else { state.monthQ = e.target.value || ''; state.monthPage = 0; } renderBoard(kind); });
+    $(selId + 'Years').addEventListener('click', function(e){ var b = e.target.closest('.uupg-chip'); if(!b) return; if(isFin){ state.finYear = b.getAttribute('data-y'); state._finYearSet = true; state.finPage = 0; } else { state.monthYear = b.getAttribute('data-y'); state._monthYearSet = true; state.monthPage = 0; } renderBoard(kind); });
+    $(selId + 'Pager').addEventListener('click', function(e){ var b = e.target.closest('.jb-pg-btn'); if(!b || b.disabled) return; if(isFin) state.finPage += parseInt(b.getAttribute('data-pg'), 10); else state.monthPage += parseInt(b.getAttribute('data-pg'), 10); renderBoard(kind); });
+    $(selId + 'List').addEventListener('click', function(e){ var b = e.target.closest('.bd-row'); if(!b) return; if(isFin) state.finSel = b.getAttribute('data-k'); else state.monthSel = b.getAttribute('data-k'); renderBoard(kind); var dd = $(selId + 'Detail'); if(dd && dd.scrollIntoView) dd.scrollIntoView({behavior:'smooth', block:'nearest'}); });
     $(selId + 'Detail').addEventListener('click', function(e){
       var b = e.target.closest('[data-bdel]'); if(!b) return;
       var id = b.getAttribute('data-bdel');
