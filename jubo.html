@@ -422,7 +422,7 @@
     [$('#jvPpt'), $('#jbPptTab'), $('#pheroPpt')].forEach(function(a){
       if(!a) return;
       a.hidden = !pfile;
-      if(a.id === 'pheroPpt'){ a.style.display = pfile ? '' : 'none'; }
+      a.style.display = pfile ? '' : 'none';
       if(pfile){ a.href = pfile; a.download = '글로벌비전교회-예배주보-' + d.week + '.pptx'; }
     });
     updateWeekNav(d);
