@@ -9,7 +9,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <title>관리자 — 글로벌비전교회</title>
-<meta name="description" content="글로벌비전교회 홈페이지 관리자 — 주보 자료실 · 주일 헌금 내역 · 재정보고 자료실 · 월례회 보고 자료실">
+<meta name="description" content="글로벌비전교회 홈페이지 관리자 — 주보 자료실 · 주일 헌금 내역 · 재정보고 자료실 · 자료실">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,7 +73,7 @@
       <button type="button" class="ms-tab on" role="tab" id="atabJuboBtn" aria-controls="atabJubo" aria-selected="true" data-atab="jubo">주보 자료실</button>
       <button type="button" class="ms-tab" role="tab" id="atabOfferBtn" aria-controls="atabOffer" aria-selected="false" data-atab="offer">주일 헌금 내역</button>
       <button type="button" class="ms-tab" role="tab" id="atabFinBtn" aria-controls="atabFin" aria-selected="false" data-atab="fin">재정보고 자료실</button>
-      <button type="button" class="ms-tab" role="tab" id="atabMonthBtn" aria-controls="atabMonth" aria-selected="false" data-atab="month">월례회 보고 자료실</button>
+      <button type="button" class="ms-tab" role="tab" id="atabMonthBtn" aria-controls="atabMonth" aria-selected="false" data-atab="month">자료실</button>
       <button type="button" class="ms-tab" role="tab" id="atabWorshipBtn" aria-controls="atabWorship" aria-selected="false" data-atab="worship">예배 담당자</button>
       <button type="button" class="ms-tab" role="tab" id="atabSermonBtn" aria-controls="atabSermon" aria-selected="false" data-atab="sermon">예배 설교자</button>
       <button type="button" class="ms-tab" role="tab" id="atabAccountBtn" aria-controls="atabAccount" aria-selected="false" data-atab="account" hidden>계정 관리</button>
@@ -87,6 +87,7 @@
         <div class="uupg-chips" id="admYears" role="tablist" aria-label="연도 선택"></div>
         <input class="jb-search" id="admSearch" type="search" placeholder="날짜 · 설교 제목 · 본문으로 찾기" aria-label="주보 검색">
         <button type="button" class="adm-btn" id="admNew">+ 새 주보 올리기</button>
+        <button type="button" class="adm-btn line" id="admTplBtn">주보 PPT 템플릿</button>
       </div>
       <div class="bd-table" id="jbList" aria-label="주보 목록"></div>
       <article class="jb-detail bd-detail" id="jbDetail" aria-live="polite"></article>
@@ -140,6 +141,26 @@
         </div>
         <p class="adm-err" id="nwErr" role="alert"></p>
         <p class="adm-fine nw-fine">발행본 이미지(앞면·뒤면)는 <b>work/주보-재제작/발행/2026/</b>에 <b>주보-YYYYMMDD-앞.png</b>·<b>주보-YYYYMMDD-뒤.png</b>로 넣고 <b>build/make_jubo_images.py</b>를 돌리면 주보 자료실과 교회 주보 화면에 함께 붙습니다.</p>
+      </section>
+
+      <!-- 주보 PPT 템플릿 (마스터 전용) -->
+      <section class="nw-card" id="pptCard" hidden aria-label="주보 PPT 템플릿">
+        <div class="nw-head">
+          <h3>주보 PPT 템플릿</h3>
+          <span>목사님이 기본 템플릿을 올려 두면, 에스더가 그 템플릿에 맞춰 매주 주보 PPT를 만듭니다.</span>
+        </div>
+        <p class="adm-cap" id="pptNow">불러오는 중…</p>
+        <div class="nw-actions">
+          <a class="adm-btn line sm" id="pptDown" href="#" target="_blank" rel="noopener" hidden>템플릿 내려받기</a>
+          <button type="button" class="adm-btn line sm" id="pptDel" hidden>템플릿 지우기</button>
+        </div>
+        <label class="nw-full">새 템플릿 파일 <span>(.pptx · .potx · .odp — 한 파일 20MB까지)</span><input type="file" id="pptFile" accept=".pptx,.potx,.odp,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.presentationml.template,application/vnd.oasis.opendocument.presentation"></label>
+        <div class="nw-actions">
+          <button type="button" class="adm-btn" id="pptUp">템플릿 올리기</button>
+        </div>
+        <p class="adm-err" id="pptErr" role="alert"></p>
+        <p class="ac-ok" id="pptOk"></p>
+        <p class="adm-fine">내려받기 주소: <span id="pptUrl"></span></p>
       </section>
 
       <p class="adm-cap" id="jbCap"></p>
@@ -204,25 +225,49 @@
       <p class="adm-cap" id="finCap"></p>
     </section>
 
-    <!-- ================= 월례회 보고 자료실 ================= -->
+    <!-- ================= 자료실 (악보 · 주보 PPT 템플릿 파일 · 글) ================= -->
     <section class="adm-panel" id="atabMonth" role="tabpanel" aria-labelledby="atabMonthBtn">
+      <div class="ac-head">
+        <div>
+          <p class="adm-kicker2">자료실 · 악보 · 주보 PPT 템플릿</p>
+          <h2 class="of-title">자료실</h2>
+          <p class="of-lead">악보와 주보 PPT 템플릿 파일을 올려 두는 곳입니다. 올린 파일에는 <b>누구나 내려받을 수 있는 주소</b>가 함께 생깁니다. 한 파일 <b>20MB까지</b> 올릴 수 있습니다.</p>
+        </div>
+      </div>
+
+      <!-- 자료실 파일 (악보 · PPT 템플릿) — 마스터 전용 -->
+      <section class="nw-card" id="docCard" hidden aria-label="자료실 파일 올리기">
+        <div class="nw-head">
+          <h3>자료실 파일 올리기</h3>
+          <span>악보(PDF · 사진 · 악보 파일) · PPT 템플릿(.pptx · .potx · .odp) 등 — 파일을 고르고 「파일 올리기」를 누르면 바로 서버에 저장됩니다.</span>
+        </div>
+        <label class="nw-full">올릴 파일 <span>(한 파일 20MB까지 · 여러 파일은 하나씩 올려 주세요)</span><input type="file" id="docFile"></label>
+        <div class="nw-actions">
+          <button type="button" class="adm-btn" id="docUp">파일 올리기</button>
+        </div>
+        <p class="adm-err" id="docErr" role="alert"></p>
+        <p class="ac-ok" id="docOk"></p>
+        <div class="ac-list" id="docList" aria-live="polite"></div>
+        <p class="adm-cap" id="docCap"></p>
+      </section>
+
       <div class="bd-toolbar">
-        <input class="bd-search" id="monthSearch" type="search" placeholder="제목 · 날짜로 찾기" aria-label="월례회 보고 자료실 검색">
+        <input class="bd-search" id="monthSearch" type="search" placeholder="제목 · 날짜로 찾기" aria-label="자료실 검색">
         <button type="button" class="adm-btn" id="monthNew">+ 새 글 올리기</button>
       </div>
-      <div class="bd-table" id="monthList" aria-label="월례회 보고 자료실 목록"></div>
+      <div class="bd-table" id="monthList" aria-label="자료실 목록"></div>
       <div class="bd-detail" id="monthDetail" aria-live="polite"></div>
 
-      <section class="nw-card" id="monthCard" hidden aria-label="월례회 보고 자료실 새 글">
+      <section class="nw-card" id="monthCard" hidden aria-label="자료실 새 글">
         <div class="nw-head">
-          <h3>월례회 보고 자료실 새 글</h3>
+          <h3>자료실 새 글</h3>
           <span>여기서 저장한 글은 <b>이 브라우저에만</b> 임시로 남습니다. 서버 자동 저장은 아직 연결하지 않았습니다.</span>
         </div>
         <div class="nw-grid nw-two">
           <label>날짜<input type="date" id="monthDate"></label>
-          <label>제목<input id="monthTitle" placeholder="예) 2026년 12월 월례회 보고"></label>
+          <label>제목<input id="monthTitle" placeholder="예) 자료실 안내"></label>
         </div>
-        <label class="nw-full">내용 · 메모<textarea id="monthBody" rows="5" placeholder="월례회 보고 자료실 내용, 첨부 안내"></textarea></label>
+        <label class="nw-full">내용 · 메모<textarea id="monthBody" rows="5" placeholder="자료실 내용, 첨부 안내"></textarea></label>
         <div class="nw-actions">
           <button type="button" class="adm-btn" id="monthSave">임시 저장</button>
           <button type="button" class="adm-btn line" id="monthCancel">닫기</button>
@@ -297,8 +342,8 @@
         <tbody>
           <tr><td><b>일반 성도</b></td><td class="y">○</td><td class="n">✗</td><td>관리자 페이지에 들어오지 못함</td><td class="n">—</td></tr>
           <tr><td><b>중직자</b></td><td class="y">○</td><td class="n">✗</td><td>관리자 페이지에 들어오지 못함</td><td class="n">—</td></tr>
-          <tr><td><b>교육자</b></td><td class="y">○</td><td class="y">○</td><td>교회 자료실(4개 게시판: 주보·헌금·재정보고·월례회) — <b>계정 관리·홈 편집은 안 보임</b></td><td>그 회원 이름</td></tr>
-          <tr><td><b>마스터</b> (목사님)</td><td class="y">○</td><td class="y">○</td><td>전부 — 주보 자료실 · 주일 헌금 내역 · 재정보고 자료실 · 월례회 보고 자료실 · 계정 관리 · 홈페이지 관리</td><td><b>관리자</b></td></tr>
+          <tr><td><b>교육자</b></td><td class="y">○</td><td class="y">○</td><td>교회 자료실(4개 게시판: 주보·헌금·재정보고·자료실) — <b>계정 관리·홈 편집은 안 보임</b></td><td>그 회원 이름</td></tr>
+          <tr><td><b>마스터</b> (목사님)</td><td class="y">○</td><td class="y">○</td><td>전부 — 주보 자료실 · 주일 헌금 내역 · 재정보고 자료실 · 자료실(악보 · PPT 템플릿 파일) · 계정 관리 · 홈페이지 관리</td><td><b>관리자</b></td></tr>
         </tbody>
       </table>
 
@@ -576,6 +621,12 @@
     if(pBtn) pBtn.hidden = !isMaster;
     var psBtn = $('#atabPastorBtn');
     if(psBtn) psBtn.hidden = !isMaster;
+    var pptCard = $('#pptCard');
+    if(pptCard) pptCard.hidden = !isMaster;
+    var tplBtn0 = $('#admTplBtn');
+    if(tplBtn0) tplBtn0.hidden = !isMaster;
+    var docCard = $('#docCard');
+    if(docCard) docCard.hidden = !isMaster;
     if(!isMaster && state.tab === 'pastor') setTab('jubo');
     if(!isMaster && (state.tab === 'account' || state.tab === 'site')) setTab('jubo');
   }
@@ -586,6 +637,7 @@
     renderYears(); renderList(); renderDetail();
     renderOffer();
     renderFin(); renderMonth();
+    loadTpl(); loadDocs();
     window.scrollTo(0, 0);
   }
 
@@ -597,7 +649,7 @@
     $$('.ms-tab[data-atab]').forEach(function(x){ var on = x.getAttribute('data-atab') === n; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
     Object.keys(TAB_PANEL).forEach(function(k){ var p = $('#' + TAB_PANEL[k]); if(p) p.classList.toggle('on', k === n); });
     if(n === 'fin') renderFin();
-    if(n === 'month') renderMonth();
+    if(n === 'month'){ renderMonth(); loadDocs(); }
     if(n === 'account') loadMembers();
     if(n === 'site') loadSiteTab();
     if(n === 'pastor'){ var pf = $('#pastorFrame'); if(pf && pf.getAttribute('src') === 'about:blank') pf.setAttribute('src', 'pastor.html'); }
@@ -1257,7 +1309,7 @@
     });
   });
 
-  /* ---------------- 재정보고 자료실 · 월례회 보고 자료실 ---------------- */
+  /* ---------------- 재정보고 자료실 · 자료실 ---------------- */
   function boardExtra(kind){
     var ex = (window.GVCH_BOARD_EXTRA && window.GVCH_BOARD_EXTRA[kind]) || [];
     var arr = ex.map(function(x){ return { id: x.id || ('ex-' + x.date), date: x.date, title: x.title, by: x.by || '관리자', body: x.body || '', att: x.att || [], note: x.note || '' }; });
@@ -1278,7 +1330,7 @@
     if(!cur) cur = arr[0];
     var box = $(isFin ? '#finDetail' : '#monthDetail');
     if(!cur){
-      box.innerHTML = '<p class="jlist-empty">' + (isFin ? '재정보고 자료가 없습니다.' : '월례회 보고 자료가 없습니다.') + '</p>';
+      box.innerHTML = '<p class="jlist-empty">' + (isFin ? '재정보고 자료가 없습니다.' : '자료실에 올린 글이 없습니다.') + '</p>';
       return;
     }
     var h = '<header class="jbd-head"><p class="jbd-kicker">' + esc(fmtDot(cur.date)) + ' · ' + esc(cur.by || '관리자') + (cur._draft ? ' · 임시(이 브라우저)' : '') + '</p>'
@@ -1331,6 +1383,164 @@
   });
   function renderFin(){ renderBoard('fin'); }
   function renderMonth(){ renderBoard('month'); }
+
+  /* ---------------- 파일: 주보 PPT 템플릿 · 자료실 (서버 저장 · 조각 올리기, 2026-12-31) ----------------
+     Netlify Function 요청 한도 6MB 때문에 파일을 3MiB 조각으로 나누어 올리고(fileNew → filePart × n → fileFinish),
+     내려받기는 서버가 스트림으로 돌려준다(최대 20MB). 올리기·지우기는 마스터만, 목록·내려받기는 공개. */
+  var FILE_MAX = 20 * 1000 * 1000;
+  function isMasterSess(){ return !!(state.sess && state.sess.role === 'master'); }
+  function fmtBytes(n){ n = Number(n) || 0; if(n >= 1000000) return (n / 1048576).toFixed(1) + 'MB'; if(n >= 1024) return Math.round(n / 1024) + 'KB'; return n + 'B'; }
+  function fmtWhen(ms){ var d = new Date(Number(ms) || 0); if(isNaN(d.getTime())) return ''; return d.getFullYear() + '. ' + pad2(d.getMonth() + 1) + '. ' + pad2(d.getDate()) + '. ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  function pickExt(name){ var m = /\.([A-Za-z0-9]{1,8})$/.exec(String(name || '')); return m ? m[1].toLowerCase() : ''; }
+  function readB64(blob){
+    return new Promise(function(res, rej){
+      var fr = new FileReader();
+      fr.onload = function(){ var s = String(fr.result || ''); var i = s.indexOf(','); res(i >= 0 ? s.slice(i + 1) : s); };
+      fr.onerror = function(){ rej(new Error('파일을 읽지 못했습니다.')); };
+      fr.readAsDataURL(blob);
+    });
+  }
+  function uploadFile(slot, file, onProg){
+    if(!isMasterSess()) return Promise.reject(new Error('파일 올리기는 마스터만 할 수 있습니다.'));
+    if(!file) return Promise.reject(new Error('올릴 파일을 먼저 골라 주세요.'));
+    if(file.size <= 0) return Promise.reject(new Error('빈 파일은 올릴 수 없습니다.'));
+    if(file.size > FILE_MAX) return Promise.reject(new Error('파일이 너무 큽니다. 한 파일 20MB까지 올릴 수 있습니다. (' + fmtBytes(file.size) + ')'));
+    var upId = '', chunk = 0, n = 0;
+    return api('fileNew', { token: state.sess.token, slot: slot, name: file.name, size: file.size }).then(function(r){
+      if(!r || !r.ok) throw new Error((r && r.message) || '올리기를 시작하지 못했습니다.');
+      upId = r.uploadId; chunk = r.chunkSize; n = r.chunkCount;
+      var i = 0;
+      function next(){
+        if(i >= n) return Promise.resolve();
+        return readB64(file.slice(i * chunk, (i + 1) * chunk)).then(function(b64){
+          return api('filePart', { token: state.sess.token, uploadId: upId, index: i, data: b64 });
+        }).then(function(pr){
+          if(!pr || !pr.ok) throw new Error((pr && pr.message) || '파일 조각을 올리지 못했습니다.');
+          i++;
+          if(onProg) onProg(i, n);
+          return next();
+        });
+      }
+      return next();
+    }).then(function(){
+      return api('fileFinish', { token: state.sess.token, uploadId: upId });
+    }).then(function(f){
+      if(!f || !f.ok) throw new Error((f && f.message) || '파일을 마무리하지 못했습니다.');
+      return f.item;
+    });
+  }
+
+  /* 주보 PPT 템플릿 카드 */
+  function renderTpl(){
+    var it = state.tpl || null;
+    var now = $('#pptNow'), down = $('#pptDown'), del = $('#pptDel'), url = $('#pptUrl');
+    if(!now) return;
+    if(it){
+      now.innerHTML = '지금 올라 있는 템플릿 · <b>' + esc(it.name) + '</b> (' + fmtBytes(it.size) + ' · ' + esc(fmtWhen(it.updatedAt)) + ' 올림)';
+      if(down){ down.hidden = false; down.href = it.url; down.setAttribute('download', it.name); }
+      if(del) del.hidden = false;
+      if(url) url.textContent = it.url;
+    } else {
+      now.textContent = '아직 올라 있는 PPT 템플릿이 없습니다. 아래에서 .pptx · .potx · .odp 파일을 올려 주세요.';
+      if(down) down.hidden = true;
+      if(del) del.hidden = true;
+      if(url) url.textContent = state.tplUrl || '';
+    }
+  }
+  function loadTpl(){
+    if(!isMasterSess()) return Promise.resolve();
+    return api('fileInfo', { slot: 'template' }).then(function(r){
+      if(!r || !r.ok) return;
+      state.tpl = (r.items && r.items[0]) || null;
+      state.tplUrl = r.url || '';
+      renderTpl();
+    }).catch(function(){});
+  }
+
+  /* 자료실 파일 목록 (악보 · PPT 템플릿) */
+  function renderDocs(){
+    var box = $('#docList'); if(!box) return;
+    var arr = state.docs || [];
+    if(!arr.length){
+      box.innerHTML = '<p class="jlist-empty">자료실에 올린 파일이 없습니다.</p>';
+    } else {
+      box.innerHTML = arr.map(function(f){
+        return '<div class="ac-row st-post-row" data-fid="' + esc(f.id) + '">'
+          + '<div class="ac-who"><b>' + esc(f.name) + '</b><span>' + fmtBytes(f.size) + ' · ' + esc(fmtWhen(f.updatedAt)) + ' · ' + esc(f.by || '관리자') + '</span></div>'
+          + '<div class="ac-btns"><a class="adm-btn line sm" href="' + esc(f.url) + '" target="_blank" rel="noopener" download>내려받기</a>'
+          + (isMasterSess() ? '<button type="button" class="adm-btn line sm" data-fdel="' + esc(f.id) + '">지우기</button>' : '')
+          + '</div></div>';
+      }).join('');
+    }
+    var cap = $('#docCap');
+    if(cap) cap.textContent = '자료실 파일 ' + arr.length + '개 · 내려받기 주소로 누구나 바로 받을 수 있습니다.';
+  }
+  function loadDocs(){
+    return api('fileInfo', { slot: 'doc' }).then(function(r){
+      if(!r || !r.ok) return;
+      state.docs = r.items || [];
+      renderDocs();
+    }).catch(function(){});
+  }
+
+  (function bindFileCards(){
+    var tplBtn = $('#admTplBtn');
+    if(tplBtn) tplBtn.addEventListener('click', function(){
+      var c = $('#pptCard'); if(!c || c.hidden) return;
+      c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    var pptUp = $('#pptUp');
+    if(pptUp){
+      pptUp.addEventListener('click', function(){
+        var err = $('#pptErr'), okEl = $('#pptOk'); err.textContent = ''; okEl.textContent = '';
+        var inp = $('#pptFile'), f = inp.files && inp.files[0];
+        if(!f){ err.textContent = '올릴 PPT 템플릿 파일을 골라 주세요.'; return; }
+        if(['pptx', 'potx', 'odp'].indexOf(pickExt(f.name)) < 0){ err.textContent = '주보 PPT 템플릿은 .pptx · .potx · .odp 파일만 올릴 수 있습니다.'; return; }
+        pptUp.disabled = true;
+        uploadFile('template', f, function(i, n){ okEl.textContent = '올리는 중… ' + i + '/' + n; }).then(function(item){
+          state.tpl = item; state.tplUrl = item.url; renderTpl(); inp.value = '';
+          okEl.textContent = '주보 PPT 템플릿을 올렸습니다. 내려받기 주소가 함께 생겼습니다.';
+        }).catch(function(e){ err.textContent = (e && e.message) || '올리지 못했습니다.'; okEl.textContent = ''; })
+          .then(function(){ pptUp.disabled = false; });
+      });
+      $('#pptDel').addEventListener('click', function(){
+        if(!state.tpl) return;
+        if(!window.confirm('주보 PPT 템플릿 「' + state.tpl.name + '」을 지울까요?')) return;
+        var err = $('#pptErr'), okEl = $('#pptOk'); err.textContent = ''; okEl.textContent = '';
+        api('fileRemove', { token: state.sess.token, slot: 'template' }).then(function(r){
+          if(!r || !r.ok){ err.textContent = (r && r.message) || '지우지 못했습니다.'; return; }
+          state.tpl = null; renderTpl(); okEl.textContent = '주보 PPT 템플릿을 지웠습니다.';
+        }).catch(function(e){ err.textContent = (e && e.message) || '지우지 못했습니다.'; });
+      });
+    }
+    var docUp = $('#docUp');
+    if(docUp){
+      docUp.addEventListener('click', function(){
+        var err = $('#docErr'), okEl = $('#docOk'); err.textContent = ''; okEl.textContent = '';
+        var inp = $('#docFile'), f = inp.files && inp.files[0];
+        if(!f){ err.textContent = '올릴 파일을 골라 주세요.'; return; }
+        docUp.disabled = true;
+        uploadFile('doc', f, function(i, n){ okEl.textContent = '올리는 중… ' + i + '/' + n; }).then(function(item){
+          inp.value = '';
+          okEl.textContent = '「' + item.name + '」 파일을 자료실에 올렸습니다. 내려받기 주소: ' + item.url;
+          return loadDocs();
+        }).catch(function(e){ err.textContent = (e && e.message) || '올리지 못했습니다.'; okEl.textContent = ''; })
+          .then(function(){ docUp.disabled = false; });
+      });
+      $('#docList').addEventListener('click', function(e){
+        var b = e.target.closest('[data-fdel]'); if(!b) return;
+        var id = b.getAttribute('data-fdel');
+        var f = (state.docs || []).filter(function(x){ return x.id === id; })[0]; if(!f) return;
+        if(!window.confirm('「' + f.name + '」 파일을 지울까요? 내려받기 주소도 함께 사라집니다.')) return;
+        var err = $('#docErr'), okEl = $('#docOk'); err.textContent = ''; okEl.textContent = '';
+        api('fileRemove', { token: state.sess.token, slot: 'doc', id: id }).then(function(r){
+          if(!r || !r.ok){ err.textContent = (r && r.message) || '지우지 못했습니다.'; return; }
+          okEl.textContent = '「' + f.name + '」 파일을 지웠습니다.';
+          return loadDocs();
+        }).catch(function(e){ err.textContent = (e && e.message) || '지우지 못했습니다.'; });
+      });
+    }
+  })();
 
   /* =====================================================================
      예배 담당자 · 예배 설교자 (2026-12-30)

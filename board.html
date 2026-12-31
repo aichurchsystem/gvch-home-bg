@@ -9,7 +9,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <title>교회 자료실 — 글로벌비전교회</title>
-<meta name="description" content="글로벌비전교회 교회 자료실 — 주보 자료실 · 주일 헌금 내역 · 재정보고 자료실 · 월례회 보고 자료실">
+<meta name="description" content="글로벌비전교회 교회 자료실 — 주보 자료실 · 주일 헌금 내역 · 재정보고 자료실 · 자료실">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,7 +63,7 @@
       <button type="button" class="ms-tab on" role="tab" id="btabJuboBtn" aria-controls="btabJubo" aria-selected="true" data-btab="jubo">주보 자료실</button>
       <button type="button" class="ms-tab" role="tab" id="btabOfferBtn" aria-controls="btabOffer" aria-selected="false" data-btab="offer">주일 헌금 내역</button>
       <button type="button" class="ms-tab" role="tab" id="btabFinBtn" aria-controls="btabFin" aria-selected="false" data-btab="fin">재정보고 자료실</button>
-      <button type="button" class="ms-tab" role="tab" id="btabMonthBtn" aria-controls="btabMonth" aria-selected="false" data-btab="month">월례회 보고 자료실</button>
+      <button type="button" class="ms-tab" role="tab" id="btabMonthBtn" aria-controls="btabMonth" aria-selected="false" data-btab="month">자료실</button>
     </div>
 
     <!-- 주보 자료실 -->
@@ -155,21 +155,34 @@
       <p class="adm-cap" id="bFinCap"></p>
     </section>
 
-    <!-- 월례회 보고 자료실 -->
+    <!-- 자료실 (악보 · 주보 PPT 템플릿 파일 · 글) -->
     <section class="adm-panel" id="btabMonth" role="tabpanel" aria-labelledby="btabMonthBtn">
+      <div class="ac-head">
+        <div>
+          <p class="adm-kicker2">자료실 · 악보 · 주보 PPT 템플릿</p>
+          <h2 class="of-title">자료실</h2>
+          <p class="of-lead">목사님이 올려 두신 <b>악보 · 주보 PPT 템플릿</b> 파일입니다. 「내려받기」를 누르면 바로 받을 수 있습니다. 파일 올리기는 관리자 페이지의 「자료실」 탭에서 목사님(마스터)이 합니다.</p>
+        </div>
+      </div>
+      <section class="nw-card" id="bDocCard" aria-label="자료실 파일">
+        <div class="nw-head"><h3>악보 · PPT 템플릿 파일</h3><span>주보 PPT 템플릿도 여기서 내려받을 수 있습니다.</span></div>
+        <div class="ac-list" id="bDocList" aria-live="polite"></div>
+        <p class="adm-cap" id="bDocCap"></p>
+      </section>
+
       <div class="bd-toolbar">
-        <input class="bd-search" id="bMonthSearch" type="search" placeholder="제목 · 날짜로 찾기" aria-label="월례회 보고 자료실 검색">
+        <input class="bd-search" id="bMonthSearch" type="search" placeholder="제목 · 날짜로 찾기" aria-label="자료실 검색">
         <button type="button" class="adm-btn" id="bMonthNew">+ 새 글 올리기</button>
       </div>
-      <div class="bd-table" id="bMonthList" aria-label="월례회 보고 자료실 목록"></div>
+      <div class="bd-table" id="bMonthList" aria-label="자료실 목록"></div>
       <div class="bd-detail" id="bMonthDetail" aria-live="polite"></div>
-      <section class="nw-card" id="bMonthCard" hidden aria-label="월례회 보고 새 글">
-        <div class="nw-head"><h3>월례회 보고 자료실 새 글</h3><span>여기서 저장한 글은 <b>이 브라우저에만</b> 임시로 남습니다.</span></div>
+      <section class="nw-card" id="bMonthCard" hidden aria-label="자료실 새 글">
+        <div class="nw-head"><h3>자료실 새 글</h3><span>여기서 저장한 글은 <b>이 브라우저에만</b> 임시로 남습니다.</span></div>
         <div class="nw-grid nw-two">
           <label>날짜<input type="date" id="bMonthDate"></label>
-          <label>제목<input id="bMonthTitle" placeholder="예) 2026년 12월 월례회 보고"></label>
+          <label>제목<input id="bMonthTitle" placeholder="예) 자료실 안내"></label>
         </div>
-        <label class="nw-full">내용 · 메모<textarea id="bMonthBody" rows="5" placeholder="월례회 보고 내용"></textarea></label>
+        <label class="nw-full">내용 · 메모<textarea id="bMonthBody" rows="5" placeholder="자료실 내용"></textarea></label>
         <div class="nw-actions">
           <button type="button" class="adm-btn" id="bMonthSave">임시 저장</button>
           <button type="button" class="adm-btn line" id="bMonthCancel">닫기</button>
@@ -383,7 +396,7 @@
     box.innerHTML = h;
   }
 
-  /* ---------------- 재정보고 · 월례회 ---------------- */
+  /* ---------------- 재정보고 · 자료실 ---------------- */
   function boardExtra(kind){
     var ex = (window.GVCH_BOARD_EXTRA && window.GVCH_BOARD_EXTRA[kind]) || [];
     var arr = ex.map(function(x){ return { id: x.id || ('ex-' + x.date), date: x.date, title: x.title, by: x.by || '관리자', body: x.body || '', att: x.att || [], note: x.note || '' }; });
@@ -403,7 +416,7 @@
     var cur = null; for(var i = 0; i < arr.length; i++) if(arr[i].id === sel) cur = arr[i];
     if(!cur) cur = arr[0];
     var box = $(isFin ? '#bFinDetail' : '#bMonthDetail');
-    if(!cur){ box.innerHTML = '<p class="jlist-empty">' + (isFin ? '재정보고 자료가 없습니다.' : '월례회 보고 자료가 없습니다.') + '</p>'; return; }
+    if(!cur){ box.innerHTML = '<p class="jlist-empty">' + (isFin ? '재정보고 자료가 없습니다.' : '자료실에 올린 글이 없습니다.') + '</p>'; return; }
     var h = '<header class="jbd-head"><p class="jbd-kicker">' + esc(fmtDot(cur.date)) + ' · ' + esc(cur.by || '관리자') + (cur._draft ? ' · 임시(이 브라우저)' : '') + '</p><h2 class="jbd-title">' + esc(cur.title) + '</h2></header>';
     if(cur.body) h += '<section class="jbd-sec"><p class="jbd-p">' + md(cur.body).replace(/\n/g, '<br>') + '</p></section>';
     if(cur.note) h += '<p class="jbd-noimg">※ ' + esc(cur.note) + '</p>';
@@ -413,6 +426,35 @@
   }
   function renderFin(){ renderBoard('fin'); }
   function renderMonth(){ renderBoard('month'); }
+
+  /* ---------------- 자료실 파일 (악보 · 주보 PPT 템플릿) — 서버 목록 · 내려받기 ---------------- */
+  function fmtBytes(n){ n = Number(n) || 0; if(n >= 1000000) return (n / 1048576).toFixed(1) + 'MB'; if(n >= 1024) return Math.round(n / 1024) + 'KB'; return n + 'B'; }
+  function fmtWhen(ms){ var d = new Date(Number(ms) || 0); if(isNaN(d.getTime())) return ''; return d.getFullYear() + '. ' + pad2(d.getMonth() + 1) + '. ' + pad2(d.getDate()) + '.'; }
+  function renderDocs(){
+    var box = $('#bDocList'); if(!box) return;
+    var tpl = state.tpl || null, docs = state.docs || [];
+    var h = '';
+    if(tpl){
+      h += '<div class="ac-row st-post-row"><div class="ac-who"><b>' + esc(tpl.name) + ' <span class="tag">주보 PPT 템플릿</span></b><span>' + fmtBytes(tpl.size) + ' · ' + esc(fmtWhen(tpl.updatedAt)) + ' 올림</span></div>'
+        + '<div class="ac-btns"><a class="adm-btn line sm" href="' + esc(tpl.url) + '" target="_blank" rel="noopener" download>내려받기</a></div></div>';
+    }
+    docs.forEach(function(f){
+      h += '<div class="ac-row st-post-row"><div class="ac-who"><b>' + esc(f.name) + '</b><span>' + fmtBytes(f.size) + ' · ' + esc(fmtWhen(f.updatedAt)) + ' · ' + esc(f.by || '관리자') + '</span></div>'
+        + '<div class="ac-btns"><a class="adm-btn line sm" href="' + esc(f.url) + '" target="_blank" rel="noopener" download>내려받기</a></div></div>';
+    });
+    if(!h) h = '<p class="jlist-empty">자료실에 올린 파일이 없습니다.</p>';
+    box.innerHTML = h;
+    var cap = $('#bDocCap');
+    if(cap) cap.textContent = '자료실 파일 ' + docs.length + '개' + (tpl ? ' · 주보 PPT 템플릿 1개' : '');
+  }
+  function loadDocs(){
+    api('fileInfo', { slot: 'template' }).then(function(r){
+      if(r && r.ok){ state.tpl = (r.items && r.items[0]) || null; renderDocs(); }
+    }).catch(function(){});
+    api('fileInfo', { slot: 'doc' }).then(function(r){
+      if(r && r.ok){ state.docs = r.items || []; renderDocs(); }
+    }).catch(function(){});
+  }
 
   /* ---------------- 탭 ---------------- */
   var TAB_PANEL = { jubo: 'btabJubo', offer: 'btabOffer', fin: 'btabFin', month: 'btabMonth' };
@@ -564,6 +606,7 @@
       state.week = state.issues.length ? state.issues[0].week : '';
       renderJuboList(); renderJuboDetail();
       renderFin(); renderMonth();
+      loadDocs();
       mergeOffer();
       /* 주일 헌금 내역 — 이 탭에서 이미 연 자료실 암호가 있으면 다시 묻지 않고 연다 */
       var savedPass = '';
