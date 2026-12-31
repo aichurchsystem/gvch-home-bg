@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css">
 <link rel="stylesheet" href="assets/sub.css?v=20261230e">
-<link rel="stylesheet" href="assets/admin.css?v=20261230h">
+<link rel="stylesheet" href="assets/admin.css?v=20261231a">
 <style>
 #atabPastor{padding:0;}
 .pa-frame{display:block;width:100%;height:calc(100vh - 230px);min-height:780px;border:1.5px solid rgba(18,55,126,.16);border-radius:22px;background:#f4f7fc;box-shadow:0 24px 60px rgba(12,40,90,.12);}
@@ -286,7 +286,7 @@
         <div>
           <p class="adm-kicker2">회원 · 등급 · 권한</p>
           <h2 class="of-title">계정 관리</h2>
-          <p class="of-lead">회원마다 등급을 정해 주고, 교회 자료실(board.html)에 들어올 수 있는 직분·등급을 정합니다. <b>관리자 페이지(admin.html)는 목사님(마스터)만</b>, 교회 자료실은 사모·목사·전도사·강도사·간사 직분(또는 교육자 등급) 회원만 들어옵니다.</p>
+          <p class="of-lead">회원마다 <b>직분</b>과 등급을 정해 주고, 교회 자료실(board.html)에 들어올 수 있는 직분·등급을 정합니다. 직분은 회원가입 때 고른 값 그대로이고, 없는 직분은 <b>직접 입력</b>(담임목사·부목사 등)으로 넣을 수 있습니다. <b>관리자 페이지(admin.html)는 목사님(마스터)만</b>, 교회 자료실은 사모·목사·전도사·강도사·간사 직분(또는 교육자 등급) 회원만 들어옵니다.</p>
         </div>
       </div>
 
@@ -384,6 +384,8 @@
     { key: '교육자', label: '교육자', admin: true }
   ];
   var ADMIN_GRADE = '교육자';            /* 관리자 페이지에 들어올 수 있는 등급 */
+  /* 직분 — join.html의 선택지와 같은 값 + 「직접 입력」(담임목사 등) */
+  var OFFICE_OPTS = ['성도', '성년', '강도사', '목사', '사모', '전도사', '간사', '장로', '집사', '권사', '권찰', '선교사'];
   var SESS_KEY = 'gvch_adm_sess';        /* sessionStorage — 창을 닫으면 잠김 */
   var KEEP_KEY = 'gvch_adm_keep';        /* localStorage — 「이 컴퓨터에서 계속 로그인」을 켰을 때만 */
   var ADM_SEEN = 'gvch_adm_seen';        /* localStorage — 홈의 관리자로그인 단추를 보일 표시 */
@@ -962,6 +964,22 @@
   /* ---------------- 계정 관리 (마스터만) ---------------- */
   function gradeLabel(k){ for(var i = 0; i < GRADES.length; i++) if(GRADES[i].key === k) return GRADES[i].label; return k || ''; }
   function gradeOptions(sel){ return GRADES.map(function(g){ return '<option value="' + esc(g.key) + '"' + (g.key === sel ? ' selected' : '') + '>' + esc(g.label) + (g.admin ? ' (관리자 페이지 허용)' : '') + '</option>'; }).join(''); }
+  function officeOptions(sel){
+    var cur = String(sel || '').trim();
+    var custom = !!cur && OFFICE_OPTS.indexOf(cur) < 0;
+    var h = '<option value=""' + (!cur ? ' selected' : '') + '>직분 없음</option>';
+    OFFICE_OPTS.forEach(function(o){ h += '<option value="' + esc(o) + '"' + (o === cur ? ' selected' : '') + '>' + esc(o) + '</option>'; });
+    h += '<option value="__custom"' + (custom ? ' selected' : '') + '>직접 입력</option>';
+    return h;
+  }
+  function officeCell(m){
+    var cur = String(m.office || '').trim();
+    var custom = !!cur && OFFICE_OPTS.indexOf(cur) < 0;
+    return '<div class="ac-office">'
+      + '<select class="ac-office-sel" data-id="' + esc(m.id) + '" aria-label="' + esc(m.name) + ' 직분">' + officeOptions(cur) + '</select>'
+      + '<input type="text" class="ac-office-custom" data-id="' + esc(m.id) + '" value="' + (custom ? esc(cur) : '') + '" placeholder="직분 직접 입력 (예: 담임목사)" maxlength="30" aria-label="' + esc(m.name) + ' 직분 직접 입력"' + (custom ? '' : ' hidden') + '>'
+      + '</div>';
+  }
   function fmtDay(ms){ if(!ms) return ''; var d = new Date(ms); return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate(); }
 
   var membersData = null;
@@ -993,7 +1011,8 @@
     list.forEach(function(m){
       var isEdu = m.grade === ADMIN_GRADE;
       h += '<div class="ac-row" data-id="' + esc(m.id) + '">'
-        + '<div class="ac-who"><b>' + esc(m.name) + '</b><span>아이디 ' + esc(m.loginId) + ' · ' + esc(m.grade ? gradeLabel(m.grade) : '') + (m.createdAt ? ' · ' + esc(fmtDay(m.createdAt)) + ' 추가' : '') + '</span></div>'
+        + '<div class="ac-who"><b>' + esc(m.name) + '</b><span>아이디 ' + esc(m.loginId) + ' · 직분 ' + esc(m.office || '없음') + ' · ' + esc(m.grade ? gradeLabel(m.grade) : '') + (m.createdAt ? ' · ' + esc(fmtDay(m.createdAt)) + ' 추가' : '') + '</span></div>'
+        + officeCell(m)
         + '<select class="ac-grade" data-id="' + esc(m.id) + '" aria-label="' + esc(m.name) + ' 등급">' + gradeOptions(m.grade) + '</select>'
         + '<span class="ac-badge ' + (isEdu ? 'ok' : 'no') + '">' + (isEdu ? '관리자 페이지 허용' : '관리자 페이지 못 들어옴') + '</span>'
         + '<div class="ac-btns"><button type="button" class="adm-btn line sm" data-act="pw" data-id="' + esc(m.id) + '">비밀번호 변경</button>'
@@ -1025,8 +1044,36 @@
   }
   var acListEl = $('#acList');
   if(acListEl){
+    function saveOffice(id, office){
+      acMsg(false, ''); acMsg(true, '');
+      api('memberUpdate', { token: state.sess.token, id: id, office: office }).then(function(r){
+        if(!r || !r.ok){ acMsg(false, (r && r.message) || '직분을 저장하지 못했습니다.'); loadMembers(); return; }
+        acMsg(true, '「' + r.member.name + '」 회원의 직분을 ' + (r.member.office ? '「' + r.member.office + '」' : '없음') + '(으)로 저장했습니다.');
+        loadMembers();
+      }).catch(function(err){ acMsg(false, (err && err.message) || '직분을 저장하지 못했습니다.'); loadMembers(); });
+    }
     acListEl.addEventListener('change', function(e){
-      var sel = e.target.closest('.ac-grade'); if(!sel || !state.sess) return;
+      if(!state.sess) return;
+      var osel = e.target.closest('.ac-office-sel');
+      if(osel){
+        var oid = osel.getAttribute('data-id'), om = acFind(oid);
+        if(!om) return;
+        if(osel.value === '__custom'){
+          var inp = osel.parentNode.querySelector('.ac-office-custom');
+          if(inp){ inp.hidden = false; inp.value = OFFICE_OPTS.indexOf(String(om.office || '')) >= 0 ? '' : String(om.office || ''); inp.focus(); }
+          return;
+        }
+        saveOffice(oid, osel.value);
+        return;
+      }
+      var oinp = e.target.closest('.ac-office-custom');
+      if(oinp){
+        var cid = oinp.getAttribute('data-id');
+        if(!acFind(cid)) return;
+        saveOffice(cid, oinp.value.trim());
+        return;
+      }
+      var sel = e.target.closest('.ac-grade'); if(!sel) return;
       var id = sel.getAttribute('data-id'), m = acFind(id);
       var grade = sel.value;
       acMsg(false, ''); acMsg(true, '');
@@ -1035,6 +1082,12 @@
         acMsg(true, '「' + r.member.name + '」 회원을 ' + gradeLabel(r.member.grade) + ' 등급으로 바꿨습니다. ' + (r.member.grade === ADMIN_GRADE ? '이제 관리자 페이지에 들어올 수 있습니다.' : '관리자 페이지에는 들어올 수 없습니다.'));
         loadMembers();
       }).catch(function(err){ acMsg(false, (err && err.message) || '등급을 바꾸지 못했습니다.'); loadMembers(); });
+    });
+    acListEl.addEventListener('keydown', function(e){
+      if(e.key !== 'Enter') return;
+      var oinp = e.target.closest('.ac-office-custom');
+      if(!oinp) return;
+      e.preventDefault(); oinp.blur();
     });
     acListEl.addEventListener('click', function(e){
       var btn = e.target.closest('button[data-act]'); if(!btn || !state.sess) return;

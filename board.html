@@ -219,7 +219,7 @@
       document.head.appendChild(s);
     });
   }
-  function isAllowed(s){ return !!s && (OFFICES.indexOf(String(s.office || '').trim()) >= 0 || s.grade === '교육자' || s.adminAccess === true); }
+  function isAllowed(s){ return !!s && (OFFICES.indexOf(String(s.office || '').trim()) >= 0 || /(목사|전도사|강도사|사모|간사)/.test(String(s.office || '')) || s.grade === '교육자' || s.boardAccess === true || s.adminAccess === true); }
 
   /* ---------------- 게시판 표 ---------------- */
   function boardRows(sel, rows, selVal){

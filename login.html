@@ -124,7 +124,7 @@
     try{ return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); }catch(e){ return null; }
   }
   function isBoard(sess){
-    return !!sess && (OFFICES.indexOf(String(sess.office || '').trim()) >= 0 || sess.grade === '교육자' || sess.boardAccess === true || sess.adminAccess === true);
+    return !!sess && (OFFICES.indexOf(String(sess.office || '').trim()) >= 0 || /(목사|전도사|강도사|사모|간사)/.test(String(sess.office || '')) || sess.grade === '교육자' || sess.boardAccess === true || sess.adminAccess === true);
   }
   function api(action, payload){
     var body = JSON.stringify(Object.assign({ action: action }, payload || {}));
