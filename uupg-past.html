@@ -51,6 +51,7 @@
     </div>
     <div class="uupg-grid" id="uupgGrid"></div>
     <button type="button" class="uupg-more" id="uupgMore" hidden>더 보기</button>
+    <div class="gotop-inline"><a href="#now" id="goTopInline">↑ 맨 위 맨 처음 UUPG로</a></div>
     <p class="pnote">※ UUPG 중보는 글로벌비전교회 홈페이지(gvch.kr) UUPG 게시판에 매주 화요일 10시에 새 번호로 올라갑니다. 2026-12-26 옮김 — 전체 <span id="noteCount">548</span>편.</p>
   </section>
 </main>
@@ -209,6 +210,15 @@
   function openFromHash(){ var h=(location.hash||'').replace('#',''); if(h && byId[h]) openDetail(h, false); }
   window.addEventListener('hashchange', openFromHash);
   openFromHash();
+})();
+</script>
+<button type="button" class="gotop" id="goTop" aria-label="맨 위로">↑ 맨 위로</button>
+<script>
+(function(){ var b=document.getElementById('goTop'); if(!b) return;
+  function t(){ b.classList.toggle('on', window.scrollY > 500); }
+  window.addEventListener('scroll', t, {passive:true}); t();
+  b.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+  var a=document.getElementById('goTopInline'); if(a) a.addEventListener('click', function(e){ e.preventDefault(); window.scrollTo({top:0, behavior:'smooth'}); });
 })();
 </script>
 </body>
