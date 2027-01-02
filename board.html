@@ -97,6 +97,33 @@
 .sc-checks{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 2px;}
 .sc-checks label{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#22313a;}
 .sc-kind-hide{display:none !important;}
+/* 예배별 보기 단추 · 예배별 표 (2027-01-02) */
+.sc-viewbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 10px;}
+.sc-viewlbl{font-size:12.5px;font-weight:800;color:#5b6a72;margin-right:3px;white-space:nowrap;}
+.sc-vchip{border:1px solid #c9d4e5;border-radius:20px;padding:6px 12px;font-size:13.5px;font-weight:800;color:#15336b;background:#f6f9fd;cursor:pointer;font-family:inherit;letter-spacing:-.2px;line-height:1.25;}
+.sc-vchip:hover{border-color:#15336b;}
+.sc-vchip.on{background:#15336b;border-color:#15336b;color:#fff;}
+.sc-svc{min-width:880px;}
+.sc-svc .sc-d{width:72px;}
+.sc-table .sc-d .sc-tm{display:block;font-size:11px;font-weight:700;color:#7a8699;letter-spacing:-.2px;}
+.sc-hch{display:inline-block;font-size:11px;font-weight:800;color:#8a5a00;background:#fbefc9;border-radius:999px;padding:0 6px;margin:0 0 2px;white-space:nowrap;}
+.sc-stt{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:1px 8px;white-space:nowrap;}
+.sc-stt.tbd{background:#fdecc8;color:#8a5a00;}
+.sc-stt.off{background:#eef1f6;color:#556070;}
+.sc-svc .sc-season{color:#1b6f7d;font-weight:800;font-size:12.5px;line-height:1.45;}
+.sc-svc .sc-series{display:block;font-size:11.5px;font-weight:800;color:#1b6f7d;line-height:1.4;}
+.sc-svc .sc-title{display:block;color:#15336b;font-weight:800;font-size:13.8px;line-height:1.45;}
+.sc-svc .sc-scr{color:#334155;font-weight:700;font-size:13px;line-height:1.45;}
+.sc-svc .sc-memo{display:block;color:#6b7280;font-weight:600;font-size:11.5px;line-height:1.45;}
+.sc-svc .sc-owner{display:block;color:#15336b;font-weight:800;font-size:12.3px;line-height:1.45;}
+.sc-svc tr.off td{background:#fafbfd;}
+.sc-svc tr.off .sc-title{color:#6b7280;font-weight:700;}
+.sc-table.sc-dawn-tbl{min-width:0;}
+.sc-dawn-tbl .sc-d{width:64px;}
+.sc-dawn-tbl .sc-dn{color:#334155;font-weight:700;}
+.sc-table.sc-evtbl{min-width:520px;}
+.sc-evtbl .sc-d{width:64px;}
+.sc-evhead{margin-top:22px;}
 @media (min-width:700px){
   .sc-table{font-size:15px;}
   .sc-table th{font-size:14.5px;}
@@ -106,6 +133,22 @@
   .sc-table .sc-dawn{width:176px;}
   .sc-ev{font-size:14px;}
   .sc-rec th,.sc-rec td{font-size:14.5px;}
+  .sc-vchip{font-size:15px;padding:7px 15px;}
+  .sc-viewlbl{font-size:13.5px;}
+  .sc-svc{font-size:15px;}
+  .sc-svc .sc-d{width:78px;}
+  .sc-table .sc-d .sc-tm{font-size:12.5px;}
+  .sc-svc .sc-season{font-size:14px;}
+  .sc-svc .sc-series{font-size:13.5px;}
+  .sc-svc .sc-title{font-size:16px;}
+  .sc-svc .sc-scr{font-size:15px;}
+  .sc-svc .sc-memo{font-size:13px;}
+  .sc-svc .sc-owner{font-size:14px;}
+  .sc-hch{font-size:12px;padding:1px 8px;}
+  .sc-stt{font-size:12.5px;padding:1px 9px;}
+  .sc-table.sc-dawn-tbl .sc-d{width:80px;}
+  .sc-dawn-tbl .sc-dn{font-size:16px;}
+  .sc-table.sc-evtbl .sc-d{width:80px;}
 }
 </style>
 </head>
@@ -349,16 +392,18 @@ A: 답 : …"></textarea></label>
         <div>
           <p class="adm-kicker2">담임목사 스케줄표 · 2027년</p>
           <h2 class="of-title">담임목사 스케줄표</h2>
-          <p class="of-lead">2027년 한 해 담임목사(박재용 목사)의 <b>예배 · 설교 본문 · 정기 일정 · 특별 일정</b>을 날짜별로 모은 표입니다. 달을 눌러 보시고, 아래 <b>「매주 · 매일 정기 일정」</b>에서 반복 일정을 보실 수 있습니다. <b>오렌지색</b> 항목은 「사역자 회의 (교육자 회의)」입니다. 교회 자료실에 들어올 수 있는 분은 누구나 일정을 더하고 고치고 지울 수 있습니다.</p>
+          <p class="of-lead">2027년 한 해 담임목사(박재용 목사)의 <b>예배 · 설교 본문 · 정기 일정 · 특별 일정</b>을 날짜별로 모은 표입니다. 위의 <b>예배별 보기 단추</b>(전체 · 새벽예배 · 주일예배 · 수요예배 · 금요철야 · 꿈이있는 예배)를 누르면 그 예배만 따로 볼 수 있고, 어느 달에서 눌러도 그 달의 그 예배만 보입니다. 달을 눌러 보시고, 아래 <b>「매주 · 매일 정기 일정」</b>에서 반복 일정을 보실 수 있습니다. <b>오렌지색</b> 항목은 「사역자 회의 (교육자 회의)」입니다. 교회 자료실에 들어올 수 있는 분은 누구나 일정을 더하고 고치고 지울 수 있습니다.</p>
         </div>
       </div>
       <div class="bd-toolbar">
         <input class="bd-search" id="scSearch" type="search" placeholder="제목 · 본문 · 장소로 찾기" aria-label="담임목사 스케줄표 검색">
         <button type="button" class="adm-btn" id="scNew">+ 새 일정 추가</button>
       </div>
+      <div class="sc-viewbar" id="scViews" role="tablist" aria-label="예배별 보기"></div>
       <div class="uupg-chips" id="scMonths" role="tablist" aria-label="달 선택"></div>
       <div class="wp-wrap" id="scWrap" aria-live="polite"><p class="wp-msg">불러오는 중…</p></div>
       <p class="adm-cap" id="scCap"></p>
+      <div id="scEvWrap" hidden aria-live="polite"></div>
 
       <section class="nw-card" id="scCard" hidden aria-label="일정 적기">
         <div class="nw-head"><h3 id="scCardTitle">새 일정 추가</h3><span>여기서 저장한 일정은 서버(<b>data:schedule</b>)에 저장되어 이 화면에 바로 보입니다. 바탕 스케줄표에 있던 일정을 고치면 서버 저장본이 덮어쓰고, 지우면 숨겨집니다.</span></div>
@@ -410,7 +455,7 @@ A: 답 : …"></textarea></label>
   var OFFER_SS_KEY = 'gvch_board_offer_pass_v1';   /* 주일 헌금 내역 — 이 탭에서 연 자료실 암호(성공한 뒤에만) */
   var dataLoaded = false;
   var state = { sess: null, issues: [], imgs: {}, days: [], year: 'all', q: '', week: '', ofQ: '', ofDate: '', finQ: '', finSel: '', monthQ: '', monthSel: '', tab: 'jubo', serverOffer: false, serverDays: [], encDays: [], offerUnlocked: false, juboEdit: '', juboEditSrc: null, ofEdit: '',
-    serverJubo: [], serverFin: [], serverMonth: [], scMonth: 0, scQ: '', scEdit: '', scItems: [], scHidden: {}, scLoaded: false };
+    serverJubo: [], serverFin: [], serverMonth: [], scMonth: 0, scQ: '', scEdit: '', scItems: [], scHidden: {}, scLoaded: false, scView: 'all' };
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function md(s){ return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
@@ -1188,6 +1233,14 @@ A: 답 : …"></textarea></label>
   var SC_YEAR = 2027;
   var SC_CATS = ['정기예배', '총회', '강도사', '전도세미나', '전도축제', '노회', '성시화', '바이블컨퍼런스', '행사', '콘텐츠 업로드', '사역자 회의'];
   var SC_SVC_TIME = { '주일예배': '10:45', '꿈이있는예배': '14:00', '수요예배': '19:00', '철야예배': '20:00' };
+  var SC_VIEWS = [
+    { v: 'all', label: '전체', k: '' },
+    { v: 'dawn', label: '새벽예배', k: '새벽예배', time: '05:30' },
+    { v: 'sun', label: '주일예배', k: '주일예배' },
+    { v: 'wed', label: '수요예배', k: '수요예배' },
+    { v: 'fri', label: '금요철야', k: '철야예배' },
+    { v: 'dream', label: '꿈이있는 예배', k: '꿈이있는예배' }
+  ];
   var SC_WORD = ['일', '월', '화', '수', '목', '금', '토'];
 
   function scDateObj(iso){ var m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
@@ -1233,6 +1286,24 @@ A: 답 : …"></textarea></label>
     });
   }
   function scWorshipOf(iso){ var s = window.GVCH_SCHEDULE_2027; return (s && s.worship && s.worship[iso]) || []; }
+  function scViewObj(v){ for(var i = 0; i < SC_VIEWS.length; i++) if(SC_VIEWS[i].v === v) return SC_VIEWS[i]; return SC_VIEWS[0]; }
+  function scDreamOf(iso){ var d = window.DREAM_PLAN || {}; return d[iso] || null; }
+  function scViewChips(){
+    var cur = state.scView || 'all', h = '<span class="sc-viewlbl">예배별 보기</span>';
+    SC_VIEWS.forEach(function(x){ h += '<button type="button" class="sc-vchip' + (x.v === cur ? ' on' : '') + '" role="tab" aria-selected="' + (x.v === cur) + '" data-v="' + x.v + '">' + esc(x.label) + '</button>'; });
+    return h;
+  }
+  /* 그 달 그 예배가 있는 날 — [{iso, d, dow, w(그 예배 항목), ws(그날 예배 전부)}] */
+  function scViewDays(view, m){
+    var K = scViewObj(view).k, n = new Date(SC_YEAR, m, 0).getDate(), out = [];
+    if(!K) return out;
+    for(var d = 1; d <= n; d++){
+      var iso = SC_YEAR + '-' + pad2(m) + '-' + pad2(d), ws = scWorshipOf(iso), hit = null;
+      for(var i = 0; i < ws.length; i++) if(ws[i].k === K){ hit = ws[i]; break; }
+      if(hit) out.push({ iso: iso, d: d, dow: scDow(iso), w: hit, ws: ws });
+    }
+    return out;
+  }
 
   function scWorshipHtml(list){
     var out = [];
@@ -1277,38 +1348,133 @@ A: 답 : …"></textarea></label>
     return h;
   }
 
+  function scDateMD(iso){ var m = String(iso || '').match(/^\d{4}-(\d{2})-(\d{2})$/); return m ? ((+m[1]) + '.' + (+m[2])) : ''; }
+  /* 예배별 보기(주일 · 수요 · 금요철야 · 꿈이있는 예배) 한 날의 행 — 날짜 | 절기 · 상태 | 설교 제목 | 본문 | 비고(성찬·담당·메모) */
+  function scSvcRow(x, m, view, q){
+    var w = x.w, dp = (view === 'dream') ? scDreamOf(x.iso) : null;
+    var off = (w.st === '휴무' || w.st === '없음'), tbd = (w.st === '미정');
+    if(q){
+      var hay = [x.iso, scMD(x.iso), x.dow, w.k, w.g, w.t, w.s, w.c, w.w, w.n, w.h, w.st].filter(Boolean).join(' ');
+      if(dp) hay += ' ' + [dp.d, dp.t, dp.s, dp.st, dp.n].filter(Boolean).join(' ');
+      if(hay.toLowerCase().indexOf(q) < 0) return '';
+    }
+    var season = w.c || '';
+    if(view === 'dream' && !season){ x.ws.forEach(function(y){ if(y.k === '주일예배' && y.c) season = y.c; }); }
+    var bdg = tbd ? '<span class="sc-stt tbd">미정</span>' : (off ? '<span class="sc-stt off">' + esc(w.st) + '</span>' : '');
+    var seasonHtml = (season ? esc(season) : (bdg ? '' : '<span class="sc-none">—</span>')) + (bdg ? (season ? ' ' : '') + bdg : '');
+    var series = w.g || '', title = w.t || '';
+    if(view === 'dream'){ title = (dp && dp.t) || w.t || ''; series = ''; }
+    var titleHtml;
+    if(off && !title) titleHtml = '<span class="sc-none">—</span>';
+    else if(title) titleHtml = (series ? '<span class="sc-series">' + esc(series) + '</span>' : '') + '<span class="sc-title">' + esc(title) + '</span>';
+    else if(series) titleHtml = '<span class="sc-series">' + esc(series) + '</span><span class="sc-none">—</span>';
+    else titleHtml = (view === 'dream' ? '<span class="sc-none">미정</span>' : '<span class="sc-none">—</span>');
+    var scr = w.s || (dp && dp.s) || '';
+    var memo = [];
+    if(w.h) memo.push('<span class="sc-hch">성찬' + (typeof w.h === 'string' ? ' · ' + esc(w.h) : '') + '</span>');
+    if(view === 'dream'){
+      var owner = w.w || (dp && dp.d) || '';
+      if(owner) memo.push('<span class="sc-owner">담당 ' + esc(owner) + '</span>');
+    }
+    var note = w.n || (dp && dp.n) || '';
+    if(note) memo.push('<span class="sc-memo">' + esc(note) + '</span>');
+    var tm = SC_SVC_TIME[w.k] || '';
+    return '<tr class="' + (x.dow === '일' ? 'sun' : '') + (off ? ' off' : '') + '">'
+      + '<td class="sc-d"><b>' + m + '.' + x.d + '</b><span>' + x.dow + '</span>' + (tm ? '<small class="sc-tm">' + tm + '</small>' : '') + '</td>'
+      + '<td class="sc-season">' + seasonHtml + '</td>'
+      + '<td>' + titleHtml + '</td>'
+      + '<td class="sc-scr">' + (scr ? esc(scr) : '<span class="sc-none">—</span>') + '</td>'
+      + '<td>' + (memo.length ? memo.join('') : '<span class="sc-none">—</span>') + '</td></tr>';
+  }
+  /* 예배 단추를 눌렀을 때 표 아래 따로 보이는 「목회 일정」 표 — 오렌지 강조 · 확인 필요 · 고치기·지우기 그대로 */
+  function scRenderMonthEvents(evs, m, q){
+    var wrap = $('#scEvWrap'); if(!wrap) return 0;
+    var first = SC_YEAR + '-' + pad2(m) + '-01', last = SC_YEAR + '-' + pad2(m) + '-' + pad2(new Date(SC_YEAR, m, 0).getDate());
+    var list = evs.filter(function(e){ var a = e.date || '', b = e.endDate || a; return a <= last && b >= first; });
+    if(q) list = list.filter(function(e){ return [e.date, e.endDate || '', e.title, e.category, e.time, e.location, e.note].join(' ').toLowerCase().indexOf(q) >= 0; });
+    var h = '<h3 class="wp-sub sc-evhead">목회 일정 <small>' + m + '월 ' + list.length + '건 · 오렌지 = 사역자 회의</small></h3>';
+    if(list.length){
+      h += '<div class="wp-wrap"><table class="sc-table sc-evtbl"><thead><tr><th class="sc-d">날짜</th><th>목회 일정 <small>고치기 · 지우기 · 더하기 그대로</small></th></tr></thead><tbody>';
+      list.forEach(function(e){
+        var dow = scDow(e.date);
+        h += '<tr' + (dow === '일' ? ' class="sun"' : '') + '><td class="sc-d"><b>' + scDateMD(e.date) + '</b><span>' + dow + '</span></td>'
+          + '<td><div class="sc-evbox">' + scEvHtml(e, false) + '</div></td></tr>';
+      });
+      h += '</tbody></table></div>';
+    } else {
+      h += '<p class="wp-msg">' + (q ? '찾는 목회 일정이 없습니다.' : '이 달에는 목회 일정이 없습니다.') + '</p>';
+    }
+    wrap.hidden = false;
+    wrap.innerHTML = h;
+    return list.length;
+  }
+
   function scRenderMonth(){
     var box = $('#scWrap'); if(!box) return;
     if(!state.scLoaded){ box.innerHTML = '<p class="wp-msg">불러오는 중…</p>'; return; }
     if(!window.GVCH_SCHEDULE_2027){ box.innerHTML = '<p class="wp-msg">스케줄표 바탕 자료(admin-data/schedule-2027.js)를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>'; return; }
+    var view = state.scView || 'all', V = scViewObj(view), evWrap = $('#scEvWrap');
     var m = state.scMonth || (state.scMonth = scMonthNow());
     var q = String(state.scQ || '').trim().toLowerCase();
     var all = scAll(), evs = scEvents(all);
-    var cnt = {}; evs.forEach(function(e){ var mm = +String(e.date || '').slice(5, 7); if(mm) cnt[mm] = (cnt[mm] || 0) + 1; });
+    $('#scViews').innerHTML = scViewChips();
+    var cnt = {};
+    for(var mi = 1; mi <= 12; mi++){
+      if(view === 'all'){ evs.forEach(function(e){ var mm = +String(e.date || '').slice(5, 7); if(mm === mi) cnt[mi] = (cnt[mi] || 0) + 1; }); }
+      else { cnt[mi] = scViewDays(view, mi).length; }
+    }
     var chips = '';
     for(var i = 1; i <= 12; i++) chips += '<button type="button" class="uupg-chip' + (i === m ? ' on' : '') + '" role="tab" aria-selected="' + (i === m) + '" data-m="' + i + '">' + i + '월 <small>(' + (cnt[i] || 0) + ')</small></button>';
     $('#scMonths').innerHTML = chips;
     var n = new Date(SC_YEAR, m, 0).getDate();
-    var rows = '', shown = 0, evShown = 0;
-    for(var d = 1; d <= n; d++){
-      var iso = SC_YEAR + '-' + pad2(m) + '-' + pad2(d), dow = scDow(iso);
-      var ws = scWorshipOf(iso), dawn = '';
-      ws.forEach(function(w){ if(w.k === '새벽예배') dawn = w.s || ''; });
-      var dayEvs = evs.filter(function(e){ var a = e.date || ''; var b = e.endDate || a; return a <= iso && iso <= b; });
-      if(q){
-        var hay = [iso, scMD(iso), dow, dawn].concat(ws.map(function(w){ return [w.k, w.g, w.t, w.s, w.c, w.w, w.n].join(' '); })).concat(dayEvs.map(function(e){ return [e.title, e.category, e.time, e.location, e.note].join(' '); })).join(' ').toLowerCase();
-        if(hay.indexOf(q) < 0) continue;
+    var rows = '', shown = 0, evShown = 0, head = '', cls = 'sc-table';
+    var qNote = q ? ' (찾기: ' + state.scQ.trim() + ')' : '';
+    if(view === 'all'){
+      for(var d = 1; d <= n; d++){
+        var iso = SC_YEAR + '-' + pad2(m) + '-' + pad2(d), dow = scDow(iso);
+        var ws = scWorshipOf(iso), dawn = '';
+        ws.forEach(function(w){ if(w.k === '새벽예배') dawn = w.s || ''; });
+        var dayEvs = evs.filter(function(e){ var a = e.date || ''; var b = e.endDate || a; return a <= iso && iso <= b; });
+        if(q){
+          var hay = [iso, scMD(iso), dow, dawn].concat(ws.map(function(w){ return [w.k, w.g, w.t, w.s, w.c, w.w, w.n].join(' '); })).concat(dayEvs.map(function(e){ return [e.title, e.category, e.time, e.location, e.note].join(' '); })).join(' ').toLowerCase();
+          if(hay.indexOf(q) < 0) continue;
+        }
+        shown++; evShown += dayEvs.length;
+        var evHtml = dayEvs.length ? dayEvs.map(function(e){ return scEvHtml(e, e.date < iso); }).join('') : '<span class="sc-none">—</span>';
+        rows += '<tr' + (dow === '일' ? ' class="sun"' : '') + '><td class="sc-d"><b>' + m + '.' + d + '</b><span>' + dow + '</span></td>'
+          + '<td class="sc-dawn">' + (dawn ? esc(dawn) : '<span class="sc-none">—</span>') + '</td>'
+          + '<td>' + scWorshipHtml(ws) + '</td>'
+          + '<td><div class="sc-evbox">' + evHtml + '</div></td></tr>';
       }
-      shown++; evShown += dayEvs.length;
-      var evHtml = dayEvs.length ? dayEvs.map(function(e){ return scEvHtml(e, e.date < iso); }).join('') : '<span class="sc-none">—</span>';
-      rows += '<tr' + (dow === '일' ? ' class="sun"' : '') + '><td class="sc-d"><b>' + m + '.' + d + '</b><span>' + dow + '</span></td>'
-        + '<td class="sc-dawn">' + (dawn ? esc(dawn) : '<span class="sc-none">—</span>') + '</td>'
-        + '<td>' + scWorshipHtml(ws) + '</td>'
-        + '<td><div class="sc-evbox">' + evHtml + '</div></td></tr>';
+      head = '<thead><tr><th class="sc-d">날짜</th><th>새벽예배 <small>05:30 · 매일성경</small></th><th>주일 · 수요 · 철야 · 꿈이있는 예배 <small>설교 제목 · 본문</small></th><th>목회 일정 <small>오렌지 = 사역자 회의</small></th></tr></thead>';
+      box.innerHTML = rows ? ('<table class="' + cls + '">' + head + '<tbody>' + rows + '</tbody></table>') : '<p class="wp-msg">찾는 내용이 없습니다.</p>';
+      if(evWrap){ evWrap.hidden = true; evWrap.innerHTML = ''; }
+      $('#scCap').textContent = SC_YEAR + '년 ' + m + '월 · 날짜 ' + shown + '일 · 일정 ' + evShown + '건' + qNote;
+      return;
     }
-    var head = '<thead><tr><th class="sc-d">날짜</th><th>새벽예배 <small>05:30 · 매일성경</small></th><th>주일 · 수요 · 철야 · 꿈이있는 예배 <small>설교 제목 · 본문</small></th><th>목회 일정 <small>오렌지 = 사역자 회의</small></th></tr></thead>';
-    box.innerHTML = rows ? ('<table class="sc-table">' + head + '<tbody>' + rows + '</tbody></table>') : '<p class="wp-msg">찾는 내용이 없습니다.</p>';
-    $('#scCap').textContent = SC_YEAR + '년 ' + m + '월 · 날짜 ' + shown + '일 · 일정 ' + evShown + '건' + (q ? ' (찾기: ' + state.scQ.trim() + ')' : '');
+    if(view === 'dawn'){
+      for(var d2 = 1; d2 <= n; d2++){
+        var iso2 = SC_YEAR + '-' + pad2(m) + '-' + pad2(d2), dow2 = scDow(iso2);
+        var ws2 = scWorshipOf(iso2), dawn2 = '';
+        ws2.forEach(function(w){ if(w.k === '새벽예배') dawn2 = w.s || ''; });
+        if(q && [iso2, scMD(iso2), dow2, dawn2, '새벽예배'].join(' ').toLowerCase().indexOf(q) < 0) continue;
+        shown++;
+        rows += '<tr' + (dow2 === '일' ? ' class="sun"' : '') + '><td class="sc-d"><b>' + m + '.' + d2 + '</b><span>' + dow2 + '</span></td><td class="sc-dn">' + (dawn2 ? esc(dawn2) : '<span class="sc-none">—</span>') + '</td></tr>';
+      }
+      head = '<thead><tr><th class="sc-d">날짜</th><th>새벽예배 <small>05:30 · 매일성경</small></th></tr></thead>';
+      box.innerHTML = rows ? ('<table class="sc-table sc-dawn-tbl">' + head + '<tbody>' + rows + '</tbody></table>') : '<p class="wp-msg">찾는 내용이 없습니다.</p>';
+      evShown = scRenderMonthEvents(evs, m, q);
+      $('#scCap').textContent = SC_YEAR + '년 ' + m + '월 · 새벽예배 · 날짜 ' + shown + '일 · 목회 일정 ' + evShown + '건' + qNote;
+      return;
+    }
+    scViewDays(view, m).forEach(function(x){
+      var r = scSvcRow(x, m, view, q);
+      if(r){ rows += r; shown++; }
+    });
+    head = '<thead><tr><th class="sc-d">날짜</th><th>절기 · 상태</th><th>설교 제목</th><th>본문</th><th>비고 <small>성찬 · 담당 · 메모</small></th></tr></thead>';
+    box.innerHTML = rows ? ('<table class="sc-table sc-svc">' + head + '<tbody>' + rows + '</tbody></table>') : '<p class="wp-msg">찾는 내용이 없습니다.</p>';
+    evShown = scRenderMonthEvents(evs, m, q);
+    $('#scCap').textContent = SC_YEAR + '년 ' + m + '월 · ' + V.label + ' · ' + shown + '회 · 목회 일정 ' + evShown + '건' + qNote;
   }
 
   function scRenderLists(){
@@ -1372,6 +1538,7 @@ A: 답 : …"></textarea></label>
   (function(){ var sel = $('#scCat'); if(sel) SC_CATS.forEach(function(c){ var o = document.createElement('option'); o.value = c; o.textContent = c; sel.appendChild(o); }); })();
   $('#scKind').addEventListener('change', scKindToggle);
   $('#scMonths').addEventListener('click', function(e){ var b = e.target.closest('.uupg-chip'); if(!b) return; state.scMonth = +b.getAttribute('data-m') || 1; scRenderMonth(); });
+  $('#scViews').addEventListener('click', function(e){ var b = e.target.closest('.sc-vchip'); if(!b) return; state.scView = b.getAttribute('data-v') || 'all'; scRenderMonth(); });
   $('#scSearch').addEventListener('input', function(e){ state.scQ = e.target.value || ''; scRender(); });
   $('#scNew').addEventListener('click', function(){ scOpenForm(null); });
   $('#scCancel').addEventListener('click', function(){ $('#scCard').hidden = true; state.scEdit = ''; });
