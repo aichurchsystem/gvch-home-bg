@@ -1,102 +1,161 @@
 @charset "utf-8";
 /* about.html 전용 추가 스타일 (2027-01-02)
-   — 「사역자 소개」(#shepherd)·「동역자 소개」(#officers) 풍경 배경 + 영문 레터링
-   — 「동역자 소개」 사진 카드: 세로 3:4(원본 배경 그대로) + 아래 직분·이름 띠, 전원 같은 크기
-   — 「사역자 소개」 공식 사진(세로 3:4) · 「저서」 6권 한 줄 · 「04 교회 안내」 좌(사진)/우(카드·예배시간) 2열 */
+   — 「사역자 소개」(#shepherd)·「동역자 소개」(#officers): 교회(저녁 노을·불 켜진 예배당) 배경 사진 + 얇은 선(outline) 영문 레터링 + 흰 띠 기울인 글씨 + 점선 그리드·사선 장식
+   — 「동역자 소개」 사진 카드: 세로 3:4(원본 배경 그대로 · CSS 로 청록 회색 톤) + 사진 아래 파고드는 청록 리본(오른쪽 45° 컷) — 전원 한 판(13열 × 2줄)
+   — 「사역자 소개」 공식 사진(세로 3:4) · 「저서」 6권 한 줄 · 「04 교회 안내」 좌(사진)/우(글라스 박스) 2열
+   참고: CONNECT Arch SUMMIT 포스터 (attachments/2027-01-02/photo-50d822ddca334a018721dd1e6a18842e.jpg) */
 
 .ofgrid-officers{grid-template-columns:1fr;}
 
 /* ============================================================
-   풍경 배경 + 영문 레터링 (사역자 소개 · 동역자 소개)
+   교회 배경 + 스크림 + 장식 (사역자 소개 · 동역자 소개)
    ============================================================ */
 .abt-panel.sect{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;padding:42px 36px 44px;background:#071c2b;color:#eaf1f2;box-shadow:0 20px 44px rgba(8,24,36,.18);}
-.abt-panel.sect::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--sect-bg,none) center/cover no-repeat;}
-.abt-panel.sect::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,20,31,.44) 0%,rgba(5,24,37,.54) 42%,rgba(4,17,28,.82) 100%);}
-.sect-ministers{--sect-bg:url('officers-bg-ministers.jpg?v=20270102a');}
-.sect-fellows{--sect-bg:url('officers-bg-fellows.jpg?v=20270102a');}
+.abt-panel.sect::before{content:"";position:absolute;inset:0;z-index:-3;background:var(--sect-bg,none) var(--sect-pos,center)/cover no-repeat;}
+.abt-panel.sect::after{content:"";position:absolute;inset:0;z-index:-2;background:var(--sect-scrim,linear-gradient(180deg,rgba(4,18,28,.46) 0%,rgba(5,24,37,.58) 42%,rgba(4,17,28,.84) 100%));}
+.sect-ministers{--sect-bg:url('officers-bg-ministers.jpg?v=20270102h');--sect-pos:center 40%;
+  --sect-scrim:linear-gradient(90deg,rgba(4,15,26,.60) 0%,rgba(4,16,28,.46) 38%,rgba(4,16,28,.10) 66%,rgba(4,16,28,0) 100%),linear-gradient(180deg,rgba(4,18,30,.52) 0%,rgba(4,20,32,.28) 18%,rgba(4,19,31,.30) 44%,rgba(4,17,28,.44) 72%,rgba(3,13,22,.76) 100%);}
+.sect-fellows{--sect-bg:url('officers-bg-fellows.jpg?v=20270102h');--sect-pos:center 46%;
+  --sect-scrim:linear-gradient(180deg,rgba(4,18,30,.56) 0%,rgba(4,19,31,.42) 26%,rgba(4,17,28,.62) 62%,rgba(3,13,22,.86) 100%);}
 
-.sect-en{display:flex;flex-direction:column;align-items:flex-start;margin:-4px 0 6px;}
-.sect-en-org{font-size:13px;font-weight:800;letter-spacing:.42em;color:rgba(206,235,230,.94);line-height:1.4;}
-.sect-en-word{display:block;font-family:'Pretendard','NanumSquare',sans-serif;font-size:clamp(40px,9vw,124px);font-weight:900;letter-spacing:.08em;line-height:.98;color:#fff;opacity:.92;white-space:nowrap;max-width:100%;text-shadow:0 8px 30px rgba(0,0,0,.32);}
-.sect-fellows .sect-en-word{font-size:clamp(26px,6.6vw,96px);}
-
-/* 배경 위의 제목·글자 */
-.sect .pblock-head{margin-bottom:24px;}
-.sect .pblock-head .num{background:var(--green);}
-.sect .pblock-head h2{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.4);}
-.sect .pblock-head p{color:#cfe2e5;}
-
-/* 「사역자 소개」 — 왼쪽 글 / 오른쪽 강의 사진(상반신 누끼) */
-.pastor-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:26px;align-items:start;}
-.pastor-text{min-width:0;}
-.pastor-hero{margin:0 -36px 0 0;padding:0;align-self:start;}
-.pastor-hero img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 72%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(180deg,#000 72%,rgba(0,0,0,0) 100%);filter:drop-shadow(0 14px 26px rgba(0,0,0,.38));}
-
-/* 글자 — 배경 위 밝은 글 */
-.sect-ministers .pastor-main .role{color:#8fe3bd;}
-.sect-ministers .pastor-main h3{color:#fff;}
-.sect-ministers .pastor-main blockquote{background:rgba(255,255,255,.1);border-left-color:var(--green);color:#e9eff1;}
-.sect-ministers .pastor-main blockquote cite{color:#8fe3bd;}
-.sect-ministers .pastor-main p.bio{color:#e4ebed;}
-.sect-ministers .pastor-cols > div{background:rgba(7,22,36,.42);border-color:rgba(255,255,255,.17);backdrop-filter:blur(3px);}
-.sect-ministers .pastor-cols h4{color:#8fe3bd;}
-.sect-ministers .pastor-cols li{color:#e6edef;}
-.sect-ministers .pastor-cols li::before{background:#6fc79b;}
-.sect-ministers .pm-channels{background:rgba(5,15,27,.74);border:1px solid rgba(255,255,255,.16);}
-.sect-ministers .pm-chlist{grid-template-columns:1fr;}
-.sect-ministers .pm-chlist a{font-size:13.5px;padding:8px 10px;}
-.sect-ministers .pbooks{border-top-color:rgba(255,255,255,.2);}
-.sect-ministers .pbooks-h{color:#8fe3bd;}
-.sect-ministers .pbooks-row span{color:#e9eff1;}
-
-/* 「동역자 소개」 묶음 카드 — 배경이 비쳐 스며드는 유리 판 */
-.sect-fellows .ofcard{background:rgba(5,19,31,.34);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(2px);color:#e6edef;padding-bottom:26px;}
-.sect-fellows .ofcard h4{color:#fff;}
-.sect-fellows .ostaff-h{color:#fff;border-top-color:rgba(255,255,255,.2);}
-.sect-fellows .ostaff-sub{color:#8fe3bd;}
-.sect-fellows .ostaff-cat h6{color:#a9c7f0;}
-.sect-fellows .ol-ph-line{background:rgba(255,255,255,.09);color:#d3e1e6;}
-.sect-fellows .ol-ph-line b{color:#ffd77a;}
-.sect-fellows .ofcard-serv dt{color:#8fe3bd;border-top-color:rgba(255,255,255,.16);}
-.sect-fellows .ofcard-serv dd{color:#e6edef;border-top-color:rgba(255,255,255,.16);}
-.sect-fellows .ofnote{color:#c8d6db;}
+/* 장식 — 흰 점 그리드(위 오른쪽·아래 왼쪽) · 사선 6개(아래 오른쪽) */
+.sect-deco{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;border-radius:inherit;}
+.deco-dots{position:absolute;display:block;background-image:radial-gradient(circle,rgba(255,255,255,.9) 1.75px,rgba(255,255,255,0) 2.3px);background-size:22px 20px;background-repeat:repeat;opacity:.8;}
+.deco-dots-tr{top:18px;right:28px;width:304px;height:58px;}
+.deco-dots-bl{bottom:18px;left:26px;width:120px;height:58px;}
+.deco-slashes{position:absolute;right:30px;bottom:20px;width:122px;height:34px;opacity:.88;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 122 34'%3E%3Cg stroke='%23ffffff' stroke-width='6.5' stroke-linecap='round'%3E%3Cline x1='9' y1='30' x2='24' y2='4'/%3E%3Cline x1='28' y1='30' x2='43' y2='4'/%3E%3Cline x1='47' y1='30' x2='62' y2='4'/%3E%3Cline x1='66' y1='30' x2='81' y2='4'/%3E%3Cline x1='85' y1='30' x2='100' y2='4'/%3E%3Cline x1='104' y1='30' x2='119' y2='4'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;}
 
 /* ============================================================
-   「동역자 소개」 사진 카드 — 세로 3:4 + 아래 직분·이름 띠
+   영문 레터링 — 위: 자간 넓은 작은 글씨 / 가운데: 흰 얇은 선(outline) 두 줄 / 아래: 흰 띠에 기울인 글씨
    ============================================================ */
-.ofcard-staff{padding-bottom:24px;}
+.sect-en{display:flex;flex-direction:column;align-items:flex-start;margin:-4px 0 18px;}
+.sect-en-org{display:block;font-size:13px;font-weight:700;letter-spacing:.46em;color:rgba(216,238,236,.94);line-height:1.3;margin-bottom:12px;text-shadow:0 1px 8px rgba(0,0,0,.45);}
+.sect-en-big{display:block;font-family:'Pretendard','NanumSquare','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:clamp(38px,8vw,102px);font-weight:800;line-height:.95;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;max-width:100%;
+  color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.95);text-shadow:0 4px 26px rgba(0,0,0,.22);}
+.sect-ministers .sect-en-big{font-size:clamp(34px,8.4vw,104px);}
+@supports not ((-webkit-text-stroke:1px #fff) or (text-stroke:1px #fff)){
+  .sect-en-big{color:rgba(255,255,255,.92);}
+}
+.sect-en-strip{display:inline-block;margin-top:16px;padding:5px 18px 6px;background:#fff;border-radius:1px;box-shadow:0 8px 22px rgba(0,0,0,.28);}
+.sect-en-strip em{display:inline-block;font-style:italic;font-weight:600;font-size:clamp(13px,1.55vw,20px);letter-spacing:.14em;color:#1b3f4b;line-height:1.25;transform:skewX(-9deg);}
 
-/* 묶음 제목 */
-.ostaff-h{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;color:#12325e;letter-spacing:-.3px;margin:22px 0 12px;padding-top:20px;border-top:1px solid #ececec;}
-.ostaff-h:first-child{margin-top:6px;padding-top:0;border-top:0;}
-.ostaff-h::before{content:"";width:4px;height:17px;border-radius:2px;background:var(--green);flex:0 0 auto;}
-.ostaff-sub{font-size:14.5px;font-weight:800;color:#0b8a54;letter-spacing:-.2px;margin:2px 0 10px;}
+/* 배경 위의 제목·글자 */
+.sect .pblock-head{margin-bottom:24px;text-shadow:0 1px 10px rgba(0,0,0,.35);}
+.sect .pblock-head .num{background:var(--green);}
+.sect .pblock-head h2{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.5);}
+.sect .pblock-head p{color:#d5e5e8;}
 
-/* 카드 그리드 — 전원 같은 크기(6열, 390px 3열) */
-.ostaff-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 14px;}
+/* 「사역자 소개」(담임 목사 소개) — 2027-01-02 재배치(목사님 지시)
+   왼쪽 글 / 오른쪽 기둥: 온라인 말씀 채널 상자(위) + 강의 사진(상반신·태블릿 손목까지 잘리지 않게 크게)
+   학력·사역과 경력·강의 분야·자격 네 묶음은 사진 아래쪽(태블릿 손목)에 겹치는 짙은 유리 띠 한 줄
+   저서 6권은 3 + 3 두 줄 */
+.pastor-wrap{--band-ov:94px;display:grid;grid-template-columns:minmax(0,1fr) 424px;column-gap:30px;align-items:stretch;}
+.pastor-text{min-width:0;display:flex;padding-bottom:calc(var(--band-ov) + 10px);}
+.pastor-main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;min-width:0;}
+.pastor-main blockquote{margin:0;}
+.pastor-side{min-width:0;display:flex;flex-direction:column;gap:12px;}
+.pastor-hero{margin:0 -36px 0 0;padding:0;align-self:stretch;}
+.pastor-hero img{display:block;width:100%;height:auto;filter:drop-shadow(0 16px 28px rgba(0,0,0,.42));}
+
+/* 온라인 말씀 채널 — 오른쪽 기둥 위, QR + 소개 글 + 채널 5곳 */
+.sect-ministers .pm-channels{display:grid;grid-template-columns:126px minmax(0,1fr);gap:8px 11px;align-items:start;margin-top:0;padding:10px 11px;border-radius:14px;
+  background:rgba(5,16,29,.70);border:1px solid rgba(255,255,255,.2);border-top-color:rgba(255,255,255,.36);
+  backdrop-filter:blur(10px) saturate(1.15);-webkit-backdrop-filter:blur(10px) saturate(1.15);
+  box-shadow:0 12px 30px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.18);}
+.sect-ministers .pm-channels .qr-banner{border-radius:7px;box-shadow:0 2px 8px rgba(0,0,0,.3);}
+.sect-ministers .pm-channels h4{font-size:14px;letter-spacing:-.3px;line-height:1.3;}
+.sect-ministers .pm-channels p{font-size:11px;line-height:1.45;margin-top:3px;color:#c7d3e6;letter-spacing:-.15px;}
+.sect-ministers .pm-chlist{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:5px 6px;margin-top:0;}
+.sect-ministers .pm-chlist a{font-size:10.5px;padding:4px 7px;gap:4px;border-radius:7px;line-height:1.3;white-space:nowrap;}
+.sect-ministers .pm-chlist a b{font-size:9px;letter-spacing:.04em;}
+.sect-ministers .pm-chlist a:first-child{grid-column:1/-1;}
+
+/* 글자 — 배경 위 밝은 글 */
+.sect-ministers .pastor-main .role{color:#8fe3bd;font-size:16px;}
+.sect-ministers .pastor-main h3{color:#fff;font-size:52px;letter-spacing:-1.6px;}
+.sect-ministers .pastor-main blockquote{background:rgba(255,255,255,.1);border-left-color:var(--green);color:#e9eff1;font-size:18.5px;line-height:1.72;padding:18px 22px;}
+.sect-ministers .pastor-main blockquote cite{color:#8fe3bd;}
+.sect-ministers .pastor-main p.bio{color:#e4ebed;font-size:18.5px;line-height:1.88;}
+
+/* 네 묶음 — 사진 아래쪽(태블릿 손목)에 겹치는 짙은 유리 띠 한 줄 */
+.sect-ministers .pastor-cols{grid-column:1/-1;position:relative;z-index:5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;
+  margin-top:calc(var(--band-ov) * -1);padding:15px 20px 16px;border-radius:16px;
+  background:linear-gradient(180deg,rgba(6,22,38,.66) 0%,rgba(4,15,27,.82) 100%);
+  border:1px solid rgba(255,255,255,.22);border-top-color:rgba(255,255,255,.44);
+  backdrop-filter:blur(13px) saturate(1.2);-webkit-backdrop-filter:blur(13px) saturate(1.2);
+  box-shadow:0 20px 44px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.24);}
+.sect-ministers .pastor-cols > div{min-width:0;padding:0 16px;background:none;border:0;border-left:1px solid rgba(255,255,255,.16);border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;}
+.sect-ministers .pastor-cols > div:first-child{border-left:0;padding-left:2px;}
+.sect-ministers .pastor-cols > div:last-child{padding-right:2px;}
+.sect-ministers .pastor-cols h4{display:flex;align-items:center;gap:7px;font-size:14px;color:#8fe3bd;letter-spacing:-.2px;margin-bottom:5px;}
+.sect-ministers .pastor-cols h4::before{content:"";width:3px;height:12px;border-radius:2px;background:#6fd6a8;flex:0 0 auto;}
+.sect-ministers .pastor-cols li{font-size:12.4px;line-height:1.5;color:#e6edef;padding:1px 0 1px 10px;letter-spacing:-.2px;}
+.sect-ministers .pastor-cols li::before{top:9px;width:3px;height:3px;background:#6fc79b;}
+
+/* 저서 6권 — 3 + 3 두 줄 (표지 왼쪽 · 제목 오른쪽) */
+.sect-ministers .pbooks{grid-column:1/-1;margin-top:15px;padding-top:13px;border-top:1px solid rgba(255,255,255,.2);}
+.sect-ministers .pbooks-h{display:flex;align-items:center;gap:7px;font-size:14px;color:#8fe3bd;margin-bottom:9px;}
+.sect-ministers .pbooks-h::before{content:"";width:3px;height:12px;border-radius:2px;background:#6fd6a8;}
+.sect-ministers .pbooks-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 28px;align-items:center;}
+.sect-ministers .pbooks-row li{display:flex;align-items:center;gap:11px;min-width:0;text-align:left;}
+.sect-ministers .pbooks-row img{width:62px;max-width:62px;flex:0 0 62px;margin:0;border-radius:2px;box-shadow:0 4px 12px rgba(0,0,0,.38);}
+.sect-ministers .pbooks-row span{margin-top:0;font-size:14px;font-weight:700;color:#eef4f5;letter-spacing:-.3px;line-height:1.35;word-break:keep-all;}
+
+/* ============================================================
+   「동역자 소개」 — 머리말(레터링 왼쪽 · 제목 오른쪽) + 전원 한 판
+   ============================================================ */
+.sect-head-f{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:16px;}
+.sect-head-f .sect-en{margin:0;}
+.sect-fellows .sect-en-org{font-size:10.5px;letter-spacing:.42em;margin-bottom:7px;}
+.sect-fellows .sect-en-big{font-size:clamp(24px,3.55vw,44px);-webkit-text-stroke:1.2px rgba(255,255,255,.95);line-height:.98;}
+.sect-fellows .sect-en-strip{margin-top:9px;padding:3px 13px 4px;}
+.sect-fellows .sect-en-strip em{font-size:clamp(10.5px,1.05vw,13px);letter-spacing:.1em;}
+.sect-head-f .pblock-head{margin:0;text-align:right;}
+.sect-head-f .pblock-head h2{font-size:28px;}
+.sect-head-f .pblock-head p{font-size:14.5px;margin-top:5px;}
+
+/* 한 판 — 13열 두 줄: (전임 4 + 선교사 2 + 협동목사 7) / (협동강도사 4 + 협동전도사 6 + 평신도 2 + 자리표 1) */
+.oroster{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:12px 8px;align-items:start;}
+.ogroup{display:flex;flex-direction:column;min-width:0;grid-column:span var(--n,1);}
+/* 2027-01-02 목사님 지시: 1줄은 전임 교역자 4 + 선교사 2(6명)로 끝내고, 협동목사부터 새 줄 */
+.oroster > .ogroup:nth-child(3){grid-column:1 / span var(--n,1);}
+.og-h{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.02em;color:#fff;margin:0 0 5px;line-height:1.25;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.55);}
+.og-h::before{content:"";width:3px;height:10px;border-radius:2px;background:#6fd6a8;flex:0 0 auto;}
+.ogrid{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0;}
 .ostaff-item{min-width:0;}
-.ostaff-card{display:flex;flex-direction:column;height:100%;margin:0;border-radius:12px;overflow:hidden;background:#0e2138;border:1px solid rgba(255,255,255,.12);box-shadow:0 8px 20px rgba(3,10,20,.4);}
-.ostaff-ph{position:relative;aspect-ratio:3/4;overflow:hidden;background:#14223d;}
-.ostaff-ph img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;}
-.ostaff-fb{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#dfe6f2;letter-spacing:-.3px;background:linear-gradient(180deg,#1d3a5e,#0e2138);}
+
+/* ---------- 사진 카드 — 세로 3:4 원본 배경 + 청록 리본 ---------- */
+.ostaff-card{position:relative;display:flex;flex-direction:column;margin:0;width:100%;filter:drop-shadow(0 5px 12px rgba(2,10,18,.42));}
+.ostaff-ph{position:relative;flex:0 0 auto;aspect-ratio:3/4;overflow:hidden;background:#0d2735;border-radius:2px 2px 0 0;}
+.ostaff-ph img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;
+  filter:grayscale(.86) contrast(1.05) brightness(1.04) sepia(.24) hue-rotate(150deg) saturate(.92);}
+.ostaff-ph::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(40,110,116,.12) 0%,rgba(14,52,62,.06) 55%,rgba(8,34,46,.26) 100%);}
+.ostaff-fb{position:absolute;inset:0;z-index:2;display:none;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#dfe6f2;letter-spacing:-.3px;background:linear-gradient(180deg,#1d4a54,#0e2c3a);}
 .ostaff-fb.on{display:flex;}
-/* 직분·이름 띠 — 사진 아래에 붙는 짙은 남청 띠 (gvchurch 남색·초록 톤) */
-.ostaff-cap{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:9px 6px 10px;text-align:center;background:linear-gradient(180deg,#1b3a63 0%,#0f2745 100%);border-top:1px solid rgba(255,255,255,.16);}
-.ol-role{display:block;font-size:11.5px;font-weight:800;color:#8fe3bd;letter-spacing:.01em;line-height:1.28;}
-.ol-name{display:block;font-size:15px;font-weight:800;color:#fff;letter-spacing:-.3px;line-height:1.3;word-break:keep-all;}
 
-/* 협동 교역자 — 묶음 머리글만 구분하고 카드 크기·틀은 같다 */
-.ostaff-cat{margin-top:14px;}
-.ostaff-cat:first-of-type{margin-top:2px;}
-.ostaff-cat h6{font-size:14.5px;font-weight:800;color:#1c3f7a;letter-spacing:-.2px;margin:0 0 10px;}
-.ostaff-coop{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 14px;}
+/* 청록 리본 — 사진 아래 경계에 붙어 오른쪽 위가 45°로 파고들고, 오른쪽 아래는 45°로 잘려 나간다.
+   왼쪽은 카드 왼쪽과 맞닿고, 오른쪽 끝은 사진 오른쪽 선에 맞춘다. */
+.ostaff-cap{--cut:9px;position:relative;z-index:3;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+  margin-top:calc(var(--cut) * -1);min-height:39px;padding:calc(var(--cut) + 4px) 5px 4px 7px;
+  background:linear-gradient(180deg,#2f616a 0%,#25535c 58%,#1f4a52 100%);
+  clip-path:polygon(0 var(--cut),calc(100% - var(--cut)) var(--cut),100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%);}
+.ol-name{display:block;font-size:10.5px;font-weight:800;color:#fff;letter-spacing:-.02em;line-height:1.16;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;}
+.ol-role{display:block;font-size:8.4px;font-weight:600;color:rgba(226,241,243,.9);letter-spacing:0;line-height:1.12;word-break:keep-all;max-width:100%;}
+.ol-role .ol-loc{color:rgba(190,225,228,.86);}
 
-/* 평신도 동역자 · 섬김 담당 */
-.ofcard-lay{padding-bottom:22px;}
-.ofcard-lay .ostaff-lay{margin-top:14px;}
-.ol-ph-line{margin-top:14px;padding:11px 14px;border-radius:10px;background:#f6f8f7;font-size:14.5px;color:#6b7579;letter-spacing:-.2px;line-height:1.5;}
-.ol-ph-line b{color:#1c3f7a;font-weight:800;margin-right:7px;}
-.ofcard-serv dl{margin-top:4px;}
+/* 자리표(서리집사·권찰) — 카드와 같은 크기의 빈 자리 */
+.ogroup-lay .ostaff-item{display:flex;}
+.oslot{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:2px;min-height:104px;padding:6px 5px;border:1px dashed rgba(255,255,255,.42);border-radius:2px;background:rgba(6,26,38,.32);color:rgba(222,236,240,.82);font-size:8.4px;line-height:1.38;letter-spacing:-.01em;word-break:keep-all;}
+.oslot b{display:block;font-size:9.2px;font-weight:800;color:#fff;letter-spacing:.01em;}
+
+/* ---------- 섬김 담당 · 주보 기준 안내 (한 줄 띠) ---------- */
+.oserv{display:flex;flex-wrap:wrap;align-items:center;gap:5px 16px;margin:14px 138px 0 0;padding:9px 14px 10px;border-radius:10px;background:rgba(4,16,26,.5);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);}
+.oserv-h{font-size:11px;font-weight:800;color:#08222c;background:#8fe3bd;border-radius:20px;padding:3px 10px 3px;letter-spacing:-.01em;white-space:nowrap;}
+.oserv dl{display:flex;flex-wrap:wrap;gap:3px 15px;margin:0;}
+.oserv dl div{display:flex;align-items:baseline;gap:5px;}
+.oserv dt{font-size:11.5px;font-weight:800;color:#8fe3bd;letter-spacing:-.01em;white-space:nowrap;}
+.oserv dd{margin:0;font-size:12px;color:#e8eff1;letter-spacing:-.02em;white-space:nowrap;}
+.oserv .ofnote{flex:1 1 100%;margin:1px 0 0;font-size:11px;color:rgba(208,226,232,.72);letter-spacing:-.01em;line-height:1.45;}
 
 /* ---------- 「04 교회 안내」 — 밤하늘 외관 그림 full-bleed + 유리 박스 ---------- */
 .sect-guide{--sect-bg:url('guide-bg.jpg?v=20270102a');padding:38px 36px 36px;min-height:620px;}
@@ -106,18 +165,53 @@
 .sect-guide .pblock-head{margin-bottom:10px;}
 .guide-quote{margin:0 0 18px;font-size:clamp(20px,2.55vw,34px);font-weight:800;color:#fff;letter-spacing:-.03em;line-height:1.34;text-shadow:0 3px 18px rgba(0,0,0,.6);}
 .guide-quote-by{display:inline-block;font-size:.62em;font-weight:800;color:#ffd77a;letter-spacing:0;margin-left:6px;}
-.guide-glass{background:rgba(7,21,37,.5);border:1px solid rgba(255,255,255,.24);border-radius:18px;padding:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 20px 44px rgba(0,0,0,.36);}
-.sect-guide .gcards{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:0;}
-.sect-guide .gcard{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:11px 11px 10px;}
-.sect-guide .gcard .gi{width:28px;height:28px;border-radius:9px;font-size:14px;background:rgba(10,166,83,.26);color:#8fe3bd;}
-.sect-guide .gcard h4{color:#fff;font-size:14.5px;margin-top:6px;}
-.sect-guide .gcard p{color:#dce7ea;font-size:12.8px;margin-top:3px;line-height:1.5;}
+
+/* 「04 교회 안내」 유리 — 2027-01-02 16:00 목사님 지시: "전체가 그라스면 웃기다 — 각 탭(카드)마다 그라스"
+   큰 박스(.guide-glass)는 약한 스크림만, 6개 카드(.gcard) 하나하나가 짙은 사파이어 유리 판 */
+.sect-guide .guide-glass{position:relative;overflow:hidden;border-radius:22px;padding:14px;
+  background:linear-gradient(180deg,rgba(6,22,42,.24) 0%,rgba(5,18,36,.10) 100%);
+  border:1px solid rgba(255,255,255,.13);
+  backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+  box-shadow:0 26px 56px rgba(0,0,0,.34);}
+.sect-guide .guide-glass::before,.sect-guide .guide-glass::after{content:none;}
+.sect-guide .guide-glass > *{position:relative;z-index:1;}
+
+.sect-guide .gcards{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:0;}
+/* 카드 하나하나 — 짙은 사파이어 유리 판 */
+.sect-guide .gcard{position:relative;overflow:hidden;border-radius:14px;padding:12px 13px 11px;
+  background:
+    radial-gradient(120% 85% at 4% 0%,rgba(120,180,255,.30) 0%,rgba(40,92,175,.13) 32%,rgba(10,30,70,0) 62%),
+    linear-gradient(162deg,rgba(24,58,116,.64) 0%,rgba(13,36,78,.74) 46%,rgba(7,22,52,.82) 100%);
+  border:1px solid rgba(140,190,255,.30);
+  border-top-color:rgba(206,232,255,.74);
+  border-left-color:rgba(166,208,255,.44);
+  border-bottom-color:rgba(120,165,240,.26);
+  backdrop-filter:blur(15px) saturate(150%);
+  -webkit-backdrop-filter:blur(15px) saturate(150%);
+  box-shadow:0 12px 26px rgba(2,10,26,.42),0 2px 6px rgba(2,10,26,.28),inset 0 1px 0 rgba(226,242,255,.6),inset 0 -1px 0 rgba(110,160,240,.18),inset 0 22px 30px -22px rgba(160,210,255,.38);}
+/* 비스듬한 반사 광택 + 아랫쪽 은은한 파란 반사 */
+.sect-guide .gcard::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:
+    linear-gradient(118deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.07) 11%,rgba(255,255,255,0) 36%,rgba(255,255,255,0) 70%,rgba(190,222,255,.10) 100%),
+    radial-gradient(90% 60% at 100% 100%,rgba(90,150,240,.18) 0%,rgba(40,90,190,0) 70%);}
+/* 윗면 밝은 하이라이트 선 */
+.sect-guide .gcard::after{content:"";position:absolute;left:7%;right:7%;top:0;height:1.5px;border-radius:2px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(232,246,255,.96) 16%,rgba(232,246,255,.96) 84%,rgba(255,255,255,0));}
+.sect-guide .gcard > *{position:relative;z-index:1;}
+.sect-guide .gcard .gi{background:rgba(120,180,255,.20);color:#bfe0ff;box-shadow:inset 0 1px 0 rgba(230,244,255,.5),0 2px 6px rgba(2,10,26,.3);}
+.sect-guide .gcard h4{color:#fff;font-size:14.5px;margin-top:6px;text-shadow:0 1px 6px rgba(0,0,0,.35);}
+.sect-guide .gcard p{color:#dbe8f2;font-size:12.8px;margin-top:3px;line-height:1.5;}
 .sect-guide .gcard p b{color:#fff;}
-.sect-guide .gk-link{color:#9fecc6;font-weight:700;}
-.sect-guide .gtimes{margin-top:11px;border:1px solid rgba(255,255,255,.18);border-radius:12px;background:rgba(255,255,255,.05);}
+.sect-guide .gk-link{color:#a8dcff;font-weight:700;}
+
+/* 예배 시간 안내 띠 — 같은 유리 톤(과하지 않게) */
+.sect-guide .gtimes{margin-top:10px;border:1px solid rgba(140,190,255,.28);border-top-color:rgba(206,232,255,.6);border-radius:14px;overflow:hidden;
+  background:linear-gradient(170deg,rgba(18,48,100,.56) 0%,rgba(8,26,58,.76) 100%);
+  backdrop-filter:blur(13px) saturate(140%);-webkit-backdrop-filter:blur(13px) saturate(140%);
+  box-shadow:0 12px 26px rgba(2,10,26,.4),inset 0 1px 0 rgba(226,242,255,.5);}
 .sect-guide .gtimes .gt-h{background:linear-gradient(90deg,#1c3f7a,#15705f);padding:10px 14px;font-size:15.5px;}
 .sect-guide .gtimes ul{padding:4px 14px 8px;gap:0 18px;}
-.sect-guide .gtimes li{border-bottom:1px dashed rgba(255,255,255,.22);padding:6px 0;font-size:13.8px;color:#e6edef;}
+.sect-guide .gtimes li{border-bottom:1px dashed rgba(190,220,255,.24);padding:6px 0;font-size:13.8px;color:#e6edef;}
 .sect-guide .gtimes li b{color:#fff;}
 .sect-guide .gtimes li span{color:#8fe3bd;}
 .sect-guide .pnote{color:#c9d8dd;margin-top:12px;font-size:13px;}
@@ -131,42 +225,99 @@
 .pbooks-row img{width:100%;max-width:112px;height:auto;margin:0 auto;aspect-ratio:704/1000;object-fit:cover;border-radius:3px;box-shadow:0 4px 12px rgba(15,40,30,.18);background:#e9eceb;}
 .pbooks-row span{display:block;margin-top:8px;font-size:12.5px;font-weight:800;color:#2a3138;letter-spacing:-.3px;line-height:1.35;word-break:keep-all;}
 
-@media (max-width:1080px){
-  .ostaff-grid,.ostaff-coop{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 12px;}
+/* ============================================================
+   반응형
+   ============================================================ */
+@media (max-width:1100px){
+  /* 13열이 너무 좁아지는 폭 — 묶음별로 흐르고 카드는 같은 폭(auto-fill) */
+  .oroster{display:block;}
+  .ogroup{display:block;}
+  .ogroup + .ogroup{margin-top:10px;}
+  .ogrid{grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px;}
+  .ostaff-item{max-width:96px;}
+  .pastor-wrap{grid-template-columns:minmax(0,1fr) 366px;column-gap:24px;}
 }
 @media (max-width:900px){
-  .ostaff-grid,.ostaff-coop{grid-template-columns:repeat(4,minmax(0,1fr));}
-}
-@media (max-width:900px){
-  .pastor-wrap{grid-template-columns:minmax(0,1fr) minmax(0,320px);}
+  .sect-head-f{flex-direction:column;align-items:flex-start;gap:10px;}
+  .sect-head-f .pblock-head{text-align:left;}
+  /* 담임 목사 소개 — 좁은 폭에서는 한 줄로 흐르게 (글 → 사진 → 네 묶음 → 채널 → 저서) */
+  .pastor-wrap{display:flex;flex-direction:column;gap:14px;}
+  .pastor-side{display:contents;}
+  .pastor-text{order:1;padding-bottom:0;}
+  .pastor-main{gap:16px;}
+  .pastor-hero{order:2;margin:0 -36px 0 0;align-self:flex-end;width:min(420px,74%);}
+  .sect-ministers .pm-channels{order:4;}
+  .sect-ministers .pastor-cols{order:3;margin-top:0;}
+  .sect-ministers .pbooks{order:5;}
 }
 @media (max-width:760px){
   .abt-panel.sect{padding:22px 14px 24px;border-radius:18px;}
-  .pastor-wrap{grid-template-columns:1fr;gap:14px;}
-  .pastor-hero{margin:0 -14px 0 0;max-width:340px;margin-left:auto;}
+  .pastor-wrap{display:flex;flex-direction:column;gap:12px;}
+  .pastor-side{display:contents;}
+  .pastor-text{order:1;padding-bottom:0;}
+  .pastor-main{gap:14px;}
+  .pastor-hero{order:2;margin:0 -14px 0 0;align-self:flex-end;width:min(330px,88%);}
+  .sect-ministers .pm-channels{order:4;}
+  .sect-ministers .pastor-cols{order:3;grid-template-columns:1fr 1fr;gap:12px 10px;margin-top:0;padding:13px 12px 14px;border-radius:14px;}
+  .sect-ministers .pastor-cols > div{padding:0;border-left:0;}
+  .sect-ministers .pastor-cols h4{font-size:13.5px;margin-bottom:4px;}
+  .sect-ministers .pastor-cols li{font-size:12.5px;}
+  .sect-ministers .pastor-main .role{font-size:14.5px;}
+  .sect-ministers .pastor-main h3{font-size:32px;}
+  .sect-ministers .pastor-main blockquote{font-size:15.5px;padding:14px 16px;}
+  .sect-ministers .pastor-main p.bio{font-size:16.5px;}
+  .sect-ministers .pm-chlist{grid-template-columns:1fr;}
+  .sect-ministers .pm-chlist a:first-child{grid-column:auto;}
+  .sect-ministers .pbooks{order:5;margin-top:12px;}
   .sect-guide{padding:20px 14px 22px;min-height:0;}
   .sect-guide::before{background-position:24% center;}
   .sect-guide::after{background:linear-gradient(180deg,rgba(3,12,26,.62) 0%,rgba(3,14,28,.72) 45%,rgba(3,14,28,.86) 100%);}
   .guide-col{width:100%;}
   .guide-quote{font-size:21px;margin-bottom:14px;}
-  .guide-glass{padding:12px;border-radius:14px;}
+  .guide-glass{padding:12px;border-radius:15px;}
   .sect-guide .gcards{grid-template-columns:1fr;gap:8px;}
   .sect-guide .gcard p{font-size:14px;}
   .sect-guide .gcard h4{font-size:15.5px;}
   .sect-guide .gtimes ul{padding:4px 14px 10px;}
   .sect-guide .gtimes li{font-size:14.5px;padding:8px 0;}
-  .sect-en{margin:-2px 0 4px;}
-  .sect-en-org{font-size:10.5px;letter-spacing:.24em;}
+
+  .sect-en{margin:-2px 0 12px;}
+  .sect-en-org{font-size:9.5px;letter-spacing:.28em;margin-bottom:7px;}
+  .sect-en-big{font-size:clamp(30px,10.2vw,46px);-webkit-text-stroke:1.1px rgba(255,255,255,.95);}
+  .sect-en-strip{margin-top:10px;padding:3px 11px 4px;}
+  .sect-en-strip em{font-size:11px;letter-spacing:.08em;}
+  .sect-head-f{gap:8px;margin-bottom:12px;}
+  .sect-fellows .sect-en-big{font-size:clamp(22px,7.4vw,34px);}
   .sect .pblock-head{margin-bottom:18px;}
   .sect .pblock-head h2{font-size:24px;}
-  .sect .pblock-head p{font-size:14.5px;}
-  .ostaff-h{font-size:16.5px;margin:18px 0 10px;padding-top:16px;}
-  .ostaff-grid,.ostaff-full,.ostaff-coop{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;}
-  .ostaff-cap{padding:6px 4px 7px;}
-  .ol-name{font-size:12px;}
-  .ol-role{font-size:9.5px;}
-  .sect-fellows .ofcard{padding:16px 12px 18px;border-radius:14px;}
-  /* 저서 6권 — 가로 스크롤 (페이지 넘침 없음) */
-  .pbooks-row{display:flex;gap:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 2px 8px;}
-  .pbooks-row li{flex:0 0 96px;}
+  .sect-head-f .pblock-head h2{font-size:22px;}
+  .sect .pblock-head p{font-size:14px;}
+  .sect-head-f .pblock-head p{font-size:13px;}
+
+  .deco-dots-tr{width:132px;height:16px;top:5px;right:12px;background-size:16.5px 16px;opacity:.55;}
+  .deco-dots-bl{width:64px;height:38px;bottom:12px;left:12px;background-size:18px 16px;opacity:.6;}
+  .deco-slashes{width:76px;height:22px;right:14px;bottom:14px;opacity:.7;}
+  .sect-guide .deco-dots-tr,.sect-guide .deco-dots-bl,.sect-guide .deco-slashes{display:none;}
+
+  /* 390 — 카드 4열(한 장 약 78px) */
+  .oroster{display:block;}
+  .ogroup{display:block;margin-top:12px;}
+  .ogroup:first-child{margin-top:0;}
+  .og-h{font-size:11.5px;margin-bottom:5px;}
+  .ogrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px 6px;}
+  .ostaff-item{max-width:none;}
+  .ostaff-cap{--cut:8px;min-height:37px;padding:calc(var(--cut) + 4px) 4px 4px 6px;}
+  .ol-name{font-size:10.5px;}
+  .ol-role{font-size:8.4px;}
+  .oslot{font-size:8px;padding:5px 4px;}
+  .oserv{gap:4px 10px;padding:8px 10px 9px;margin:12px 0 16px;}
+  .oserv dl{gap:2px 10px;}
+  .oserv dt{font-size:11px;}
+  .oserv dd{font-size:11.5px;}
+  .oserv .ofnote{font-size:10.5px;}
+  /* 저서 6권 — 3 + 3 두 줄 (390) */
+  .sect-ministers .pbooks-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;}
+  .sect-ministers .pbooks-row li{flex-direction:column;align-items:center;text-align:center;gap:0;}
+  .sect-ministers .pbooks-row img{width:100%;max-width:100%;flex:0 0 auto;}
+  .sect-ministers .pbooks-row span{margin-top:6px;font-size:11.8px;line-height:1.3;}
 }

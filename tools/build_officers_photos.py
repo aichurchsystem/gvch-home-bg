@@ -8,7 +8,9 @@
   · 원본이 3:4보다 넓으면 좌우를 가운데 기준으로 조금 자르고,
     원본이 3:4보다 좁으면(세로로 김) 아래쪽을 잘라 머리 위 여백을 그대로 둔다.
   · 얼굴은 카드 높이의 40~50% 안팎, 머리 위 여백은 짧게 — 원본 구도를 그대로 살린다.
-- 카드: 사진 아래에 직분·이름 띠(HTML: figure.ostaff-card > div.ostaff-ph + figcaption.ostaff-cap).
+- 카드: 사진 아래에 이름(굵게)·직분 리본(HTML: figure.ostaff-card > div.ostaff-ph + figcaption.ostaff-cap).
+  · 2027-01-02 재디자인: 13열 한 판(묶음 = section.ogroup > h6.og-h + ul.ogrid), 이름이 첫 줄·직분이 둘째 줄.
+  · 선교사 둘은 긴 괄호(미국, LA)·(필리핀)를 직분 줄로 옮겨 작은 카드에서도 잘리지 않게 한다.
 
 사진 출처: 서울강동노회 인명부 자료 `work/dongno-photo-20261222/photos.plain.json`
   names['이름|교회'] → members[id]['photo'] (data:image/webp;base64,…)
@@ -43,8 +45,8 @@ PEOPLE = [
     ('full', '부목사', '김성미 목사', '김성미', '김성미|글로벌비전'),
     ('full', '강도사', '전미영', '전미영', '전미영|글로벌비전'),
     ('full', '전임전도사', '전자옥 전도사', '전자옥', '전자옥|글로벌비전'),
-    ('full', '파송선교사', '한상효(미국, LA)', '한상효', '한상효|글로벌비전'),
-    ('full', '협동선교사', '김소영 목사(필리핀)', '김소영', '김소영A|글로벌비전'),
+    ('full', '파송선교사 · 미국 LA', '한상효', '한상효', '한상효|글로벌비전'),
+    ('full', '협동선교사 · 필리핀', '김소영 목사', '김소영', '김소영A|글로벌비전'),
     ('협동목사', '협동목사', '윤숙정', '윤숙정', '윤숙정|글로벌비전'),
     ('협동목사', '협동목사', '이경민', '이경민', '이경민|글로벌비전'),
     ('협동목사', '협동목사', '이성신', '이성신', '이성신|글로벌비전'),
@@ -116,51 +118,51 @@ def save_webp(im, max_kb=45):
 
 
 def card_html(role, name, stem):
-    alt = f'{role} {name}'
+    alt = f'{role.split(" · ")[0]} {name}'
     fb = re.sub(r'\(.*?\)|\s*목사$|\s*전도사$', '', name).strip() or name
     return (
-        '            <li class="ostaff-item">'
+        '          <li class="ostaff-item">'
         '<figure class="ostaff-card">'
         f'<div class="ostaff-ph">'
         f'<img src="assets/officers/2026/{stem}.webp?v={V}" alt="{alt}" width="{OUT_W}" height="{OUT_H}" loading="lazy" '
         f'onerror="this.hidden=true;this.nextElementSibling.classList.add(\'on\')">'
         f'<span class="ostaff-fb" aria-hidden="true">{fb}</span>'
         '</div>'
-        f'<figcaption class="ostaff-cap"><span class="ol-role">{role}</span><strong class="ol-name">{name}</strong></figcaption>'
+        f'<figcaption class="ostaff-cap"><strong class="ol-name">{name}</strong><span class="ol-role">{role}</span></figcaption>'
         '</figure></li>'
     )
+
+
+def group_html(n, label, rows, extra_cls=''):
+    cls = 'ogroup' + (f' {extra_cls}' if extra_cls else '')
+    out = [f'    <section class="{cls}" style="--n:{n}"><h6 class="og-h">{label}</h6>',
+           '      <ul class="ogrid">']
+    for g, role, name, stem, key in rows:
+        out.append(card_html(role, name, stem))
+    out.append('      </ul>')
+    out.append('    </section>')
+    return out
 
 
 def build_block():
     out = []
     full = [p for p in PEOPLE if p[0] == 'full']
-    out.append('        <h5 class="ostaff-h">전임 교역자</h5>')
-    out.append('        <ul class="ostaff-grid ostaff-full">')
-    for g, role, name, stem, key in full[:4]:
-        out.append(card_html(role, name, stem))
-    out.append('        </ul>')
-    out.append('        <h5 class="ostaff-h">선교사</h5>')
-    out.append('        <ul class="ostaff-grid ostaff-full">')
-    for g, role, name, stem, key in full[4:]:
-        out.append(card_html(role, name, stem))
-    out.append('        </ul>')
-    out.append('        <h5 class="ostaff-h">협동 교역자</h5>')
+    out += group_html(4, '전임 교역자', full[:4])
+    out += group_html(2, '선교사', full[4:])
     for cat in COOP_CATS:
         rows = [p for p in PEOPLE if p[0] == cat]
-        out.append(f'        <div class="ostaff-cat"><h6>{cat}</h6>')
-        out.append('        <ul class="ostaff-grid ostaff-coop">')
-        for g, role, name, stem, key in rows:
-            out.append(card_html(role, name, stem))
-        out.append('        </ul></div>')
+        out += group_html(len(rows), cat, rows)
     return '\n'.join(out)
 
 
 def build_lay_block():
-    out = ['        <ul class="ostaff-grid ostaff-full ostaff-lay">']
+    out = ['    <section class="ogroup ogroup-lay" style="--n:3"><h6 class="og-h">평신도 중직자</h6>',
+           '      <ul class="ogrid">']
     for role, name, stem, _ in LAY_PEOPLE:
         out.append(card_html(role, name, stem))
-    out.append('        </ul>')
-    out.append('        <p class="ol-ph-line"><b>서리집사 · 권찰</b>명단은 공개 동의를 받은 뒤 게시합니다 (자리표)</p>')
+    out.append('        <li class="ostaff-item"><div class="oslot"><b>서리집사 · 권찰</b>명단은 공개 동의를 받은 뒤 게시합니다 (자리표)</div></li>')
+    out.append('      </ul>')
+    out.append('    </section>')
     return '\n'.join(out)
 
 
