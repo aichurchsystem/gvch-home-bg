@@ -6,7 +6,9 @@
   names['이름|교회'] → members[id]['photo'] (data:image/webp;base64,…)
   · 김소영 목사는 동명이인이라 반드시 '김소영A|글로벌비전' (B 아님)
   · 박재용 목사는 교회 키가 '글로벌비전교회' (다른 사람은 '글로벌비전')
-사진 파일: assets/officers/2026/<이름>.webp  (400×300 · 4:3 크롭 · webp q 조절로 40KB 이하)
+사진 파일: assets/officers/2026/<이름>.webp — 400×300 **4:3 완성본**
+  · 사진을 자르지 않고(원본 비율 그대로) 가운데에 올리고, 좌우 빈 자리는 같은 사진을 크게 늘여 흐리게 깐 배경으로 채운다.
+  · 얼굴 크기는 전자옥 전도사 원본(354×472)의 머리 끝~턱 비율(R_REF 0.46)에 맞춰 통일 — 얼굴이 큰 사진은 사진을 더 작게 올린다(FACE_RATIO).
 화면: about.html 의 <!-- OFFICERS:START --> … <!-- OFFICERS:END --> 사이를 다시 쓴다.
 
 쓰기: python3 tools/build_officers_photos.py   (work/gvch-home-bg 기준)
@@ -60,6 +62,17 @@ LAY_PEOPLE = [
 ]
 ROOT = HERE.parent.parent                      # /workspace
 
+# 얼굴 크기 통일 (2027-01-02 목사님 지시) — 전자옥 전도사 원본(354×472)에서 머리 끝~턱이 세로의 약 46%.
+# 각 원본 사진의 머리 끝~턱 비율(세로에 대해, 10% 눈금 시트로 셈). 이보다 얼굴이 큰 사진은 줄여서 맞춘다.
+R_REF = 0.46
+FACE_RATIO = {
+    '박재용': 0.58, '김성미': 0.52, '전미영': 0.41, '전자옥': 0.46, '한상효': 0.50, '김소영': 0.49,
+    '윤숙정': 0.41, '이경민': 0.49, '이성신': 0.49, '이재희': 0.49, '한승목': 0.57, '강중현': 0.50,
+    '하혜련': 0.48, '김경희': 0.48, '김명훈': 0.59, '유성아': 0.51, '윤소정': 0.50,
+    '길창욱': 0.46, '김문교': 0.52, '김선희': 0.53, '김향선': 0.48, '김희경': 0.53, '전소희': 0.46,
+    '백형대': 0.59, '진영옥': 0.66,
+}
+
 
 def data_url_to_image(url):
     head, b64 = url.split(',', 1)
@@ -68,28 +81,40 @@ def data_url_to_image(url):
     return Image.open(io.BytesIO(base64.b64decode(b64))).convert('RGB')
 
 
-def crop43(im, top_bias=0.18):
-    """4:3 로 크롭. 세로 사진은 얼굴이 위쪽에 있으므로 위를 살짝 남기고 자른다."""
+def compose43(im, stem, out_w=400, out_h=300, blur=14):
+    """4:3 완성본 — 사진을 자르지 않고(원본 비율 그대로) 가운데에 올리고,
+    좌우 빈 자리는 같은 사진을 크게 늘여 흐리게 깐 배경으로 채운다.
+    얼굴 크기는 전자옥 사진 비율(R_REF)에 맞춘다 — 얼굴이 큰 사진은 사진을 더 작게(상반신이 더 보이게) 올린다."""
+    from PIL import ImageEnhance, ImageFilter
     w, h = im.size
-    if w * 3 > h * 4:                      # 가로가 더 길면 좌우를 자른다
-        cw = int(round(h * 4 / 3))
-        x0 = (w - cw) // 2
-        return im.crop((x0, 0, x0 + cw, h))
-    ch = int(round(w * 3 / 4))             # 세로가 더 길면 위아래를 자른다
-    y0 = int(round((h - ch) * top_bias))
-    return im.crop((0, y0, w, y0 + ch))
+    scale = max(out_w / w, out_h / h)
+    bw, bh = int(round(w * scale)), int(round(h * scale))
+    bg = im.resize((bw, bh), Image.LANCZOS)
+    x0, y0 = (bw - out_w) // 2, (bh - out_h) // 2
+    bg = bg.crop((x0, y0, x0 + out_w, y0 + out_h)).filter(ImageFilter.GaussianBlur(blur))
+    bg = ImageEnhance.Brightness(bg).enhance(0.88)
+    canvas = bg.copy()
+    r = FACE_RATIO.get(stem, R_REF)
+    fh = out_h if r <= R_REF else int(round(out_h * R_REF / r))
+    fw = int(round(w * fh / h))
+    if fw > out_w:                                 # 가로 사진이면 가로에 맞춘다
+        fw = out_w
+        fh = int(round(h * fw / w))
+    fg = im.resize((fw, fh), Image.LANCZOS)
+    canvas.paste(fg, ((out_w - fw) // 2, (out_h - fh) // 2))
+    return canvas
 
 
 def save_webp(im, path, max_kb=40):
-    im = im.resize((400, 300), Image.LANCZOS)
+    """비율을 그대로 두고 webp 로. 40KB 를 넘으면 품질을 낮춘다."""
     best = None
-    for q in (82, 78, 74, 70, 66, 62, 58, 54, 50):
+    for q in (84, 80, 76, 72, 68, 64, 60, 56, 52, 48):
         buf = io.BytesIO()
         im.save(buf, 'WEBP', quality=q, method=6)
         best = buf.getvalue()
         if len(best) <= max_kb * 1024:
             return best, q
-    return best, 50
+    return best, 48
 
 
 def card_html(group, role, name, stem):
@@ -153,18 +178,18 @@ def main():
         if not url.startswith('data:image'):
             raise SystemExit(f'사진 없음: {key}')
         im = data_url_to_image(url)
-        webp, q = save_webp(crop43(im), OUTDIR / f'{stem}.webp')
+        webp, q = save_webp(compose43(im, stem), OUTDIR / f'{stem}.webp')
         (OUTDIR / f'{stem}.webp').write_bytes(webp)
         total += len(webp)
-        print(f'{role:8s} {name:18s} {im.size[0]}x{im.size[1]} → 400x300 q{q} {len(webp)//1024}KB  ({key})')
+        print(f'{role:8s} {name:18s} {im.size[0]}x{im.size[1]} → 400x300(4:3 완성) q{q} {len(webp)//1024}KB  ({key})')
 
     # 평신도 중직자 사진
     for role, name, stem, rel in LAY_PEOPLE:
         im = Image.open(ROOT / rel).convert('RGB')
-        webp, q = save_webp(crop43(im), OUTDIR / f'{stem}.webp')
+        webp, q = save_webp(compose43(im, stem), OUTDIR / f'{stem}.webp')
         (OUTDIR / f'{stem}.webp').write_bytes(webp)
         total += len(webp)
-        print(f'{role:8s} {name:18s} {im.size[0]}x{im.size[1]} → 400x300 q{q} {len(webp)//1024}KB  ({rel})')
+        print(f'{role:8s} {name:18s} {im.size[0]}x{im.size[1]} → 400x300(4:3 완성) q{q} {len(webp)//1024}KB  ({rel})')
 
     html = ABOUT.read_text(encoding='utf-8')
     start, end = '<!-- OFFICERS:START -->', '<!-- OFFICERS:END -->'

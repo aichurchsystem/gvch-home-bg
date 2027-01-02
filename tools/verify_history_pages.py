@@ -174,6 +174,43 @@ def main():
               f'섬김 담당: {serv_dl.replace(chr(10), " / ")}', results)
         check(page.locator('#officers img').count() == 25 and page.evaluate("""() => Array.from(document.querySelectorAll('#officers img')).filter(i => i.complete && i.naturalWidth > 0).length""") == 25,
               '중직자 전체 사진 25장(교역자 23 + 평신도 2) 로드', results)
+        of_fit = page.evaluate("""() => Array.from(document.querySelectorAll('#officers .ostaff-ph img')).map(i => getComputedStyle(i).objectFit)""")
+        check(len(of_fit) == 25 and all(v == 'cover' for v in of_fit), '중직자 사진: 4:3 완성본(400×300)을 cover 로 꽉 채움', results)
+        dims = page.evaluate("""() => Array.from(document.querySelectorAll('#officers .ostaff-ph img')).map(i => i.naturalWidth + 'x' + i.naturalHeight)""")
+        check(all(d == '400x300' for d in dims), f'중직자 사진 원본 크기 400×300 25장', results)
+
+        # 담임목사 소개 — 공식 사진 4:3 틀(자르지 않음) + 저서 6권 한 줄
+        page.locator('.abt-tab[data-tab="pastor"]').click()
+        page.wait_for_timeout(250)
+        pfr = page.locator('.pastor-photo .pfr')
+        pbox = pfr.bounding_box()
+        check(pbox and abs(pbox['width'] / pbox['height'] - 4 / 3) < 0.04, f'담임목사 공식 사진 틀 4:3 ({pbox["width"]:.0f}×{pbox["height"]:.0f})', results)
+        pinfo = page.evaluate("""() => { const i = document.querySelector('.pastor-photo img'); const s = getComputedStyle(i); return [i.complete && i.naturalWidth > 0, s.objectFit, i.naturalWidth, i.naturalHeight]; }""")
+        check(pinfo[0] and pinfo[1] == 'contain' and pinfo[2] == 1108, f'담임목사 공식 사진: 로드·object-fit contain (자르지 않음) {pinfo}', results)
+        books = page.locator('#shepherd .pbooks-row li')
+        bt = [books.nth(i).inner_text().strip() for i in range(books.count())]
+        check(bt == ['『AI 시대의 설교자』', '『웨스트민스터 소요리문답』', '『하나님의 빅 픽처』', '『하나님의 창』', '『빛을 삼킨 소년』', '『21세기 미운 오리 새끼』'], f'담임목사 소개 저서 6권: {bt}', results)
+        bl = page.evaluate("""() => Array.from(document.querySelectorAll('#shepherd .pbooks-row img')).filter(i => i.complete && i.naturalWidth > 0).length""")
+        check(bl == 6, f'저서 표지 6장 로드 ({bl}/6)', results)
+        bpos = page.evaluate("""() => Array.from(document.querySelectorAll('#shepherd .pbooks-row li')).map(li => { const r = li.getBoundingClientRect(); const im = li.querySelector('img').getBoundingClientRect(); return [Math.round(r.top), Math.round(im.width)]; })""")
+        check(len(set(t for t, _ in bpos)) == 1 and all(85 <= w <= 120 for _, w in bpos), f'저서 6권 한 줄·표지 폭 90~112px: {bpos}', results)
+        check(page.locator('#shepherd a[href="index.html#books"]').count() == 0, '담임목사 소개: index.html#books 로 보내는 저서 링크 없음', results)
+        page.locator('#shepherd').screenshot(path=str(PREVIEW / 'history-pastor-1280.png'))
+
+        # 04 교회 안내 — 왼쪽 사진 4:3 / 오른쪽 카드·예배 시간, 한 화면 안에
+        page.locator('.abt-tab[data-tab="guide"]').click()
+        page.wait_for_timeout(250)
+        gb = page.evaluate("""() => {
+          const q = s => document.querySelector(s).getBoundingClientRect();
+          const ph = q('#guide .g-photo'), gc = q('#guide .gcards'), gs = q('#guide .gside'), fr = q('#guide .gfr'), sec = q('#guide');
+          const img = document.querySelector('#guide .gfr img');
+          return {ph:[ph.x,ph.y,ph.width,ph.height,ph.right], gc:[gc.x,gc.y,gc.width,gc.height], gs:[gs.x,gs.y,gs.width,gs.height], fr:[fr.width,fr.height], secH: sec.height, loaded: img.complete && img.naturalWidth>0, fit: getComputedStyle(img).objectFit, nat: img.naturalWidth};
+        }""")
+        check(gb['ph'][4] <= gb['gc'][0] + 2 and abs(gb['ph'][1] - gb['gc'][1]) < 60, f'교회 안내 2열: 사진 왼쪽(x {gb["ph"][0]:.0f}~{gb["ph"][4]:.0f}) · 카드 오른쪽(x {gb["gc"][0]:.0f}~) 나란히', results)
+        check(abs(gb['fr'][0] / gb['fr'][1] - 4 / 3) < 0.04 and gb['loaded'] and gb['fit'] == 'contain' and gb['nat'] == 947, f'건물 외관 사진 4:3 틀·자르지 않음: 틀 {gb["fr"][0]:.0f}×{gb["fr"][1]:.0f} · object-fit {gb["fit"]}', results)
+        check(gb['secH'] <= 760, f'교회 안내 한 화면 압축: 절 높이 {gb["secH"]:.0f}px (사진 {gb["ph"][3]:.0f} · 오른쪽 {gb["gs"][3]:.0f})', results)
+        page.locator('#guide').screenshot(path=str(PREVIEW / 'history-guide-1280.png'))
+        page.screenshot(path=str(PREVIEW / 'history-guide-top-1280.png'))
 
         # about.html 연도 칩 클릭 → 1997 페이지
         page.locator('.abt-tab[data-tab="history"]').click()
@@ -295,6 +332,17 @@ def main():
               f'390px 카드 줄 배치(전임 {rows.get("0")} · 선교사 {rows.get("1")} · 협동 {[rows.get(str(i)) for i in (2,3,4)]} · 평신도 {rows.get("5")})', results)
         check(mp.locator('#officers img').count() == 25 and mp.evaluate("""() => Array.from(document.querySelectorAll('#officers img')).filter(i => i.complete && i.naturalWidth > 0).length""") == 25, '390px 중직자 사진 25장 로드', results)
         mp.locator('#officers').screenshot(path=str(PREVIEW / 'history-officers-390.png'))
+        # 390: 저서 가로 스크롤·교회 안내 1열
+        mp.locator('.abt-tab[data-tab="pastor"]').click()
+        mp.wait_for_timeout(200)
+        pb90 = mp.evaluate("""() => { const r = document.querySelector('#shepherd .pbooks-row'); const items = Array.from(r.children).map(li => li.getBoundingClientRect()); return [r.scrollWidth > r.clientWidth, r.scrollWidth - r.clientWidth, items.map(x => Math.round(x.width)), Math.round(r.getBoundingClientRect().height)]; }""")
+        check(pb90[0] and all(85 <= w <= 110 for w in pb90[2]), f'390 저서 6권 가로 스크롤: 넘침 {pb90[1]}px · 표지 {pb90[2]}', results)
+        mp.screenshot(path=str(PREVIEW / 'history-pastor-390.png'), full_page=True)
+        mp.locator('.abt-tab[data-tab="guide"]').click()
+        mp.wait_for_timeout(250)
+        g90 = mp.evaluate("""() => { const q = s => document.querySelector(s).getBoundingClientRect(); const ph = q('#guide .g-photo'), gc = q('#guide .gcards'), fr = q('#guide .gfr'); const i = document.querySelector('#guide .gfr img'); return [ph.bottom, gc.top, ph.width, fr.width/fr.height, getComputedStyle(i).objectFit, getComputedStyle(document.querySelector('#guide .gcards')).gridTemplateColumns.split(' ').length]; }""")
+        check(g90[0] <= g90[1] + 2 and abs(g90[3] - 4/3) < 0.04 and g90[4] == 'contain' and g90[5] == 1, f'390 교회 안내 세로 1열·카드 1열·사진 4:3 contain (사진 아래 {g90[0]:.0f} ≤ 카드 위 {g90[1]:.0f} · 카드 열 {g90[5]})', results)
+        mp.locator('#guide').screenshot(path=str(PREVIEW / 'history-guide-390.png'))
         mob.close()
         page.goto(base + '/about.html#history', wait_until='networkidle')
         page.wait_for_timeout(150)

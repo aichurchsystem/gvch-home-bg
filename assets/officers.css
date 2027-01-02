@@ -1,6 +1,8 @@
 @charset "utf-8";
-/* 글로벌비전교회 교회 소개 — 「중직자 소개」 교역자 사진 카드 (2027-01-02)
-   교역자 카드를 전체 폭으로 두고, 전임·선교사는 4:3 사진 큰 카드 한 줄, 협동 교역자는 더 작은 카드로 한 줄에 더 많이. */
+/* about.html 전용 추가 스타일 (2027-01-02)
+   — 「중직자 소개」 교역자 사진 카드(4:3 완성본) · 평신도 중직자 · 섬김 담당
+   — 4:3 틀에 사진 전체(잘라내지 않음 + 같은 사진을 늘여 흐린 배경, .fit43)
+   — 담임목사 소개 「저서」 6권 한 줄 · 「04 교회 안내」 좌(사진 4:3)/우(카드·예배시간) 2열 */
 
 .ofgrid-officers{grid-template-columns:1fr;}
 .ofcard-staff{padding-bottom:24px;}
@@ -37,6 +39,40 @@
 .ol-ph-line b{color:#1c3f7a;font-weight:800;margin-right:7px;}
 .ofcard-serv dl{margin-top:4px;}
 
+/* ---------- 4:3 틀에 사진 전체(자르지 않음) + 같은 사진을 늘여 흐린 배경 ---------- */
+.fit43{position:relative;overflow:hidden;aspect-ratio:4/3;background:#e6ece9;}
+.fit43::before{content:"";position:absolute;inset:-18px;background:var(--fit-bg,none) center/cover no-repeat;filter:blur(16px) saturate(1.02);transform:scale(1.08);}
+.fit43 img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;object-position:center;aspect-ratio:auto;}
+
+/* 담임목사 공식 사진 — 4:3 틀에 전체 */
+.pastor-photo .pfr{aspect-ratio:4/3;border-radius:12px;}
+.pastor-photo .pfr img{width:100%;height:100%;max-width:none;object-fit:contain;aspect-ratio:auto;object-position:center;border-radius:0;}
+
+/* ---------- 담임목사 소개 — 저서 6권 (한 줄, 작은 표지) ---------- */
+.pbooks{margin-top:26px;padding-top:20px;border-top:1px solid #e8eaeb;}
+.pbooks-h{font-size:15.5px;font-weight:800;color:#0b8a54;letter-spacing:-.2px;margin-bottom:12px;}
+.pbooks-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;align-items:start;}
+.pbooks-row li{min-width:0;text-align:center;}
+.pbooks-row img{width:100%;max-width:112px;height:auto;margin:0 auto;aspect-ratio:704/1000;object-fit:cover;border-radius:3px;box-shadow:0 4px 12px rgba(15,40,30,.18);background:#e9eceb;}
+.pbooks-row span{display:block;margin-top:8px;font-size:12.5px;font-weight:800;color:#2a3138;letter-spacing:-.3px;line-height:1.35;word-break:keep-all;}
+
+/* ---------- 04 교회 안내 — 왼쪽 사진 4:3 / 오른쪽 카드·예배 시간 ---------- */
+#guide .ggrid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:22px;align-items:start;}
+#guide .g-photo{max-width:none;margin:0;width:100%;display:flex;flex-direction:column;background:#fff;border-radius:18px;}
+#guide .gfr{border-radius:18px 18px 0 0;}
+#guide .g-photo figcaption{position:static;padding:14px 18px 15px;color:#fff;font-size:16px;font-weight:800;letter-spacing:-.2px;background:linear-gradient(90deg,#1c3f7a,#2d5b9e);border-radius:0 0 18px 18px;}
+#guide .g-photo figcaption span{display:block;font-size:13.5px;font-weight:600;color:#dfe9f5;margin-top:2px;}
+#guide .gside{display:flex;flex-direction:column;gap:14px;min-width:0;}
+#guide .gcards{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:0;}
+#guide .gcard{padding:12px 12px 11px;border-radius:12px;}
+#guide .gcard .gi{width:30px;height:30px;border-radius:9px;font-size:15px;}
+#guide .gcard h4{font-size:15px;margin-top:6px;}
+#guide .gcard p{font-size:13px;margin-top:3px;line-height:1.5;}
+#guide .gtimes{margin-top:0;border-radius:12px;}
+#guide .gtimes .gt-h{padding:10px 14px;font-size:15.5px;}
+#guide .gtimes ul{padding:4px 14px 10px;gap:0 18px;}
+#guide .gtimes li{padding:6px 0;font-size:14px;}
+
 @media (max-width:1080px){
   .ostaff-coop{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 10px;}
   .ostaff-coop .ol-name{font-size:13.5px;}
@@ -52,4 +88,17 @@
   .ostaff-coop .ostaff-ph{border-radius:8px;}
   .ostaff-coop .ol-name{font-size:13px;}
   .ostaff-coop .ol-role{font-size:10.5px;margin-top:5px;}
+  /* 저서 6권 — 가로 스크롤 (페이지 넘침 없음) */
+  .pbooks-row{display:flex;gap:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 2px 8px;}
+  .pbooks-row li{flex:0 0 96px;}
+  /* 교회 안내 — 예전처럼 세로 1열로 */
+  #guide .ggrid{grid-template-columns:1fr;gap:16px;}
+  #guide .gcards{grid-template-columns:1fr;gap:10px;}
+  #guide .gcard{padding:18px 16px;}
+  #guide .gcard .gi{width:42px;height:42px;border-radius:12px;font-size:20px;}
+  #guide .gcard h4{font-size:17px;margin-top:10px;}
+  #guide .gcard p{font-size:15px;margin-top:5px;line-height:1.62;}
+  #guide .gtimes .gt-h{padding:13px 18px;font-size:17px;}
+  #guide .gtimes ul{padding:10px 18px 14px;}
+  #guide .gtimes li{padding:9px 0;font-size:15.5px;}
 }
