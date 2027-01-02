@@ -43,6 +43,12 @@
   - `admin-data/jubo-extra.js` — 손으로 덧붙이는 주보(`window.JUBO_EXTRA = {issues:[], images:{}}`)
   - 검증 `test_admin.py`, 전 페이지 `smoke_all.py` → `preview/admin-*.jpg`
 
+## 중직자 소개 교역자·평신도 사진 카드 (2027-01-02)
+
+- `about.html` 「중직자 소개」(`#officers`) — 4:3 사진 카드 + 아래 직분·이름. 전임 교역자(4)·선교사(2)는 큰 카드(4열), 협동 교역자(17)는 작은 카드(6열), 평신도 중직자(장로 백형대·권사 진영옥)는 큰 카드. 390px에서는 전임 2열·협동 3열.
+- 사진: `assets/officers/2026/<이름>.webp`(400×300 4:3, 4~14KB) — 교역자는 서울강동노회 인명부 `work/dongno-photo-20261222/photos.plain.json`(김소영 목사는 동명이인이라 `김소영A`), 평신도는 2026-12-26 첨부 사진. 만드는 스크립트 `tools/build_officers_photos.py` — `about.html` 의 `<!-- OFFICERS:START/END -->`·`<!-- LAY:START/END -->` 사이를 다시 쓴다. 사진 로딩 실패 시 이름 자리표(`.ostaff-fb`). 스타일 `assets/officers.css`.
+- 「섬김 담당」(강단·안내·셀담당·새신자·예배팀)은 교역자 카드 아래에 따로.
+
 ## 교회 연혁 연도별 페이지 · 사진 넣기 (2027-01-02)
 
 - **원본은 `about.html` 「교회 연혁」 탭 하나** — 전체 연혁표(`.hist .hyear#yYYYY`, 21해 141건)는 그대로 두고, 연도 칩(`.ychips a`)이 `history-YYYY.html` 로 간다. 연혁 내용을 고친 뒤 다시 실행:

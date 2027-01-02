@@ -1,0 +1,55 @@
+@charset "utf-8";
+/* 글로벌비전교회 교회 소개 — 「중직자 소개」 교역자 사진 카드 (2027-01-02)
+   교역자 카드를 전체 폭으로 두고, 전임·선교사는 4:3 사진 큰 카드 한 줄, 협동 교역자는 더 작은 카드로 한 줄에 더 많이. */
+
+.ofgrid-officers{grid-template-columns:1fr;}
+.ofcard-staff{padding-bottom:24px;}
+
+/* 묶음 제목 */
+.ostaff-h{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;color:#12325e;letter-spacing:-.3px;margin:22px 0 12px;padding-top:20px;border-top:1px solid #ececec;}
+.ostaff-h:first-child{margin-top:6px;padding-top:0;border-top:0;}
+.ostaff-h::before{content:"";width:4px;height:17px;border-radius:2px;background:var(--green);flex:0 0 auto;}
+.ostaff-sub{font-size:14.5px;font-weight:800;color:#0b8a54;letter-spacing:-.2px;margin:2px 0 10px;}
+
+/* 카드 그리드 — 전임·선교사(큼) */
+.ostaff-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 14px;}
+.ostaff-item{min-width:0;text-align:center;}
+.ostaff-ph{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#e9f4ef,#dce9f1);border:1px solid #dfe7e4;}
+.ostaff-ph img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 24%;display:block;}
+.ostaff-fb{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#2c6b57;letter-spacing:-.3px;}
+.ostaff-fb.on{display:flex;}
+.ol-role{display:block;margin-top:8px;font-size:12.5px;font-weight:800;color:#0b8a54;letter-spacing:-.1px;line-height:1.3;}
+.ol-name{display:block;font-size:16px;font-weight:800;color:#17251f;letter-spacing:-.4px;margin-top:1px;line-height:1.35;word-break:keep-all;}
+
+/* 협동 교역자 — 더 작게, 한 줄에 더 많이 (묶음 안에서 6열) */
+.ostaff-cat{margin-top:14px;}
+.ostaff-cat:first-of-type{margin-top:2px;}
+.ostaff-cat h6{font-size:14.5px;font-weight:800;color:#1c3f7a;letter-spacing:-.2px;margin:0 0 9px;}
+.ostaff-coop{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 12px;}
+.ostaff-coop .ostaff-ph{border-radius:10px;}
+.ostaff-coop .ol-role{font-size:11.5px;margin-top:6px;}
+.ostaff-coop .ol-name{font-size:14.5px;margin-top:0;}
+
+/* 평신도 중직자 · 섬김 담당 (교역자 카드 아래) */
+.ofcard-lay{padding-bottom:22px;}
+.ofcard-lay .ostaff-lay{margin-top:14px;}
+.ol-ph-line{margin-top:14px;padding:11px 14px;border-radius:10px;background:#f6f8f7;font-size:14.5px;color:#6b7579;letter-spacing:-.2px;line-height:1.5;}
+.ol-ph-line b{color:#1c3f7a;font-weight:800;margin-right:7px;}
+.ofcard-serv dl{margin-top:4px;}
+
+@media (max-width:1080px){
+  .ostaff-coop{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 10px;}
+  .ostaff-coop .ol-name{font-size:13.5px;}
+}
+@media (max-width:760px){
+  .ostaff-h{font-size:16.5px;margin:18px 0 10px;padding-top:16px;}
+  .ostaff-grid{gap:12px 10px;}
+  .ostaff-full{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .ostaff-ph{border-radius:10px;}
+  .ol-name{font-size:14.5px;}
+  .ol-role{font-size:11.5px;margin-top:6px;}
+  .ostaff-coop{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;}
+  .ostaff-coop .ostaff-ph{border-radius:8px;}
+  .ostaff-coop .ol-name{font-size:13px;}
+  .ostaff-coop .ol-role{font-size:10.5px;margin-top:5px;}
+}

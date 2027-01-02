@@ -27,9 +27,16 @@ PREVIEW = HERE / 'preview'
 YEARS = ['1997', '2005', '2008', '2009', '2010', '2011', '2012', '2013', '2014', '2015',
          '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026', '2027']
 EMPTY_YEARS = {'2027'}
-COOP = ['윤숙정', '이경민', '이성신', '이재희', '한승목', '강중현', '김소영', '하혜련']
+COOP = ['윤숙정', '이경민', '이성신', '이재희', '한승목', '강중현', '하혜련']
 COOP_GANGDOSA = ['김경희', '김명훈', '유성아', '윤소정']
-COOP_JEONDOSA = ['김창욱', '김문교', '김선희', '김향선', '김희경', '이영수', '전소희']
+COOP_JEONDOSA = ['길창욱', '김문교', '김선희', '김향선', '김희경', '전소희']
+FULL_STAFF = [('담임목사', '박재용 목사', '박재용'), ('부목사', '김성미 목사', '김성미'),
+              ('강도사', '전미영', '전미영'), ('전임전도사', '전자옥 전도사', '전자옥')]
+MISSION_STAFF = [('파송선교사', '한상효(미국, LA)', '한상효'), ('협동선교사', '김소영 목사(필리핀)', '김소영')]
+COOP_STAFF = [('협동목사', COOP, '협동목사'), ('협동강도사', COOP_GANGDOSA, '협동강도사'), ('협동전도사', COOP_JEONDOSA, '협동전도사')]
+STAFF_EXPECT = ([(r, n, f'{r} {n}') for r, n, s in FULL_STAFF] + [(r, n, f'{r} {n}') for r, n, s in MISSION_STAFF]
+                + [(r, n, f'{r} {n}') for r, names, s in COOP_STAFF for n in names])
+LAY_EXPECT = [('장로', '백형대', '장로 백형대'), ('권사', '진영옥', '권사 진영옥')]
 
 
 def expected_counts():
@@ -101,24 +108,72 @@ def main():
         check('2026. 12. 31' in p26 and '사임' in p26 and '신창목 전도사' in p26, 'about.html 교역자 부임·사임 2026: 「2026. 12. 31 사임 신창목 전도사」 있음', results)
 
         page.locator('.abt-tab[data-tab="officers"]').click()
-        page.wait_for_timeout(150)
-        card = page.locator('#officers .ofcard').first
-        dd_of = lambda k: card.locator('dt', has_text=k).first.locator('xpath=following-sibling::dd[1]').inner_text().strip()
-        check([x.strip() for x in dd_of('협동목사').split('·')] == COOP, f'중직자 협동목사: {dd_of("협동목사")}', results)
-        check([x.strip() for x in dd_of('협동강도사').split('·')] == COOP_GANGDOSA, f'중직자 협동강도사: {dd_of("협동강도사")}', results)
-        check([x.strip() for x in dd_of('협동전도사').split('·')] == COOP_JEONDOSA, f'중직자 협동전도사: {dd_of("협동전도사")}', results)
-        # 강도사 줄은 전임전도사 다음·협동목사 앞
-        dts = card.locator('dt').all_inner_texts()
-        check('강도사' in dts and dts.index('강도사') == dts.index('전임전도사') + 1 and dts.index('협동목사') == dts.index('강도사') + 1,
-              f'중직자: 강도사 줄 위치 {dts}', results)
-        check(dd_of('강도사') == '전미영', f'중직자 강도사: {dd_of("강도사")}', results)
-        check('전미영' not in dd_of('협동전도사'), '중직자: 협동전도사에 전미영 없음', results)
-        check('김은교' not in card.inner_text(), '중직자: 김은교(오기) 없음 · 김문교 있음', results)
+        page.wait_for_timeout(300)
+        card = page.locator('#officers .ofcard-staff')
         off_txt = page.locator('#officers').inner_text()
-        check(dd_of('파송선교사') == '한상효(미국, LA)' and '현상효' not in off_txt, f'중직자 파송선교사: {dd_of("파송선교사")} · 현상효 없음', results)
-        check('유재현' not in off_txt and '강종현' not in off_txt, '중직자: 유재현·강종현 없음', results)
+        items = card.locator('.ostaff-item')
+        n_items = items.count()
+        check(n_items == len(STAFF_EXPECT) == 23, f'중직자 교역자 카드 {n_items}명 (기대 23)', results)
+        roles = [items.nth(i).locator('.ol-role').inner_text().strip() for i in range(n_items)]
+        names = [items.nth(i).locator('.ol-name').inner_text().strip() for i in range(n_items)]
+        alts = [items.nth(i).locator('img').get_attribute('alt') for i in range(n_items)]
+        check(list(zip(roles, names, alts)) == STAFF_EXPECT, '중직자 교역자 순서·직분·이름·alt 일치', results)
+        if list(zip(roles, names, alts)) != STAFF_EXPECT:
+            for a, b in zip(zip(roles, names, alts), STAFF_EXPECT):
+                if a != b:
+                    print('  차이:', a, '≠', b)
+        imgs = card.locator('img')
+        check(imgs.count() == 23, f'중직자 교역자 사진 {imgs.count()}장', results)
+        loaded = page.evaluate("""() => Array.from(document.querySelectorAll('#officers .ofcard-staff img')).filter(i => i.complete && i.naturalWidth > 0).length""")
+        check(loaded == 23, f'중직자 교역자 사진 로드 {loaded}/23', results)
+        boxes = page.evaluate("""() => Array.from(document.querySelectorAll('#officers .ostaff-ph')).map(p => {const r=p.getBoundingClientRect(); return [Math.round(r.width*10)/10, Math.round(r.height*10)/10];})""")
+        ratios = [round(w / h, 3) for w, h in boxes if h]
+        check(len(ratios) == 25 and all(1.30 <= r <= 1.37 for r in ratios), f'사진 4:3 비율 25장 (최소 {min(ratios)}, 최대 {max(ratios)})', results)
+        full_w = boxes[0][0]
+        coop_w = [b[0] for b in boxes[6:23]]
+        check(all(w < full_w - 10 for w in coop_w), f'협동 교역자 카드가 전임보다 작음 (전임 {full_w}px · 협동 최대 {max(coop_w)}px)', results)
+        check(card.locator('dt').count() == 0 and card.locator('dl').count() == 0, '중직자 교역자: 옛 dt/dl 목록 없음(사진 카드로 대체)', results)
+        check(card.locator('.ostaff-fb').count() == 23 and card.locator('.ostaff-fb.on').count() == 0, '사진 자리표 23개(평소 숨김)', results)
+        check(card.locator('.ostaff-h').all_inner_texts() == ['전임 교역자', '선교사', '협동 교역자'], f'중직자 묶음 제목: {card.locator(".ostaff-h").all_inner_texts()}', results)
+        check([h.inner_text() for h in card.locator('.ostaff-cat h6').all()] == ['협동목사', '협동강도사', '협동전도사'], '중직자 협동 묶음 머리글: 협동목사·협동강도사·협동전도사', results)
+        check('유재현' not in off_txt and '강종현' not in off_txt and '김은교' not in off_txt and '현상효' not in off_txt
+              and '이영수' not in off_txt and '김창욱' not in off_txt and '김소영B' not in off_txt and '한상효(미국, LA)' in off_txt, 
+              '중직자: 유재현·강종현·김은교·현상효·이영수·김창욱 없음 · 한상효(미국, LA) 있음', results)
+        check('김소영 목사(필리핀)' in off_txt and '김소영' not in COOP, '중직자: 협동선교사 김소영 목사(필리핀) · 협동목사에 김소영 없음', results)
         check('주보(2026-12-27) 기준' in off_txt, '중직자: 기준 날짜 2026-12-27 그대로', results)
-        page.screenshot(path=str(PREVIEW / 'history-officers-1280.png'), full_page=False)
+        page.locator('#officers').screenshot(path=str(PREVIEW / 'history-officers-1280.png'))
+        page.screenshot(path=str(PREVIEW / 'history-officers-top-1280.png'))
+
+        # 사진 로딩 실패 → 이름 자리표
+        from urllib.parse import quote
+        fp = ctx.new_page()
+        fp.route('**/assets/officers/2026/' + quote('유성아') + '.webp*', lambda r: r.abort())
+        fp.goto(base + '/about.html#officers', wait_until='networkidle')
+        fp.locator('.abt-tab[data-tab="officers"]').click()
+        fp.wait_for_timeout(700)
+        fb_on = fp.locator('#officers .ostaff-item', has_text='유성아').locator('.ostaff-fb.on')
+        check(fb_on.count() == 1 and fb_on.is_visible() and fb_on.inner_text() == '유성아', '사진 로딩 실패 시 「유성아」 자리표 보임', results)
+        fp.close()
+
+        # 평신도 중직자 사진 카드 + 서리집사·권찰 자리표 + 섬김 담당
+        lay = page.locator('#officers .ofcard-lay')
+        lay_items = lay.locator('.ostaff-item')
+        check(lay_items.count() == 2, f'평신도 중직자 사진 카드 {lay_items.count()}장 (기대 2)', results)
+        lr = [lay_items.nth(i).locator('.ol-role').inner_text().strip() for i in range(lay_items.count())]
+        ln = [lay_items.nth(i).locator('.ol-name').inner_text().strip() for i in range(lay_items.count())]
+        la = [lay_items.nth(i).locator('img').get_attribute('alt') for i in range(lay_items.count())]
+        check(list(zip(lr, ln, la)) == LAY_EXPECT, f'평신도 중직자 순서·직분·이름·alt: {list(zip(lr, ln))}', results)
+        lay_loaded = page.evaluate("""() => Array.from(document.querySelectorAll('#officers .ofcard-lay img')).filter(i => i.complete && i.naturalWidth > 0).length""")
+        check(lay_loaded == 2, f'평신도 중직자 사진 로드 {lay_loaded}/2', results)
+        check('서리집사 · 권찰' in lay.inner_text() and '명단은 공개 동의' in lay.inner_text(), '평신도 중직자: 서리집사·권찰 자리표 그대로', results)
+        serv = page.locator('#officers .ofcard-serv')
+        serv_dl = serv.locator('dl').inner_text()
+        check(serv.locator('h4').inner_text() == '섬김 담당' and '강단' in serv_dl and '진영옥 권사' in serv_dl and '안내' in serv_dl and '전자옥 사모' in serv_dl
+              and '셀담당' in serv_dl and '김성미 목사' in serv_dl and '새신자' in serv_dl and '전자옥 전도사' in serv_dl
+              and '예배팀' in serv_dl and '전미영 강도사' in serv_dl and '태신자부' not in serv_dl,
+              f'섬김 담당: {serv_dl.replace(chr(10), " / ")}', results)
+        check(page.locator('#officers img').count() == 25 and page.evaluate("""() => Array.from(document.querySelectorAll('#officers img')).filter(i => i.complete && i.naturalWidth > 0).length""") == 25,
+              '중직자 전체 사진 25장(교역자 23 + 평신도 2) 로드', results)
 
         # about.html 연도 칩 클릭 → 1997 페이지
         page.locator('.abt-tab[data-tab="history"]').click()
@@ -224,6 +279,22 @@ def main():
         ov = mp.evaluate('document.documentElement.scrollWidth - window.innerWidth')
         check(ov <= 0, f'about.html 390px 가로 넘침 {ov}', results)
         mp.screenshot(path=str(PREVIEW / 'history-about-390.png'), full_page=True)
+        mp.goto(base + '/about.html#officers', wait_until='networkidle')
+        mp.wait_for_timeout(300)
+        ov2 = mp.evaluate('document.documentElement.scrollWidth - window.innerWidth')
+        check(ov2 <= 0, f'about.html 중직자 390px 가로 넘침 {ov2}', results)
+        rows = mp.evaluate("""() => {
+          const out = {};
+          document.querySelectorAll('#officers .ostaff-grid').forEach((g, gi) => {
+            const tops = {}; g.querySelectorAll('.ostaff-item').forEach(li => { const t = Math.round(li.getBoundingClientRect().top); tops[t] = (tops[t]||0)+1; });
+            out[gi] = Object.values(tops);
+          });
+          return out;
+        }""")
+        check(rows.get('0') == [2, 2] and rows.get('1') == [2] and all(max(v) <= 3 for k, v in rows.items() if int(k) >= 2),
+              f'390px 카드 줄 배치(전임 {rows.get("0")} · 선교사 {rows.get("1")} · 협동 {[rows.get(str(i)) for i in (2,3,4)]} · 평신도 {rows.get("5")})', results)
+        check(mp.locator('#officers img').count() == 25 and mp.evaluate("""() => Array.from(document.querySelectorAll('#officers img')).filter(i => i.complete && i.naturalWidth > 0).length""") == 25, '390px 중직자 사진 25장 로드', results)
+        mp.locator('#officers').screenshot(path=str(PREVIEW / 'history-officers-390.png'))
         mob.close()
         page.goto(base + '/about.html#history', wait_until='networkidle')
         page.wait_for_timeout(150)
