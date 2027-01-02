@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css">
-<link rel="stylesheet" href="assets/sub.css?v=20261231a">
+<link rel="stylesheet" href="assets/sub.css?v=20270102a">
 </head>
 <body>
 <header class="subhead">
@@ -25,7 +25,7 @@
       <li><a href="index.html#dawn">새벽예배</a></li>
       <li><a href="jubo.html">교회 주보</a></li>
       <li><a href="study.html">성경공부</a></li>
-      <li><a href="uupg.html?v=20270102a">선교 소식</a></li>
+      <li><a href="uupg.html?v=20270102b">선교 소식</a></li>
       <li><a href="index.html#books">목사님 저서</a></li>
       <li><a href="index.html#news">포토앨범</a></li>
       <li><a href="shorts.html">쇼츠</a></li>
@@ -45,6 +45,7 @@
   <nav class="jumpnav" aria-label="예배 안내 항목">
     <a href="#times">예배 시간 한눈에</a>
     <a href="#order">주일예배 순서</a>
+    <a href="#week">이번 주 예배와 본문</a>
     <a href="index.html#map">오시는 길</a>
   </nav>
 
@@ -68,6 +69,7 @@
       </tbody>
     </table>
     <p class="pnote">※ 예배 시간은 교회 사정에 따라 바뀔 수 있습니다. 최신 일정은 매주 주보에서 확인해 주세요.</p>
+    <p class="pnote">그 밖에 — 매주 화요일 오후 7:00 <b>GV 청소년 선교회 사역자 예배</b> · 매월 둘째·넷째 주 토요일 오전 10:00 <b>지포코스 예배(G/FOCUS)</b> · 매월 마지막 주 토요일 <b>사역자(교육자) 회의</b> · 매월 첫째 주 월~토 오전 5:30 <b>ZOOM 새벽예배</b>. (2027-목회스케줄.json · gvmission.org 예배 안내 · 사역자 앱 「교회 일정」과 같은 원본)</p>
   </section>
 
   <section class="pblock" id="order">
@@ -109,7 +111,19 @@
           </ol>
         </div>
     </div>
-    <p class="pnote">※ 예배 순서는 이번 주 주보(제52주 · 2026.12.27) 기준이며, 매주 주보와 함께 새로 올라옵니다.</p>
+    <p class="pnote" id="orderNote">※ 예배 순서는 이번 주 주보(제52주 · 2026.12.27) 기준이며, 매주 주보와 함께 새로 올라옵니다.</p>
+  </section>
+
+  <section class="pblock" id="week">
+  <div class="pblock-head"><span class="num">03</span><h2>이번 주 예배와 설교 본문</h2><p>주일·꿈이있는·수요·금요 철야·새벽 예배의 본문과 제목 — 사역자 앱 「교회 일정」과 같은 원본(2027 설교 계획)</p></div>
+    <div class="wkbar" aria-label="주차 이동">
+      <button type="button" id="wkPrev" aria-label="지난 주">◀</button>
+      <b id="wkRange">불러오는 중…</b>
+      <button type="button" id="wkNext" aria-label="다음 주">▶</button>
+      <button type="button" id="wkToday" class="wktoday">이번 주</button>
+    </div>
+    <div id="wkList" class="wklist" aria-live="polite"></div>
+    <p class="pnote">본문·제목은 2027 설교 계획(plan-2027.json)과 2027 목회 스케줄에서 나옵니다. 사역자 앱 「교회 일정」·「담임 목사 목회 스케줄」과 같은 자료입니다. 새벽예배는 주일~금(토요일 제외), 매월 첫째 주 월~토는 ZOOM 새벽예배(오전 5:30)로 드립니다.</p>
   </section>
 </main>
 <div class="legal">
@@ -140,5 +154,84 @@
     COPYRIGHT © 글로벌비전교회 ALL RIGHTS RESERVED.
   </div>
 </footer>
+<script src="worship-2027.js?v=20270102a"></script>
+<script>
+(function () {
+  var W = window.GVCH_WORSHIP_2027;
+  if (!W) return;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function addDays(s, n) { var d = parse(s); d.setDate(d.getDate() + n); return iso(d); }
+  function wkStart(s) { var d = parse(s); d.setDate(d.getDate() - d.getDay()); return iso(d); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var WD = ['주일', '월', '화', '수', '목', '금', '토'];
+  var NAME = { '새벽': '새벽예배', '주일': '주일예배', '꿈이있는예배': '꿈이있는 예배', '수요': '수요예배', '철야': '금요 철야예배' };
+  var TIME = { '새벽': '오전 5:30', '주일': '오전 10:45', '꿈이있는예배': '오후 2:00', '수요': '오후 7:00', '철야': '오후 8:00' };
+  var CLS = { '새벽': 'dawn', '주일': 'sun', '꿈이있는예배': 'dream', '수요': 'wed', '철야': 'fri' };
+  function defCur() { var t = iso(new Date()); var w = wkStart(t); if (parse(t).getDay() === 6) w = addDays(w, 7); return w; }   /* 토요일엔 다가오는 주일부터 */
+  var cur = defCur();
+  function render() {
+    var from = cur, to = addDays(cur, 6);
+    var a = parse(from), b = parse(to);
+    document.getElementById('wkRange').textContent = a.getFullYear() + '. ' + (a.getMonth() + 1) + '. ' + a.getDate() + ' ~ ' + (b.getMonth() + 1) + '. ' + b.getDate() + ' (' + a.getFullYear() + ')';
+    var html = '';
+    for (var i = 0; i < 7; i++) {
+      var ds = addDays(cur, i); var wd = parse(ds).getDay();
+      var list = (W.days && W.days[ds]) || [];
+      var fs = (W.feasts && W.feasts[ds]) || [];
+      var svc = list.filter(function (w) { return !(w.k === '새벽' && wd === 6) && w.st !== '없음'; });
+      if (!svc.length && !fs.length) continue;
+      html += '<div class="wkd' + (wd === 0 ? ' sun' : '') + '"><div class="wkd-d"><b>' + (parse(ds).getMonth() + 1) + '.' + parse(ds).getDate() + '</b><span>' + WD[wd] + '</span></div><div class="wkd-b">';
+      if (fs.length) html += '<div class="wkd-f">' + fs.map(function (f) { return '<span>' + esc(f) + '</span>'; }).join('') + '</div>';
+      svc.forEach(function (w) {
+        var zoom = (w.k === '새벽' && (W.zoom || []).indexOf(ds) >= 0);
+        html += '<div class="wki ' + (CLS[w.k] || '') + '"><span class="wki-t">' + (TIME[w.k] || '') + '</span><div class="wki-m"><span class="wki-n">' + esc(NAME[w.k] || w.k) + '</span>'
+          + (zoom ? '<span class="wki-z">ZOOM</span>' : '')
+          + (w.t ? '<b class="wki-tt">「' + esc(w.t) + '」</b>' : '')
+          + (w.h ? '<span class="wki-h">성찬 · ' + esc(w.h) + '</span>' : '')
+          + '</div>'
+          + (w.s ? '<div class="wki-s">' + esc(w.s) + (w.g ? ' <i>' + esc(w.g) + '</i>' : '') + (w.w ? ' <i>' + esc(w.w) + '</i>' : '') + '</div>' : '')
+          + (w.st === '휴무' ? '<div class="wki-s"><i>휴무</i></div>' : '')
+          + '</div>';
+      });
+      html += '</div></div>';
+    }
+    document.getElementById('wkList').innerHTML = html || '<p class="pnote">이 주에는 예배 본문이 없습니다.</p>';
+  }
+  document.getElementById('wkPrev').addEventListener('click', function () { cur = addDays(cur, -7); render(); });
+  document.getElementById('wkNext').addEventListener('click', function () { cur = addDays(cur, 7); render(); });
+  document.getElementById('wkToday').addEventListener('click', function () { cur = defCur(); render(); });
+  render();
+
+  /* 주일예배 순서 — 가장 최근 주보(jubo-data.js)의 예배 순서를 그대로 그립니다 (지연 불러오기) */
+  var orderBox = document.getElementById('order');
+  function renderOrder() {
+    var J = window.JUBO; if (!J || !J.issues || !J.issues.length) return;
+    var iss = J.issues[0]; if (!iss.order || !iss.order.length) return;
+    var sub = orderBox.querySelector('.pblock-head p'); if (sub) sub.textContent = '이번 주 주일예배 순서 — ' + (iss.issue || '') + ' · ' + (iss.dateLabel || iss.week || '') + ' 주일';
+    var note = orderBox.querySelector('.order-note');
+    if (note) note.innerHTML = '설교 · <b>' + esc(iss.sermon || '') + '</b> · ' + esc(iss.scripture || '') + ' · ' + esc(iss.preacher || '') + ' (' + esc(iss.time || '주일 오전 10:45') + ' · ' + esc(iss.place || '본당') + ')';
+    var grid = orderBox.querySelector('.ogrid'); if (!grid) return;
+    grid.innerHTML = iss.order.map(function (part) {
+      return '<div class="ocol"><h4>' + esc(part.t || '') + '</h4><ol>' + (part.it || []).map(function (x) {
+        return '<li' + (x.h ? ' class="hi"' : '') + '><span class="no">' + esc(x.n || '') + '</span><span class="tt">' + esc(x.t || '') + (x.s ? '<small>' + esc(x.s) + '</small>' : '') + '</span><span class="by">' + esc(x.b || '') + '</span></li>';
+      }).join('') + '</ol></div>';
+    }).join('');
+    var on = document.getElementById('orderNote');
+    if (on) on.textContent = '※ 예배 순서는 이번 주 주보(' + (iss.issue || '') + ' · ' + (iss.dateLabel || iss.week || '') + ') 기준이며, 매주 주보와 함께 새로 올라옵니다.';
+  }
+  function loadJubo() {
+    if (window.JUBO) { renderOrder(); return; }
+    var s = document.createElement('script');
+    s.src = 'jubo-data.js?v=20270102d'; s.async = true;
+    s.onload = renderOrder; document.body.appendChild(s);
+  }
+  if ('IntersectionObserver' in window && orderBox) {
+    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); loadJubo(); } }, { rootMargin: '400px' });
+    io.observe(orderBox);
+  } else { loadJubo(); }
+})();
+</script>
 </body>
 </html>
