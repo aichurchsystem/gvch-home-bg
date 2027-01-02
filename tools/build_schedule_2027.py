@@ -9,7 +9,8 @@
 
 더한 것(2027-01-02 목사님 지시):
   · 매월 마지막 주 토요일 「사역자 회의 (교육자 회의)」 — 달마다 12건, 오렌지 강조(hl)
-  · 매월 둘째 주 · 넷째 주 「지포코스 예배」 — 정기 일정에 한 줄 (표기는 확인 필요)
+  · 매월 둘째 주 · 넷째 주 토요일 10:00 「지포코스 예배」 — 정기 일정에 한 줄(요일·시간) + 2027년 24회 날짜 일정
+    (gvmission.org 예배 안내 「매월 둘째·넷째 주 G/FOCUS 예배 토요일 오전 10:00」 · 이름 표기는 확인 필요)
   · 「GV청소년선교회 사역 예배」 → 「GV 청소년 선교회 사역자 예배」(목사님 표기)
   · 매월 첫째 주 줌 새벽 예배 — 정기 일정 이름에 「(매월 첫째 주)」 붙임
 
@@ -29,6 +30,13 @@ def last_saturday(year, month):
     while d.weekday() != 5:
         d -= datetime.timedelta(days=1)
     return d
+
+
+def focus_saturdays(year, month):
+    """매월 둘째 주 · 넷째 주 토요일 (1일이 토요일인 달도 달력 기준 순번 그대로)."""
+    sats = [datetime.date(year, month, d) for d in range(1, calendar.monthrange(year, month)[1] + 1)
+            if datetime.date(year, month, d).weekday() == 5]
+    return [sats[i] for i in (1, 3) if len(sats) > i]
 
 
 def main():
@@ -63,10 +71,10 @@ def main():
         'id': 'r17',
         'title': '지포코스 예배',
         'category': '정기예배',
-        'rule': '매월 둘째 주 · 넷째 주',
-        'time': '',
+        'rule': '매월 둘째 주 · 넷째 주 토요일',
+        'time': '10:00',
         'location': '글로벌비전교회',
-        'note': '[확인 필요] 음성 인식 표기 그대로 — 정확한 이름(‘집포커스’로 들림) · 요일 · 시간 · 장소 확인 필요',
+        'note': 'G/FOCUS — 표기 확인 · gvmission.org 예배 안내 「매월 둘째·넷째 주 G/FOCUS 예배 토요일 오전 10:00」 · 2027년 24회 달별 표에 날짜별로 수록',
         'nc': 1,
     })
     recurring.append({
@@ -116,6 +124,19 @@ def main():
             'note': '매월 첫째 주 월~토 05:30 · 캘린더에 빠져 있어 같은 규칙으로 넣음 — 확인 필요',
             'nc': 1,
         })
+
+    # 매월 둘째·넷째 주 토요일 10:00 — 지포코스 예배 (gvmission.org 예배 안내 「G/FOCUS 예배 토요일 오전 10:00」 · 이름 표기는 확인 필요)
+    for m in range(1, 13):
+        for d in focus_saturdays(2027, m):
+            raw.append({
+                'date': d.isoformat(),
+                'time': '10:00',
+                'title': '지포코스 예배',
+                'category': '정기예배',
+                'location': '글로벌비전교회',
+                'note': 'G/FOCUS — 표기 확인',
+                'nc': 1,
+            })
 
     # 매월 마지막 주 토요일 — 사역자 회의 (교육자 회의)
     for m in range(1, 13):
@@ -194,7 +215,7 @@ def main():
         'year': 2027,
         'generatedAt': sched.get('generatedAt') or '2026-12-27',
         'updated': '2027-01-02',
-        'source': '2027-목회스케줄.json(교육자 사역 앱 「내 일정」) · plan-2027.json(2027년 설교 계획) + 2027-01-02 목사님 추가 지시(사역자 회의 · 지포코스 예배 · ZOOM 새벽예배)',
+        'source': '2027-목회스케줄.json(교육자 사역 앱 「내 일정」) · plan-2027.json(2027년 설교 계획) + 2027-01-02 목사님 추가 지시(사역자 회의 · 지포코스 예배 · ZOOM 새벽예배) · 지포코스 예배는 gvmission.org 예배 안내 「매월 둘째·넷째 주 G/FOCUS 예배 토요일 오전 10:00」 기준',
         'recurring': recurring,
         'events': events,
         'worship': worship,
@@ -206,6 +227,8 @@ def main():
     print('events by category', Counter(e['category'] for e in events))
     print('worship total', sum(len(v) for v in worship.values()))
     print('사역자 회의', [e['date'] for e in events if e['category'] == '사역자 회의'])
+    gf = [e for e in events if e['title'] == '지포코스 예배']
+    print('지포코스 예배', len(gf), [e['date'] for e in gf])
 
 
 if __name__ == '__main__':
