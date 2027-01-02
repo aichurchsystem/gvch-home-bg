@@ -166,6 +166,70 @@
   .sc-dawn-tbl .sc-dn{font-size:16px;}
   .sc-table.sc-evtbl .sc-d{width:80px;}
 }
+
+/* ---------- 자료실 세 칸 (2027-01-02) — ① 예배 주보 PPT ② 악보·성시교독 PPT ③ 일반 자료실 ---------- */
+.rl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;margin-top:14px;}
+.rl-card{--rl:#15336b;--rl2:#1e4785;--rl-soft:#eef3fb;--rl-line:#cfdcee;border:1px solid var(--rl-line);border-radius:18px;background:#fff;overflow:hidden;display:flex;flex-direction:column;min-width:0;box-shadow:0 2px 10px rgba(21,51,107,.07);}
+.rl-jubo{--rl:#15336b;--rl2:#1e4785;--rl-soft:#eef3fb;--rl-line:#cfdcee;}
+.rl-sheet{--rl:#1c4e94;--rl2:#2a63ab;--rl-soft:#edf3fc;--rl-line:#cedcef;}
+.rl-etc{--rl:#3a5a7c;--rl2:#4c7196;--rl-soft:#eff4f8;--rl-line:#d3dee9;}
+.rl-head{display:flex;align-items:center;gap:10px;padding:13px 15px;background:linear-gradient(135deg,var(--rl) 0%,var(--rl2) 100%);color:#fff;}
+.rl-no{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;line-height:1;}
+.rl-head h3{font-size:18px;font-weight:800;letter-spacing:-.4px;line-height:1.25;color:#fff;}
+.rl-head p{font-size:12px;font-weight:700;color:rgba(255,255,255,.84);margin-top:2px;line-height:1.4;letter-spacing:-.2px;}
+.rl-body{padding:12px 13px 14px;display:flex;flex-direction:column;gap:9px;min-width:0;}
+.rl-sub{margin:0;font-size:13px;font-weight:800;color:var(--rl);display:flex;align-items:baseline;gap:6px;letter-spacing:-.2px;}
+.rl-sub small{font-size:11.5px;font-weight:700;color:#7b8b93;}
+.rl-tpl{display:flex;flex-direction:column;gap:8px;border:1px solid var(--rl-line);border-radius:13px;background:var(--rl-soft);padding:10px 11px;}
+.rl-tpl:empty{display:none;}
+.rl-list{display:flex;flex-direction:column;gap:8px;min-width:0;}
+.rl-empty{margin:0;padding:14px 8px;border:1px dashed var(--rl-line);border-radius:12px;font-size:12.5px;font-weight:700;color:#7b8b93;text-align:center;background:#fbfcfe;line-height:1.5;}
+.rl-item{border:1px solid var(--rl-line);border-radius:12px;background:#fff;padding:9px 10px;display:flex;flex-direction:column;gap:5px;min-width:0;}
+.rl-tpl .rl-item{border-color:var(--rl);background:var(--rl-soft);}
+.rl-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 7px;min-width:0;}
+.rl-tplbadge{flex:none;display:inline-block;font-size:10.5px;font-weight:800;color:#fff;background:var(--rl);border-radius:999px;padding:2px 8px;letter-spacing:.02em;}
+.rl-date{flex:none;font-size:11.5px;font-weight:800;color:var(--rl);background:var(--rl-soft);border:1px solid var(--rl-line);border-radius:999px;padding:1px 7px;font-variant-numeric:tabular-nums;}
+.rl-name{font-size:14.5px;font-weight:800;color:#17384d;letter-spacing:-.2px;line-height:1.4;word-break:break-all;min-width:0;}
+.rl-meta{display:block;font-size:12px;font-weight:700;color:#7b8b93;line-height:1.5;word-break:break-all;}
+.rl-btns{display:flex;gap:6px;flex-wrap:wrap;}
+.rl-card .adm-btn{background:var(--rl);}
+.rl-card .adm-btn:hover{background:var(--rl2);}
+.rl-card .adm-btn.line{background:#fff;color:var(--rl);border:1px solid var(--rl-line);}
+.rl-card .adm-btn.line:hover{background:var(--rl-soft);}
+.rl-card .adm-btn.sm{padding:6px 11px;font-size:12.5px;border-radius:9px;}
+.rl-up{border-top:1px dashed var(--rl-line);padding-top:10px;display:flex;flex-direction:column;gap:7px;min-width:0;}
+.rl-uphead{display:flex;align-items:center;justify-content:space-between;gap:6px;}
+.rl-uphead b{font-size:13.5px;font-weight:800;color:var(--rl);letter-spacing:-.2px;}
+.rl-uphead .adm-btn.sm{padding:4px 9px;font-size:11.5px;}
+.rl-rep{margin:0;padding:8px 10px;border:1.5px solid var(--rl);border-radius:10px;background:var(--rl-soft);font-size:12.5px;font-weight:700;color:#17384d;line-height:1.5;word-break:break-all;}
+.rl-rep[hidden]{display:none;}
+.rl-pick{position:relative;display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap;}
+.rl-pickin{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+.rl-pickbtn{flex:none;display:inline-block;cursor:pointer;font-size:12.5px;font-weight:800;color:#fff;background:var(--rl);border-radius:9px;padding:8px 12px;letter-spacing:-.2px;}
+.rl-pickbtn:hover{background:var(--rl2);}
+.rl-pickin:focus-visible + .rl-pickbtn{outline:2px solid var(--rl);outline-offset:2px;}
+.rl-pickname{font-size:12px;font-weight:700;color:#5b6a72;min-width:0;overflow-wrap:anywhere;line-height:1.4;}
+.rl-fields{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.rl-fields label{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:800;color:#48545c;min-width:0;}
+.rl-fields label span{font-weight:700;color:#8a97a0;}
+.rl-fields input{width:100%;box-sizing:border-box;border:1px solid #c8d5d8;border-radius:9px;padding:7px 8px;font-size:13px;font-family:inherit;color:#17384d;background:#fff;min-width:0;}
+.rl-fields input:disabled{background:#f1f4f8;color:#9aa5b1;}
+.rl-fields input:focus{outline:2px solid var(--rl);outline-offset:1px;}
+.rl-go{width:100%;padding:10px 12px;font-size:14.5px;border-radius:11px;}
+.rl-prog{display:flex;flex-direction:column;gap:4px;}
+.rl-prog[hidden]{display:none;}
+.rl-bar{height:8px;border-radius:999px;background:var(--rl-soft);overflow:hidden;border:1px solid var(--rl-line);}
+.rl-bar i{display:block;height:100%;width:0;background:var(--rl);border-radius:999px;transition:width .2s;}
+.rl-prog span{font-size:12px;font-weight:800;color:var(--rl);}
+.rl-card .adm-err{margin:0;font-size:12.5px;min-height:0;}
+.rl-card .adm-err:empty{display:none;}
+@media (max-width:1100px){
+  .rl-grid{grid-template-columns:1fr;}
+}
+@media (max-width:420px){
+  .rl-fields{grid-template-columns:1fr;}
+  .rl-head h3{font-size:17px;}
+}
 </style>
 </head>
 <body class="adm-page">
@@ -345,42 +409,104 @@ A: 답 : …"></textarea></label>
       <p class="adm-cap" id="bFinCap"></p>
     </section>
 
-    <!-- 자료실 (악보 · 주보 PPT 템플릿 파일 · 글) -->
+    <!-- 자료실 — 세 칸 (① 예배 주보 PPT · ② 악보 · 성시교독 PPT · ③ 일반 자료실). 글은 쓰지 않고 파일만 올리고 내려받는다 (2027-01-02) -->
     <section class="adm-panel" id="btabMonth" role="tabpanel" aria-labelledby="btabMonthBtn">
       <div class="ac-head">
         <div>
-          <p class="adm-kicker2">자료실 · 악보 · 주보 PPT 템플릿</p>
+          <p class="adm-kicker2">자료실 · 주보 PPT · 악보 · 성시교독 PPT · 일반 자료</p>
           <h2 class="of-title">자료실</h2>
-          <p class="of-lead">목사님이 올려 두신 <b>악보 · 주보 PPT 템플릿</b> 파일입니다. 「내려받기」를 누르면 바로 받을 수 있습니다. 파일 올리기는 관리자 페이지의 「자료실」 탭에서 목사님(마스터)이 합니다.</p>
+          <p class="of-lead">세 칸으로 나뉜 <b>파일 자료실</b>입니다. 글은 쓰지 않고 <b>파일만 올리고 내려받습니다.</b> 항목마다 「내려받기」로 받고, 고친 파일은 「다시 올리기」로 같은 항목에 덮어 올립니다.</p>
         </div>
       </div>
-      <section class="nw-card" id="bDocCard" aria-label="자료실 파일">
-        <div class="nw-head"><h3>악보 · PPT 템플릿 파일</h3><span>주보 PPT 템플릿도 여기서 내려받을 수 있습니다.</span></div>
-        <div class="ac-list" id="bDocList" aria-live="polite"></div>
-        <p class="adm-cap" id="bDocCap"></p>
-      </section>
 
-      <div class="bd-toolbar">
-        <input class="bd-search" id="bMonthSearch" type="search" placeholder="제목 · 날짜로 찾기" aria-label="자료실 검색">
-        <button type="button" class="adm-btn" id="bMonthNew">+ 새 글 올리기</button>
+      <div class="rl-grid">
+        <!-- ① 예배 주보 PPT — 맨 위 기본 템플릿 한 줄 + 날짜별 주보 PPT -->
+        <section class="rl-card rl-jubo" id="rlCardJubo" aria-labelledby="rlJuboTitle">
+          <header class="rl-head">
+            <span class="rl-no" aria-hidden="true">①</span>
+            <div><h3 id="rlJuboTitle">예배 주보 PPT</h3><p>주일 날짜별 주보 PPT · 맨 위 줄은 기본 템플릿</p></div>
+          </header>
+          <div class="rl-body">
+            <div class="rl-tpl" id="rlTpl" aria-live="polite"></div>
+            <h4 class="rl-sub">날짜별 주보 PPT <small id="rlJuboCount"></small></h4>
+            <div class="rl-list" id="rlJuboList" aria-live="polite"></div>
+            <div class="rl-up" id="rlJuboUp">
+              <div class="rl-uphead"><b>주보 PPT 올리기</b><button type="button" class="adm-btn line sm" id="rlJuboRepCancel" hidden>교체 취소</button></div>
+              <p class="rl-rep" id="rlJuboRep" hidden></p>
+              <div class="rl-pick">
+                <input type="file" id="rlJuboFile" accept=".pptx,.potx,.odp" class="rl-pickin">
+                <label for="rlJuboFile" class="rl-pickbtn">파일 고르기 (.pptx)</label>
+                <span class="rl-pickname" id="rlJuboPick">고른 파일 없음</span>
+              </div>
+              <div class="rl-fields">
+                <label>주일 날짜 <span>(선택)</span><input type="date" id="rlJuboDate"></label>
+                <label>제목 <span>(선택)</span><input id="rlJuboTitleIn" placeholder="비우면 파일 이름"></label>
+              </div>
+              <button type="button" class="adm-btn rl-go" id="rlJuboGo">올리기</button>
+              <div class="rl-prog" id="rlJuboProg" hidden><div class="rl-bar"><i id="rlJuboBar"></i></div><span id="rlJuboSt"></span></div>
+              <p class="adm-err" id="rlJuboErr" role="alert"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ② 악보 · 성시교독 PPT -->
+        <section class="rl-card rl-sheet" id="rlCardSheet" aria-labelledby="rlSheetTitle">
+          <header class="rl-head">
+            <span class="rl-no" aria-hidden="true">②</span>
+            <div><h3 id="rlSheetTitle">악보 · 성시교독 PPT</h3><p>악보 PPT · 성시교독 PPT 파일</p></div>
+          </header>
+          <div class="rl-body">
+            <h4 class="rl-sub">파일 목록 <small id="rlSheetCount"></small></h4>
+            <div class="rl-list" id="rlSheetList" aria-live="polite"></div>
+            <div class="rl-up" id="rlSheetUp">
+              <div class="rl-uphead"><b>악보 · 성시교독 PPT 올리기</b><button type="button" class="adm-btn line sm" id="rlSheetRepCancel" hidden>교체 취소</button></div>
+              <p class="rl-rep" id="rlSheetRep" hidden></p>
+              <div class="rl-pick">
+                <input type="file" id="rlSheetFile" accept=".pptx,.ppt,.potx,.odp,.pdf" class="rl-pickin">
+                <label for="rlSheetFile" class="rl-pickbtn">파일 고르기 (.pptx · .pdf)</label>
+                <span class="rl-pickname" id="rlSheetPick">고른 파일 없음</span>
+              </div>
+              <div class="rl-fields">
+                <label>날짜 <span>(선택)</span><input type="date" id="rlSheetDate"></label>
+                <label>제목 <span>(선택)</span><input id="rlSheetTitleIn" placeholder="비우면 파일 이름"></label>
+              </div>
+              <button type="button" class="adm-btn rl-go" id="rlSheetGo">올리기</button>
+              <div class="rl-prog" id="rlSheetProg" hidden><div class="rl-bar"><i id="rlSheetBar"></i></div><span id="rlSheetSt"></span></div>
+              <p class="adm-err" id="rlSheetErr" role="alert"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ③ 일반 자료실 -->
+        <section class="rl-card rl-etc" id="rlCardEtc" aria-labelledby="rlEtcTitle">
+          <header class="rl-head">
+            <span class="rl-no" aria-hidden="true">③</span>
+            <div><h3 id="rlEtcTitle">일반 자료실</h3><p>PPT 말고 다른 파일도 올리는 칸</p></div>
+          </header>
+          <div class="rl-body">
+            <h4 class="rl-sub">파일 목록 <small id="rlEtcCount"></small></h4>
+            <div class="rl-list" id="rlEtcList" aria-live="polite"></div>
+            <div class="rl-up" id="rlEtcUp">
+              <div class="rl-uphead"><b>일반 자료 올리기</b><button type="button" class="adm-btn line sm" id="rlEtcRepCancel" hidden>교체 취소</button></div>
+              <p class="rl-rep" id="rlEtcRep" hidden></p>
+              <div class="rl-pick">
+                <input type="file" id="rlEtcFile" class="rl-pickin">
+                <label for="rlEtcFile" class="rl-pickbtn">파일 고르기 (아무 파일)</label>
+                <span class="rl-pickname" id="rlEtcPick">고른 파일 없음</span>
+              </div>
+              <div class="rl-fields">
+                <label>날짜 <span>(선택)</span><input type="date" id="rlEtcDate"></label>
+                <label>제목 <span>(선택)</span><input id="rlEtcTitleIn" placeholder="비우면 파일 이름"></label>
+              </div>
+              <button type="button" class="adm-btn rl-go" id="rlEtcGo">올리기</button>
+              <div class="rl-prog" id="rlEtcProg" hidden><div class="rl-bar"><i id="rlEtcBar"></i></div><span id="rlEtcSt"></span></div>
+              <p class="adm-err" id="rlEtcErr" role="alert"></p>
+            </div>
+          </div>
+        </section>
       </div>
-      <div class="bd-table" id="bMonthList" aria-label="자료실 목록"></div>
-      <div class="bd-detail" id="bMonthDetail" aria-live="polite"></div>
-      <section class="nw-card" id="bMonthCard" hidden aria-label="자료실 새 글">
-        <div class="nw-head"><h3>자료실 새 글</h3><span>여기에 적은 글은 저장하면 바로 서버에 올라가 <b>홈페이지 교회 자료실 「자료실」</b>에 게시됩니다.</span></div>
-        <div class="nw-grid nw-two">
-          <label>날짜<input type="date" id="bMonthDate"></label>
-          <label>제목<input id="bMonthTitle" placeholder="예) 자료실 안내"></label>
-        </div>
-        <label class="nw-full">내용 · 메모<textarea id="bMonthBody" rows="5" placeholder="자료실 내용"></textarea></label>
-        <div class="nw-actions">
-          <button type="button" class="adm-btn" id="bMonthSave">저장해서 게시하기</button>
-          <button type="button" class="adm-btn line" id="bMonthCancel">닫기</button>
-        </div>
-        <p class="adm-err" id="bMonthErr" role="alert"></p>
-      </section>
-      <p class="ac-ok" id="bMonthOk" role="status"></p>
-      <p class="adm-cap" id="bMonthCap"></p>
+      <p class="ac-ok" id="rlOk" role="status"></p>
+      <p class="adm-cap">※ 파일 올리기는 교회 자료실에 들어올 수 있는 분(사모 · 목사 · 전도사 · 강도사 · 간사)이면 누구나 합니다. 한 파일 60MB까지, 실행 파일 · 웹 문서(.exe · .js · .html 등)는 올릴 수 없습니다. 주보 페이지의 「주보 PPT 내려받기」에 쓰이는 주보 PPT는 목록에 「주보 페이지 파일」로 함께 보입니다.</p>
     </section>
 
     <!-- 예배 담당 (교육자 사역 앱과 같은 자료 — 보기 전용) -->
@@ -482,7 +608,7 @@ A: 답 : …"></textarea></label>
   var OFFER_SS_KEY = 'gvch_board_offer_pass_v1';   /* 주일 헌금 내역 — 이 탭에서 연 자료실 암호(성공한 뒤에만) */
   var dataLoaded = false;
   var state = { sess: null, issues: [], imgs: {}, days: [], year: 'all', q: '', week: '', ofQ: '', ofDate: '', finQ: '', finSel: '', monthQ: '', monthSel: '', tab: 'jubo', serverOffer: false, serverDays: [], encDays: [], offerUnlocked: false, juboEdit: '', juboEditSrc: null, ofEdit: '',
-    serverJubo: [], serverFin: [], serverMonth: [], scMonth: 0, scQ: '', scEdit: '', scItems: [], scHidden: {}, scLoaded: false, scView: 'all', scWorship: {}, scWEdit: '' };
+    serverJubo: [], serverFin: [], serverTplN: 0, tpl: null, docs: [], jpp: [], scMonth: 0, scQ: '', scEdit: '', scItems: [], scHidden: {}, scLoaded: false, scView: 'all', scWorship: {}, scWEdit: '' };
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function md(s){ return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
@@ -719,36 +845,296 @@ A: 답 : …"></textarea></label>
     box.innerHTML = h;
   }
   function renderFin(){ renderBoard('fin'); }
-  function renderMonth(){ renderBoard('month'); }
 
-  /* ---------------- 자료실 파일 (악보 · 주보 PPT 템플릿) — 서버 목록 · 내려받기 ---------------- */
+  /* ---------------- 자료실 세 칸 (2027-01-02) — ① 예배 주보 PPT · ② 악보·성시교독 PPT · ③ 일반 자료실
+     글은 쓰지 않고 파일만 올리고 내려받는다. 올리기는 관리자 페이지의 청크 올리기(fileNew → filePart × n → fileFinish)를 그대로 쓴다.
+     doc 슬롯 파일에 cat(jubo · sheet · etc) · title · date, 같은 항목 덮어쓰기 replaceId 를 붙인다.
+     cat 이 없는 예전 항목은 ① 주보 PPT 칸으로 간다 — 서버가 아직 cat 을 모르는 판이어도 화면이 깨지지 않는다. ---------------- */
   function fmtBytes(n){ n = Number(n) || 0; if(n >= 1000000) return (n / 1048576).toFixed(1) + 'MB'; if(n >= 1024) return Math.round(n / 1024) + 'KB'; return n + 'B'; }
   function fmtWhen(ms){ var d = new Date(Number(ms) || 0); if(isNaN(d.getTime())) return ''; return d.getFullYear() + '. ' + pad2(d.getMonth() + 1) + '. ' + pad2(d.getDate()) + '.'; }
-  function renderDocs(){
-    var box = $('#bDocList'); if(!box) return;
-    var tpl = state.tpl || null, docs = state.docs || [];
-    var h = '';
-    if(tpl){
-      h += '<div class="ac-row st-post-row"><div class="ac-who"><b>' + esc(tpl.name) + ' <span class="tag">주보 PPT 템플릿</span></b><span>' + fmtBytes(tpl.size) + ' · ' + esc(fmtWhen(tpl.updatedAt)) + ' 올림</span></div>'
-        + '<div class="ac-btns"><a class="adm-btn line sm" href="' + esc(tpl.url) + '" target="_blank" rel="noopener" download>내려받기</a></div></div>';
-    }
-    docs.forEach(function(f){
-      h += '<div class="ac-row st-post-row"><div class="ac-who"><b>' + esc(f.name) + '</b><span>' + fmtBytes(f.size) + ' · ' + esc(fmtWhen(f.updatedAt)) + ' · ' + esc(f.by || '관리자') + '</span></div>'
-        + '<div class="ac-btns"><a class="adm-btn line sm" href="' + esc(f.url) + '" target="_blank" rel="noopener" download>내려받기</a></div></div>';
+  var RL_CARD = {
+    jubo:  { cat: 'jubo',  p: 'rlJubo',  title: '예배 주보 PPT 칸' },
+    sheet: { cat: 'sheet', p: 'rlSheet', title: '악보 · 성시교독 PPT 칸' },
+    etc:   { cat: 'etc',   p: 'rlEtc',   title: '일반 자료실' }
+  };
+  var RL_MAX = 60 * 1000 * 1000;
+  var rlRep = { jubo: null, sheet: null, etc: null };
+  var rlBusy = { jubo: false, sheet: false, etc: false };
+  function rlExt(name){ var m = /\.([A-Za-z0-9]{1,8})$/.exec(String(name || '')); return m ? m[1].toLowerCase() : ''; }
+  function rlIsoFromMs(ms){ var d = new Date(Number(ms) || 0); if(isNaN(d.getTime())) return ''; return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function rlIsoOf(f){
+    if(f && f.date) return f.date;
+    var m = String((f && f.name) || '').match(/((?:19|20)\d{2})[-._]?(\d{2})[-._]?(\d{2})/);
+    if(m) return m[1] + '-' + m[2] + '-' + m[3];
+    return '';   /* 날짜 없음 — 정렬할 때만 올린 날(updatedAt)로 대신한다 */
+  }
+  function rlCatOf(f){ var c = String((f && f.cat) || '').toLowerCase(); return (c === 'sheet' || c === 'etc') ? c : 'jubo'; }   /* cat 없는 예전 항목 → jubo */
+  function rlSortDesc(a, b){
+    var da = a._iso || rlIsoFromMs(a.updatedAt), db = b._iso || rlIsoFromMs(b.updatedAt);
+    if(da !== db) return da < db ? 1 : -1;
+    return (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0);
+  }
+  function rlDocsOf(cat){
+    return (state.docs || []).filter(function(f){ return rlCatOf(f) === cat; })
+      .map(function(f){ var y = {}; for(var k in f) y[k] = f[k]; y._src = 'doc'; y._iso = rlIsoOf(f); return y; })
+      .sort(rlSortDesc);
+  }
+  function rlJuboAll(){
+    /* 날짜별 주보 PPT = doc(cat=jubo) + 주보 페이지가 쓰는 juboppt 슬롯. 같은 날짜가 둘 다 있으면 더 최근 올린 것만 보인다 */
+    var arr = rlDocsOf('jubo'), byIso = {};
+    arr.forEach(function(x){ if(x._iso) byIso[x._iso] = x; });
+    (state.jpp || []).forEach(function(j){
+      var iso = j.week || '';
+      var di = iso ? byIso[iso] : null;
+      if(di){
+        if((Number(j.updatedAt) || 0) > (Number(di.updatedAt) || 0)){
+          arr.splice(arr.indexOf(di), 1);
+          arr.push(Object.assign({}, j, { _src: 'juboppt', _iso: iso }));
+        }
+        return;
+      }
+      arr.push(Object.assign({}, j, { _src: 'juboppt', _iso: iso }));
     });
-    if(!h) h = '<p class="jlist-empty">자료실에 올린 파일이 없습니다.</p>';
-    box.innerHTML = h;
-    var cap = $('#bDocCap');
-    if(cap) cap.textContent = '자료실 파일 ' + docs.length + '개' + (tpl ? ' · 주보 PPT 템플릿 1개' : '');
+    arr.sort(rlSortDesc);
+    return arr;
+  }
+  function rlBtns(cat, it){
+    var src = it._src || 'doc';
+    var canRep = src !== 'juboppt' || isMaster();   /* 주보 페이지 파일(juboppt) 바꿔 올리기는 마스터만 */
+    var h = '<a class="adm-btn line sm" href="' + esc(it.url) + '" target="_blank" rel="noopener" download="' + esc(it.name || '파일') + '">내려받기</a>';
+    if(canRep) h += '<button type="button" class="adm-btn line sm" data-rlrep="' + esc(cat) + '" data-rlsrc="' + esc(src) + '" data-rlid="' + esc(it.id) + '">다시 올리기</button>';
+    return h;
+  }
+  function rlItemHtml(cat, it){
+    var iso = it._iso || '', ttl = it.title || '';
+    var primary = ttl || it.name || '파일';
+    var meta = [];
+    if(ttl && it.name && ttl !== it.name) meta.push(it.name);
+    meta.push(fmtBytes(it.size));
+    meta.push(it.by || '관리자');
+    if(it.updatedAt) meta.push(fmtWhen(it.updatedAt) + ' 올림');
+    if(it._src === 'juboppt') meta.push('주보 페이지 파일');
+    return '<div class="rl-item">'
+      + '<div class="rl-top">' + (iso ? '<span class="rl-date">' + esc(fmtDot(iso)) + '</span>' : '') + '<b class="rl-name">' + esc(primary) + '</b></div>'
+      + '<span class="rl-meta">' + esc(meta.join(' · ')) + '</span>'
+      + '<div class="rl-btns">' + rlBtns(cat, it) + '</div>'
+      + '</div>';
+  }
+  function renderRl(){
+    /* ① 맨 위 — 기본 템플릿 한 줄 */
+    var tplBox = $('#rlTpl');
+    if(tplBox){
+      var t = state.tpl || null;
+      if(t){
+        tplBox.innerHTML = '<div class="rl-item">'
+          + '<div class="rl-top"><span class="rl-tplbadge">기본 템플릿</span><b class="rl-name">' + esc(t.name || '템플릿') + '</b></div>'
+          + '<span class="rl-meta">' + esc([fmtBytes(t.size), t.by || '관리자', fmtWhen(t.updatedAt) + ' 올림'].join(' · ')) + '</span>'
+          + '<div class="rl-btns"><a class="adm-btn line sm" href="' + esc(t.url) + '" target="_blank" rel="noopener" download="' + esc(t.name || 'template') + '">내려받기</a>'
+          + '<button type="button" class="adm-btn line sm" data-rlrep="jubo" data-rlsrc="template" data-rlid="template">다시 올리기</button></div></div>';
+      } else {
+        tplBox.innerHTML = '<div class="rl-item"><span class="rl-meta">아직 올라 있는 기본 템플릿이 없습니다.</span>'
+          + '<div class="rl-btns"><button type="button" class="adm-btn line sm" data-rlrep="jubo" data-rlsrc="template" data-rlid="template">기본 템플릿 올리기</button></div></div>';
+      }
+    }
+    /* ① 날짜별 주보 PPT */
+    var jb = $('#rlJuboList');
+    if(jb){
+      var jl = rlJuboAll();
+      jb.innerHTML = jl.length ? jl.map(function(it){ return rlItemHtml('jubo', it); }).join('') : '<p class="rl-empty">아직 올린 주보 PPT가 없습니다. 아래에서 .pptx 파일을 올려 주세요.</p>';
+      var jc = $('#rlJuboCount'); if(jc) jc.textContent = jl.length + '개';
+    }
+    /* ② ③ */
+    ['sheet', 'etc'].forEach(function(cat){
+      var box = $('#' + RL_CARD[cat].p + 'List'); if(!box) return;
+      var arr = rlDocsOf(cat);
+      box.innerHTML = arr.length ? arr.map(function(it){ return rlItemHtml(cat, it); }).join('')
+        : '<p class="rl-empty">' + (cat === 'sheet' ? '아직 올린 악보 · 성시교독 PPT가 없습니다.' : '아직 올린 일반 자료가 없습니다.') + '</p>';
+      var c = $('#' + RL_CARD[cat].p + 'Count'); if(c) c.textContent = arr.length + '개';
+    });
   }
   function loadDocs(){
-    api('fileInfo', { slot: 'template' }).then(function(r){
-      if(r && r.ok){ state.tpl = (r.items && r.items[0]) || null; renderDocs(); }
-    }).catch(function(){});
-    api('fileInfo', { slot: 'doc' }).then(function(r){
-      if(r && r.ok){ state.docs = r.items || []; renderDocs(); }
-    }).catch(function(){});
+    return Promise.all([
+      api('fileInfo', { slot: 'template' }).then(function(r){ if(r && r.ok){ state.tpl = (r.items && r.items[0]) || null; renderRl(); } }).catch(function(){}),
+      api('fileInfo', { slot: 'doc' }).then(function(r){ if(r && r.ok){ state.docs = r.items || []; renderRl(); } }).catch(function(){}),
+      api('fileInfo', { slot: 'juboppt' }).then(function(r){ if(r && r.ok){ state.jpp = r.items || []; renderRl(); } }).catch(function(){})
+    ]);
   }
+
+  /* 자료실 올리기 — 3MiB 조각(fileNew → filePart × n → fileFinish). 권한은 서버(boardWriter)가 정한다 */
+  function rlReadB64(blob){
+    return new Promise(function(res, rej){
+      var fr = new FileReader();
+      fr.onload = function(){ var s = String(fr.result || ''); var i = s.indexOf(','); res(i >= 0 ? s.slice(i + 1) : s); };
+      fr.onerror = function(){ rej(new Error('파일을 읽지 못했습니다.')); };
+      fr.readAsDataURL(blob);
+    });
+  }
+  function rlUpload(slot, file, extra, onProg){
+    if(!file) return Promise.reject(new Error('올릴 파일을 먼저 골라 주세요.'));
+    if(file.size <= 0) return Promise.reject(new Error('빈 파일은 올릴 수 없습니다.'));
+    if(file.size > RL_MAX) return Promise.reject(new Error('파일이 너무 큽니다. 한 파일 60MB까지 올릴 수 있습니다. (' + fmtBytes(file.size) + ')'));
+    var token = state.sess.token, upId = '', chunk = 0, n = 0;
+    return api('fileNew', Object.assign({ token: token, slot: slot, name: file.name, size: file.size }, extra || {})).then(function(r){
+      if(!r || !r.ok) throw new Error((r && r.message) || '올리기를 시작하지 못했습니다.');
+      upId = r.uploadId; chunk = r.chunkSize; n = r.chunkCount;
+      var i = 0;
+      function next(){
+        if(i >= n) return Promise.resolve();
+        return rlReadB64(file.slice(i * chunk, (i + 1) * chunk)).then(function(b64){
+          return api('filePart', { token: token, uploadId: upId, index: i, data: b64 });
+        }).then(function(pr){
+          if(!pr || !pr.ok) throw new Error((pr && pr.message) || '파일 조각을 올리지 못했습니다.');
+          i++;
+          if(onProg) onProg(i, n, 'part');
+          return next();
+        });
+      }
+      return next();
+    }).then(function(){
+      if(onProg) onProg(n, n, 'finish');
+      return api('fileFinish', { token: token, uploadId: upId });
+    }).then(function(f){
+      if(!f || !f.ok) throw new Error((f && f.message) || '파일을 마무리하지 못했습니다.');
+      return f.item;
+    });
+  }
+  function rlSetProg(cat, pct, msg){
+    var p = RL_CARD[cat].p, box = $('#' + p + 'Prog'), bar = $('#' + p + 'Bar'), st = $('#' + p + 'St');
+    if(box) box.hidden = false;
+    if(bar) bar.style.width = Math.max(0, Math.min(100, pct)) + '%';
+    if(st && msg != null) st.textContent = msg;
+  }
+  function rlResetProg(cat){
+    var p = RL_CARD[cat].p, box = $('#' + p + 'Prog'), bar = $('#' + p + 'Bar'), st = $('#' + p + 'St');
+    if(box) box.hidden = true;
+    if(bar) bar.style.width = '0%';
+    if(st) st.textContent = '';
+  }
+  function rlSetRep(cat, rep){
+    rlRep[cat] = rep || null;
+    var p = RL_CARD[cat].p;
+    var box = $('#' + p + 'Rep'), cancel = $('#' + p + 'RepCancel'), go = $('#' + p + 'Go'), err = $('#' + p + 'Err');
+    var d = $('#' + p + 'Date'), t = $('#' + p + 'TitleIn'), f = $('#' + p + 'File');
+    if(err) err.textContent = '';
+    if(rep){
+      if(box){
+        box.textContent = rep.src === 'template'
+          ? '기본 템플릿 「' + rep.name + '」을 새 파일로 바꿔 올립니다 — 아래에서 .pptx · .potx · .odp 파일을 골라 주세요.'
+          : '「' + rep.name + '」을 새 파일로 바꿔 올립니다 — 같은 항목이 그대로 남고 파일만 바뀝니다. 날짜 · 제목을 비우면 그대로 둡니다.';
+        box.hidden = false;
+      }
+      if(cancel) cancel.hidden = false;
+      if(go) go.textContent = '교체 올리기';
+      if(rep.src === 'template'){
+        if(d){ d.value = ''; d.disabled = true; }
+        if(t){ t.value = ''; t.disabled = true; }
+      } else {
+        if(d){ d.disabled = false; d.value = rep.iso || ''; }
+        if(t){ t.disabled = false; t.value = rep.title || ''; }
+      }
+    } else {
+      if(box){ box.hidden = true; box.textContent = ''; }
+      if(cancel) cancel.hidden = true;
+      if(go) go.textContent = '올리기';
+      if(d){ d.disabled = false; }
+      if(t){ t.disabled = false; }
+    }
+    if(f) f.value = '';
+    var pk = $('#' + p + 'Pick'); if(pk) pk.textContent = '고른 파일 없음';
+    rlResetProg(cat);
+    var up = $('#' + p + 'Up');
+    if(rep && up && up.scrollIntoView){ try{ up.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }catch(e){} }
+  }
+  (function bindRl(){
+    var grid = $('.rl-grid'); if(!grid) return;
+    grid.addEventListener('click', function(e){
+      var b = e.target.closest('[data-rlrep]'); if(!b) return;
+      var cat = b.getAttribute('data-rlrep'), src = b.getAttribute('data-rlsrc'), id = b.getAttribute('data-rlid');
+      var rep = null;
+      if(src === 'template'){
+        var tl = state.tpl;
+        rep = { src: 'template', id: 'template', name: (tl && tl.name) || '기본 템플릿' };
+      } else if(src === 'juboppt'){
+        var j = (state.jpp || []).filter(function(x){ return x.id === id; })[0]; if(!j) return;
+        rep = { src: 'juboppt', id: j.id, name: j.name, iso: j.week || '' };
+      } else {
+        var f = (state.docs || []).filter(function(x){ return x.id === id; })[0]; if(!f) return;
+        rep = { src: 'doc', id: f.id, name: f.name, iso: rlIsoOf(f), title: f.title || '', cat: rlCatOf(f) };
+      }
+      rlSetRep(cat, rep);
+    });
+    Object.keys(RL_CARD).forEach(function(cat){
+      var p = RL_CARD[cat].p;
+      var go = $('#' + p + 'Go'), cancel = $('#' + p + 'RepCancel'), fileEl = $('#' + p + 'File');
+      if(!go) return;
+      if(cancel) cancel.addEventListener('click', function(){ rlSetRep(cat, null); var dd = $('#' + p + 'Date'), tt = $('#' + p + 'TitleIn'); if(dd) dd.value = ''; if(tt) tt.value = ''; });
+      var pickEl = $('#' + p + 'Pick');
+      if(fileEl && pickEl) fileEl.addEventListener('change', function(){ var ff = fileEl.files && fileEl.files[0]; pickEl.textContent = ff ? ff.name : '고른 파일 없음'; });
+      go.addEventListener('click', function(){
+        var err = $('#' + p + 'Err'), okEl = $('#rlOk');
+        err.textContent = ''; okEl.textContent = '';
+        if(!state.sess || !state.sess.token){ err.textContent = '다시 로그인해 주세요.'; return; }
+        if(rlBusy[cat]) return;
+        var f = fileEl && fileEl.files && fileEl.files[0];
+        if(!f){ err.textContent = '올릴 파일을 먼저 골라 주세요.'; return; }
+        var rep = rlRep[cat];
+        var dEl = $('#' + p + 'Date'), tEl = $('#' + p + 'TitleIn');
+        var date = (dEl && !dEl.disabled) ? String(dEl.value || '') : '';
+        var title = (tEl && !tEl.disabled) ? String(tEl.value || '').trim() : '';
+        if(date && !/^\d{4}-\d{2}-\d{2}$/.test(date)){ err.textContent = '날짜는 달력에서 골라 주세요.'; return; }
+        if(f.size <= 0){ err.textContent = '빈 파일은 올릴 수 없습니다.'; return; }
+        if(f.size > RL_MAX){ err.textContent = '파일이 너무 큽니다. 한 파일 60MB까지 올릴 수 있습니다. (' + fmtBytes(f.size) + ')'; return; }
+        var slot = 'doc', extra = {};
+        if(rep && rep.src === 'template'){
+          if(['pptx', 'potx', 'odp'].indexOf(rlExt(f.name)) < 0){ err.textContent = '기본 템플릿은 .pptx · .potx · .odp 파일만 올릴 수 있습니다.'; return; }
+          slot = 'template';
+        } else if(rep && rep.src === 'juboppt'){
+          if(!isMaster()){ err.textContent = '주보 페이지 주보 PPT 바꾸기는 마스터(목사님)만 할 수 있습니다.'; return; }
+          if(!date){ err.textContent = '주보 PPT는 주일 날짜를 골라 주세요.'; return; }
+          if(rlExt(f.name) !== 'pptx'){ err.textContent = '주보 PPT는 .pptx 파일만 올릴 수 있습니다.'; return; }
+          slot = 'juboppt'; extra.week = date;
+        } else if(rep && rep.src === 'doc'){
+          extra.cat = rep.cat || cat; extra.replaceId = rep.id;
+          if(date) extra.date = date;
+          if(title) extra.title = title;
+        } else {
+          extra.cat = cat;
+          if(date) extra.date = date;
+          if(title) extra.title = title;
+        }
+        if(rep){
+          var what = rep.src === 'template' ? '기본 템플릿 「' + rep.name + '」' : '「' + rep.name + '」';
+          if(!window.confirm(what + '을(를) 새 파일 「' + f.name + '」(' + fmtBytes(f.size) + ')로 바꿔 올릴까요?' + (rep.src === 'template' ? '\n기본 템플릿은 새 파일로 바뀝니다.' : '\n같은 항목이 그대로 남고 파일 내용만 바뀝니다.'))) return;
+        }
+        rlBusy[cat] = true; go.disabled = true;
+        rlSetProg(cat, 0, '올리는 준비 중…');
+        rlUpload(slot, f, extra, function(i, n, phase){
+          if(phase === 'finish'){ rlSetProg(cat, 97, '서버에 저장하는 중… 큰 파일은 잠시 걸립니다.'); return; }
+          var pct = Math.round(i / n * 95);
+          rlSetProg(cat, pct, '올리는 중… ' + i + '/' + n + '조각 (' + pct + '%)');
+        }).then(function(item){
+          if(fileEl) fileEl.value = '';
+          var pk2 = $('#' + p + 'Pick'); if(pk2) pk2.textContent = '고른 파일 없음';
+          rlSetRep(cat, null);
+          if(dEl) dEl.value = '';
+          if(tEl) tEl.value = '';
+          rlSetProg(cat, 100, '다 됐습니다.');
+          okEl.textContent = rep
+            ? '「' + ((item && item.name) || f.name) + '」으로 바꿔 올렸습니다 — 같은 항목이 새 파일로 바뀌었습니다.'
+            : '「' + ((item && item.name) || f.name) + '」을 ' + RL_CARD[cat].title + '에 올렸습니다.';
+          return loadDocs().then(function(){
+            /* 서버가 replaceId 를 아직 모르는 판이면 새 항목이 생기므로 — 바꾸려던 옛 항목을 지워 같은 결과로 맞춘다 */
+            if(rep && rep.src === 'doc' && item && item.id && item.id !== rep.id){
+              return api('fileRemove', { token: state.sess.token, slot: 'doc', id: rep.id }).catch(function(){}).then(loadDocs);
+            }
+          });
+        }).catch(function(e){
+          rlResetProg(cat);
+          err.textContent = (e && e.message) || '올리지 못했습니다.';
+        }).then(function(){ rlBusy[cat] = false; go.disabled = false; });
+      });
+    });
+  })();
 
   /* ---------------- 탭 ---------------- */
   var TAB_PANEL = { jubo: 'btabJubo', offer: 'btabOffer', fin: 'btabFin', month: 'btabMonth', worship: 'btabWorship', schedule: 'btabSchedule' };
@@ -1061,7 +1447,7 @@ A: 답 : …"></textarea></label>
     renderOffer();
   }
 
-  ['fin', 'month'].forEach(function(kind){
+  ['fin'].forEach(function(kind){
     var isFin = kind === 'fin';
     var p = isFin ? '#bFin' : '#bMonth';
     $(p + 'Search').addEventListener('input', function(e){ if(isFin) state.finQ = e.target.value || ''; else state.monthQ = e.target.value || ''; renderBoard(kind); });
@@ -1831,7 +2217,7 @@ A: 답 : …"></textarea></label>
     $('#bdGate').hidden = true; $('#bdApp').hidden = false;
     $('#bdSess').innerHTML = '<span class="adm-role edu">' + esc(sess.office || sess.grade || '회원') + '</span>' + esc(sess.name || '');
     /* 교회 자료실에 들어올 수 있는 분은 누구나 새 글·고치기·지우기를 한다 (2027-01-02) */
-    ['#bJuboNew', '#bOfferNew', '#bFinNew', '#bMonthNew'].forEach(function(sel){ var el = $(sel); if(el) el.hidden = false; });
+    ['#bJuboNew', '#bOfferNew', '#bFinNew'].forEach(function(sel){ var el = $(sel); if(el) el.hidden = false; });
     if(String(location.hash || '').replace('#','') === 'worship'){ setTab('worship'); }
     if(String(location.hash || '').replace('#','') === 'schedule'){ setTab('schedule'); }
     var jobs = [
@@ -1848,7 +2234,7 @@ A: 답 : …"></textarea></label>
       reloadJubo();
       state.week = state.issues.length ? state.issues[0].week : '';
       renderJuboList(); renderJuboDetail();
-      renderFin(); renderMonth();
+      renderFin();
       loadDocs();
       mergeOffer();
       /* 주일 헌금 내역 — 이 탭에서 이미 연 자료실 암호가 있으면 다시 묻지 않고 연다 */
@@ -1870,7 +2256,6 @@ A: 답 : …"></textarea></label>
         }
       }).catch(function(){});
       api('finData').then(function(r){ if(r && r.ok && Array.isArray(r.items) && r.items.length){ state.serverFin = r.items; renderFin(); } }).catch(function(){});
-      api('monthData').then(function(r){ if(r && r.ok && Array.isArray(r.items) && r.items.length){ state.serverMonth = r.items; renderMonth(); } }).catch(function(){});
       /* 담임목사 스케줄표 — 서버 저장본(data:schedule)과 숨긴 id 를 읽어 바탕 자료(schedule-2027.js) 위에 덮는다 */
       api('scheduleData').then(function(r){
         if(r && r.ok){
