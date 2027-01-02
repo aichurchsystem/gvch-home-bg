@@ -30,6 +30,80 @@
 .legacy-drafts .lg-txt{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;font-size:14.5px;color:#5a4300;}
 .legacy-drafts .lg-it{display:inline-block;margin:4px 6px 0 0;padding:2px 9px;border:1px solid #e3cf9a;border-radius:999px;background:#fff;font-size:12.5px;font-weight:700;color:#5a4300;}
 .legacy-drafts .lg-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+/* 주간 주보 PPT 올리기 (2027-01-02) */
+.jpp-card .nw-head span{display:block;}
+.jpp-prog{display:flex;align-items:center;gap:10px;margin-top:14px;}
+.jpp-prog[hidden]{display:none;}
+.jpp-bar{flex:1 1 auto;height:10px;border-radius:999px;background:#e3edf0;overflow:hidden;}
+.jpp-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#1b6f7d,#2b86b9);transition:width .2s ease;}
+.jpp-pct{flex:0 0 auto;min-width:46px;text-align:right;font-size:13.5px;font-weight:800;color:#1b6f7d;font-variant-numeric:tabular-nums;}
+.jpp-st{margin-top:8px;font-size:14px;font-weight:700;color:#30525c;min-height:1.2em;}
+.jpp-now{margin-top:14px;}
+.jpp-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid #dbe5e2;border-radius:12px;background:#fff;padding:12px 14px;margin-top:8px;}
+.jpp-row.on{border-color:#1b6f7d;box-shadow:0 0 0 1px rgba(27,111,125,.18);}
+.jpp-info{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 200px;}
+.jpp-info b{font-size:15.5px;color:#12376f;letter-spacing:-.2px;}
+.jpp-name{font-size:14.5px;font-weight:700;color:#22313a;word-break:break-all;line-height:1.45;}
+.jpp-meta{font-size:13px;color:#6b7b84;font-weight:700;}
+.jpp-row .adm-btn{flex:0 0 auto;}
+.jpp-none{margin:8px 0 0;padding:11px 13px;border:1px dashed #c8d6da;border-radius:12px;background:#f7fafb;font-size:14px;font-weight:700;color:#5b6a72;line-height:1.5;word-break:keep-all;}
+.jpp-fine{margin-top:10px;font-size:13px;line-height:1.6;color:#7b8b93;word-break:keep-all;}
+@media (max-width:640px){
+  .jpp-row{align-items:stretch;}
+  .jpp-row .adm-btn{width:100%;text-align:center;padding:11px 12px;font-size:15px;}
+}
+/* 교회 연혁 — 항목별 사진 · 글 고치기 (마스터 전용 · 2027-01-02) */
+.hs-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 12px;}
+.hs-status{margin:0 0 12px;min-height:1.2em;font-size:14px;font-weight:700;color:#44606b;}
+.hs-status.ok{color:#0b8a54;}
+.hs-status.err{color:#b23b3b;}
+.hs-list{display:flex;flex-direction:column;gap:8px;}
+.hs-item{border:1px solid #dbe5e2;border-radius:13px;background:#fff;overflow:hidden;}
+.hs-item.on{border-color:#1b6f7d;box-shadow:0 0 0 1px rgba(27,111,125,.16);}
+.hs-head{display:flex;align-items:center;gap:12px;width:100%;border:0;background:#fff;padding:11px 13px;text-align:left;cursor:pointer;font:inherit;}
+.hs-head:hover{background:#f7fbfa;}
+.hs-thumb{flex:0 0 auto;width:84px;height:62px;border-radius:9px;overflow:hidden;background:#eef2f1;border:1px solid #e0e8e5;display:flex;align-items:center;justify-content:center;}
+.hs-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.hs-noph{font-size:11px;font-weight:800;color:#9aa6ac;letter-spacing:-.2px;}
+.hs-info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.hs-date{font-size:12.5px;font-weight:800;color:#74848a;}
+.hs-date em{font-style:normal;display:inline-block;font-size:12px;font-weight:800;color:#2e7f68;background:#e9f5f0;border-radius:8px;padding:1px 7px;margin-left:4px;}
+.hs-edited{font-style:normal;display:inline-block;font-size:11px;font-weight:800;color:#8a5a00;background:#fff1c9;border-radius:8px;padding:1px 6px;margin-left:4px;}
+.hs-info b{font-size:15.5px;font-weight:800;color:#1b2a32;letter-spacing:-.3px;line-height:1.4;word-break:keep-all;}
+.hs-desc{font-size:12.5px;color:#6c7379;line-height:1.45;letter-spacing:-.15px;word-break:keep-all;}
+.hs-caret{flex:0 0 auto;font-size:12px;font-weight:800;color:#1b6f7d;white-space:nowrap;}
+.hs-edit{border-top:1px solid #e4ecea;padding:14px 14px 16px;background:#fafcfc;display:flex;flex-direction:column;gap:14px;}
+.hs-photo{display:flex;flex-direction:column;gap:9px;}
+.hs-pv{display:block;max-width:100%;max-height:260px;width:auto;border-radius:10px;border:1px solid #dbe5e2;background:#eef2f1;}
+.hs-pv-empty{display:flex;align-items:center;justify-content:center;width:100%;height:110px;border:1px dashed #c3d3cf;border-radius:10px;background:#f3f7f6;font-size:13px;font-weight:700;color:#8a969c;}
+.hs-pacts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.hs-filelbl{position:relative;overflow:hidden;display:inline-flex;align-items:center;}
+.hs-cap{font-size:12.5px;font-weight:800;color:#27424d;}
+.hs-cap input{display:block;width:100%;margin-top:5px;border:1px solid #cfdbe0;border-radius:9px;padding:9px 11px;font:inherit;font-size:14px;color:#1b2a32;box-sizing:border-box;}
+.hs-prog{display:flex;align-items:center;gap:9px;}
+.hs-prog[hidden]{display:none;}
+.hs-pbar{flex:1 1 auto;height:9px;border-radius:999px;background:#e3edf0;overflow:hidden;}
+.hs-pbar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#1b6f7d,#2b86b9);transition:width .18s ease;}
+.hs-pct{flex:0 0 auto;min-width:42px;text-align:right;font-size:12.5px;font-weight:800;color:#1b6f7d;font-variant-numeric:tabular-nums;}
+.hs-pmsg{margin:0;min-height:1.2em;font-size:13px;font-weight:700;color:#44606b;}
+.hs-pmsg.ok{color:#0b8a54;}
+.hs-pmsg.err{color:#b23b3b;}
+.hs-fields{display:flex;flex-direction:column;gap:9px;}
+.hs-row2{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.hs-fields label{display:block;font-size:12.5px;font-weight:800;color:#27424d;letter-spacing:-.1px;}
+.hs-fields label span{font-weight:600;color:#7b8b93;}
+.hs-fields input[type=text],.hs-fields textarea{display:block;width:100%;margin-top:4px;border:1px solid #cfdbe0;border-radius:9px;padding:10px 11px;font:inherit;font-size:14.5px;color:#1b2a32;box-sizing:border-box;}
+.hs-fields textarea{resize:vertical;line-height:1.5;}
+.hs-fbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.hs-note{font-size:12px;color:#7b8b93;}
+.hs-empty{margin:14px 0;padding:22px;border:1px dashed #c8d6da;border-radius:12px;background:#f7fafb;text-align:center;font-size:14px;font-weight:700;color:#5b6a72;}
+@media (max-width:640px){
+  .hs-head{align-items:flex-start;}
+  .hs-thumb{width:64px;height:48px;}
+  .hs-caret{display:none;}
+  .hs-row2{grid-template-columns:1fr;}
+  .hs-fbtns .adm-btn{flex:1 1 auto;text-align:center;}
+}
 </style>
 </head>
 <body class="adm-page">
@@ -99,6 +173,7 @@
       <button type="button" class="ms-tab" role="tab" id="atabMonthBtn" aria-controls="atabMonth" aria-selected="false" data-atab="month">자료실</button>
       <button type="button" class="ms-tab" role="tab" id="atabWorshipBtn" aria-controls="atabWorship" aria-selected="false" data-atab="worship">예배 담당자</button>
       <button type="button" class="ms-tab" role="tab" id="atabSermonBtn" aria-controls="atabSermon" aria-selected="false" data-atab="sermon">예배 설교자</button>
+      <button type="button" class="ms-tab" role="tab" id="atabHistoryBtn" aria-controls="atabHistory" aria-selected="false" data-atab="history" hidden>교회 연혁</button>
       <button type="button" class="ms-tab" role="tab" id="atabAccountBtn" aria-controls="atabAccount" aria-selected="false" data-atab="account" hidden>계정 관리</button>
       <button type="button" class="ms-tab" role="tab" id="atabSiteBtn" aria-controls="atabSite" aria-selected="false" data-atab="site" hidden>홈페이지 관리</button>
       <button type="button" class="ms-tab" role="tab" id="atabPastorBtn" aria-controls="atabPastor" aria-selected="false" data-atab="pastor" hidden>담임 목사 페이지</button>
@@ -111,6 +186,7 @@
         <input class="jb-search" id="admSearch" type="search" placeholder="날짜 · 설교 제목 · 본문으로 찾기" aria-label="주보 검색">
         <button type="button" class="adm-btn" id="admNew">+ 새 주보 올리기</button>
         <button type="button" class="adm-btn line" id="admTplBtn">주보 PPT 템플릿</button>
+        <button type="button" class="adm-btn line" id="admJppBtn">주간 주보 PPT 올리기</button>
       </div>
       <div class="jb-pager" id="jbPager" aria-live="polite"></div>
       <div class="bd-table" id="jbList" aria-label="주보 목록"></div>
@@ -168,6 +244,29 @@
       </section>
 
       <p class="ac-ok" id="jbOk" role="status"></p>
+
+      <!-- 주간 주보 PPT 올리기 (마스터 전용 · 서버 슬롯 juboppt · 2027-01-02) -->
+      <section class="nw-card jpp-card" id="jppCard" hidden aria-label="주간 주보 PPT 올리기">
+        <div class="nw-head">
+          <h3>주간 주보 PPT 올리기</h3>
+          <span>그 주일 예배주보 PPT(.pptx)를 여기서 바로 바꿉니다. 올리면 <b>gvchurch.kr 「교회 주보」</b>의 「주보 PPT 내려받기」가 이 파일을 줍니다. 한 파일 <b>60MB까지</b>.</span>
+        </div>
+        <div class="nw-grid nw-two">
+          <label>주일 날짜 <span>(기본: 다가오는 주일)</span><input type="date" id="jppWeek"></label>
+        </div>
+        <label class="nw-full">올릴 PPT 파일 <span>(.pptx — 한 파일 60MB까지)</span><input type="file" id="jppFile" accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation"></label>
+        <div class="nw-actions">
+          <button type="button" class="adm-btn" id="jppUp">주보 PPT 올리기</button>
+        </div>
+        <div class="jpp-prog" id="jppProg" hidden role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="주보 PPT 올리는 진행률">
+          <div class="jpp-bar"><i id="jppBar"></i></div>
+          <span class="jpp-pct" id="jppPct">0%</span>
+        </div>
+        <p class="jpp-st" id="jppSt" aria-live="polite"></p>
+        <p class="adm-err" id="jppErr" role="alert"></p>
+        <p class="ac-ok" id="jppOk" role="status"></p>
+        <div class="jpp-now" id="jppNow" aria-live="polite"><p class="jlist-empty">불러오는 중…</p></div>
+      </section>
 
       <!-- 주보 PPT 템플릿 (마스터 전용) -->
       <section class="nw-card" id="pptCard" hidden aria-label="주보 PPT 템플릿">
@@ -400,6 +499,24 @@
       </div>
       <div class="rs-list" id="smTable"></div>
       <p class="rs-foot">칸을 고치고 잠시 멈추거나 다른 칸으로 옮기면 바로 저장됩니다. 비워 두면 칸이 지워지고 자동 채움 안내로 돌아갑니다.</p>
+    </section>
+
+    <!-- ================= 교회 연혁 — 항목별 사진 · 글 고치기 (마스터만) ================= -->
+    <section class="adm-panel" id="atabHistory" role="tabpanel" aria-labelledby="atabHistoryBtn">
+      <div class="ac-head">
+        <div>
+          <p class="adm-kicker2">교회 연혁 · 항목별 사진과 글 · 마스터 전용</p>
+          <h2 class="of-title">교회 연혁</h2>
+          <p class="of-lead">연혁의 <b>항목 하나하나마다</b> 사진을 붙이고, 항목의 <b>날짜 · 분류 · 제목 · 내용 글</b>을 고칩니다. 여기서 올리거나 고치면 <b>홈페이지 연혁 페이지(history-YYYY.html)</b>에 바로 반영됩니다. 항목을 누르면 사진 올리기와 글 고치기가 열립니다.</p>
+        </div>
+      </div>
+      <div class="uupg-chips hs-chips" id="hsYears" role="tablist" aria-label="연혁 연도 선택"></div>
+      <div class="hs-bar"><button type="button" class="adm-btn line sm" id="hsReload">새로 고침</button><span class="hs-note">연도 칩의 숫자는 그 해 항목 수 · 사진이 있는 항목 수입니다.</span></div>
+      <p class="hs-status" id="hsStatus" role="status" aria-live="polite"></p>
+      <div class="hs-list" id="hsList">
+        <p class="hs-empty">불러오는 중…</p>
+      </div>
+      <p class="adm-cap" id="hsCap"></p>
     </section>
 
     <!-- ================= 계정 관리 (마스터만) ================= -->
@@ -747,14 +864,20 @@
     if(psBtn) psBtn.hidden = !isMaster;
     var pptCard = $('#pptCard');
     if(pptCard) pptCard.hidden = !isMaster;
+    var jppCard = $('#jppCard');
+    if(jppCard) jppCard.hidden = !isMaster;
+    var jppBtn0 = $('#admJppBtn');
+    if(jppBtn0) jppBtn0.hidden = !isMaster;
     var tplBtn0 = $('#admTplBtn');
     if(tplBtn0) tplBtn0.hidden = !isMaster;
     var docCard = $('#docCard');
     if(docCard) docCard.hidden = !isMaster;
     var syBtn = $('#atabStudyBtn');
     if(syBtn) syBtn.hidden = !isMaster;
+    var histBtn = $('#atabHistoryBtn');
+    if(histBtn) histBtn.hidden = !isMaster;
     if(!isMaster && state.tab === 'pastor') setTab('jubo');
-    if(!isMaster && (state.tab === 'account' || state.tab === 'site' || state.tab === 'study')) setTab('jubo');
+    if(!isMaster && (state.tab === 'account' || state.tab === 'site' || state.tab === 'study' || state.tab === 'history')) setTab('jubo');
   }
   function openApp(){
     gate.hidden = true; app.hidden = false;
@@ -763,12 +886,13 @@
     renderYears(); renderList(); renderDetail();
     renderOffer();
     renderFin(); renderMonth();
-    loadTpl(); loadDocs();
+    loadTpl(); loadDocs(); loadJpp();
+    if(state.sess && state.sess.role === 'master') loadHistoryTab();
     window.scrollTo(0, 0);
   }
 
   /* ---------------- 탭 ---------------- */
-  var TAB_PANEL = { jubo: 'atabJubo', study: 'atabStudy', offer: 'atabOffer', fin: 'atabFin', month: 'atabMonth', worship: 'atabWorship', sermon: 'atabSermon', account: 'atabAccount', site: 'atabSite' , pastor: 'atabPastor' };
+  var TAB_PANEL = { jubo: 'atabJubo', study: 'atabStudy', offer: 'atabOffer', fin: 'atabFin', month: 'atabMonth', worship: 'atabWorship', sermon: 'atabSermon', history: 'atabHistory', account: 'atabAccount', site: 'atabSite' , pastor: 'atabPastor' };
   function setTab(n){
     if(!TAB_PANEL[n]) n = 'jubo';
     state.tab = n;
@@ -779,6 +903,7 @@
     if(n === 'month'){ renderMonth(); loadDocs(); }
     if(n === 'account') loadMembers();
     if(n === 'site') loadSiteTab();
+    if(n === 'history') loadHistoryTab();
     if(n === 'pastor'){ var pf = $('#pastorFrame'); if(pf && pf.getAttribute('src') === 'about:blank') pf.setAttribute('src', 'pastor.html'); }
     if(n === 'worship' || n === 'sermon') rsOpenTab();
   }
@@ -1684,13 +1809,13 @@
       fr.readAsDataURL(blob);
     });
   }
-  function uploadFile(slot, file, onProg){
+  function uploadFile(slot, file, onProg, extra){
     if(!isMasterSess()) return Promise.reject(new Error('파일 올리기는 마스터만 할 수 있습니다.'));
     if(!file) return Promise.reject(new Error('올릴 파일을 먼저 골라 주세요.'));
     if(file.size <= 0) return Promise.reject(new Error('빈 파일은 올릴 수 없습니다.'));
     if(file.size > FILE_MAX) return Promise.reject(new Error('파일이 너무 큽니다. 한 파일 60MB까지 올릴 수 있습니다. (' + fmtBytes(file.size) + ')'));
     var upId = '', chunk = 0, n = 0;
-    return api('fileNew', { token: state.sess.token, slot: slot, name: file.name, size: file.size }).then(function(r){
+    return api('fileNew', Object.assign({ token: state.sess.token, slot: slot, name: file.name, size: file.size }, extra || {})).then(function(r){
       if(!r || !r.ok) throw new Error((r && r.message) || '올리기를 시작하지 못했습니다.');
       upId = r.uploadId; chunk = r.chunkSize; n = r.chunkCount;
       var i = 0;
@@ -1707,6 +1832,7 @@
       }
       return next();
     }).then(function(){
+      if(onProg) onProg(n, n, 'finish');
       return api('fileFinish', { token: state.sess.token, uploadId: upId });
     }).then(function(f){
       if(!f || !f.ok) throw new Error((f && f.message) || '파일을 마무리하지 못했습니다.');
@@ -1824,6 +1950,98 @@
         }).catch(function(e){ err.textContent = (e && e.message) || '지우지 못했습니다.'; });
       });
     }
+  })();
+
+  /* ---------------- 주간 주보 PPT 올리기 — 서버 슬롯 juboppt (2027-01-02) ----------------
+     주일 날짜(YYYY-MM-DD)마다 .pptx 한 파일(fileNew → filePart × n → fileFinish).
+     올리기·지우기는 마스터만, 목록·내려받기는 공개. jubo.html 이 이 목록을 먼저 보고 없으면 정적 파일을 쓴다. */
+  var JPP_MAX = 60 * 1000 * 1000;
+  function nextSundayISO(){
+    var d = new Date(); d.setHours(12, 0, 0, 0);
+    d.setDate(d.getDate() + ((7 - d.getDay()) % 7));   /* 오늘이 주일이면 오늘, 아니면 다가오는 주일 */
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function jppWeekLabel(w){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(w || ''));
+    return m ? (m[1] + '. ' + Number(m[2]) + '. ' + Number(m[3]) + '. 주일') : String(w || '');
+  }
+  function jppSet(pct, msg){
+    var box = $('#jppProg'), bar = $('#jppBar'), pc = $('#jppPct'), st = $('#jppSt');
+    if(box){ box.hidden = false; box.setAttribute('aria-valuenow', String(pct)); }
+    if(bar) bar.style.width = pct + '%';
+    if(pc) pc.textContent = pct + '%';
+    if(st && msg != null) st.textContent = msg;
+  }
+  function jppReset(){
+    var box = $('#jppProg'); if(box) box.hidden = true;
+    var bar = $('#jppBar'); if(bar) bar.style.width = '0%';
+    var st = $('#jppSt'); if(st) st.textContent = '';
+  }
+  function jppRow(it, on){
+    return '<div class="jpp-row' + (on ? ' on' : '') + '">'
+      + '<div class="jpp-info"><b>' + esc(jppWeekLabel(it.week)) + '</b>'
+      + '<span class="jpp-name">' + esc(it.name) + '</span>'
+      + '<span class="jpp-meta">' + fmtBytes(it.size) + ' · ' + esc(fmtWhen(it.updatedAt)) + ' 올림 · ' + esc(it.by || '관리자') + '</span></div>'
+      + '<a class="adm-btn line sm" href="' + esc(it.url) + '&v=' + esc(it.updatedAt || 0) + '" download="' + esc('글로벌비전교회-예배주보-' + it.week + '.pptx') + '">내려받기 ↓</a>'
+      + '</div>';
+  }
+  function renderJpp(){
+    var box = $('#jppNow'); if(!box) return;
+    var arr = state.jpp || [];
+    var wEl = $('#jppWeek'), wk = wEl ? String(wEl.value || '') : '';
+    var hit = false;
+    arr.forEach(function(it){ if(it.week === wk) hit = true; });
+    var h = '';
+    if(!arr.length) h += '<p class="jlist-empty">아직 서버에 올린 주간 주보 PPT가 없습니다.</p>';
+    if(wk && !hit) h += '<p class="jpp-none"><b>' + esc(jppWeekLabel(wk)) + '</b> — 아직 서버에 올리지 않았습니다. 지금은 홈페이지가 사이트에 들어 있는 기본 파일을 씁니다.</p>';
+    arr.forEach(function(it){ h += jppRow(it, it.week === wk); });
+    h += '<p class="jpp-fine">서버에 올린 적이 없는 주일은 홈페이지가 사이트에 들어 있는 기본 파일(assets/jubo/ppt/jubo-YYYY-MM-DD.pptx)을 그대로 씁니다.</p>';
+    box.innerHTML = h;
+  }
+  function loadJpp(){
+    return api('fileInfo', { slot: 'juboppt' }).then(function(r){
+      if(!r || !r.ok) return;
+      state.jpp = r.items || [];
+      renderJpp();
+    }).catch(function(){});
+  }
+  (function bindJppCard(){
+    var card = $('#jppCard'); if(!card) return;
+    var wEl = $('#jppWeek'), fEl = $('#jppFile'), up = $('#jppUp');
+    if(wEl){
+      if(!wEl.value) wEl.value = nextSundayISO();
+      wEl.addEventListener('change', renderJpp);
+    }
+    var jppBtn = $('#admJppBtn');
+    if(jppBtn) jppBtn.addEventListener('click', function(){ if(!card.hidden) card.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    if(!up) return;
+    up.addEventListener('click', function(){
+      var err = $('#jppErr'), okEl = $('#jppOk'); err.textContent = ''; okEl.textContent = '';
+      if(!isMasterSess()){ err.textContent = '주간 주보 PPT 올리기는 마스터(목사님)만 할 수 있습니다.'; return; }
+      var wk = String(wEl && wEl.value || '');
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(wk)){ err.textContent = '주일 날짜를 골라 주세요.'; return; }
+      var f = fEl && fEl.files && fEl.files[0];
+      if(!f){ err.textContent = '올릴 주보 PPT 파일(.pptx)을 골라 주세요.'; return; }
+      if(pickExt(f.name) !== 'pptx'){ err.textContent = '주간 주보 PPT는 .pptx 파일만 올릴 수 있습니다.'; return; }
+      if(f.size > JPP_MAX){ err.textContent = '파일이 너무 큽니다. 한 파일 60MB까지 올릴 수 있습니다. (' + fmtBytes(f.size) + ')'; return; }
+      var dup = (state.jpp || []).filter(function(x){ return x.week === wk; })[0];
+      if(dup && !window.confirm(jppWeekLabel(wk) + ' 주보 PPT를 바꿔 올릴까요?\n\n지금 등록된 파일: ' + dup.name + ' (' + fmtBytes(dup.size) + ')\n새로 올릴 파일: ' + f.name + ' (' + fmtBytes(f.size) + ')\n\n올리면 「교회 주보」의 내려받기 링크가 바로 새 파일을 줍니다.')) return;
+      up.disabled = true;
+      jppSet(0, '올리는 준비 중…');
+      uploadFile('juboppt', f, function(i, n, phase){
+        if(phase === 'finish'){ jppSet(97, '서버에 저장하는 중… 큰 파일은 잠시 걸립니다.'); return; }
+        var pct = Math.round(i / n * 95);
+        jppSet(pct, '올리는 중… ' + i + '/' + n + '조각 (' + pct + '%)');
+      }, { week: wk }).then(function(){
+        jppSet(100, '');
+        fEl.value = '';
+        okEl.textContent = jppWeekLabel(wk) + ' 주보 PPT를 올렸습니다. 「교회 주보」의 「주보 PPT 내려받기」가 이제 이 파일을 줍니다.';
+        return loadJpp();
+      }).catch(function(e){
+        jppReset();
+        err.textContent = (e && e.message) || '주보 PPT를 올리지 못했습니다.';
+      }).then(function(){ up.disabled = false; });
+    });
   })();
 
   /* =====================================================================
@@ -2648,6 +2866,303 @@
   if(legacyUpBtn) legacyUpBtn.addEventListener('click', uploadLegacy);
   var legacyHideBtn = $('#legacyHide');
   if(legacyHideBtn) legacyHideBtn.addEventListener('click', function(){ $('#legacyBar').hidden = true; });
+
+  /* ================= 교회 연혁 — 항목별 사진 · 글 고치기 (마스터 전용 · 2027-01-02) =================
+     목록·항목 키: admin-data/history-items.js (tools/build_history_pages.py 가 about.html 에서 만든다)
+     사진: historyPhotos · historyPhotoSave · historyPhotoDelete (kv data:historyPhotos · chunks history:photo:<키>)
+     글:   historyEdits · historyEditSave · historyEditDelete (kv data:historyEdits)
+     일반 연혁 페이지(history-YYYY.html)의 assets/history.js 와 같은 서버 자료를 쓴다. */
+  var HIST = { loaded: false, loadP: null, years: [], items: {}, year: '', open: '', photos: {}, edits: {} };
+  function hsVal(it){
+    var e = HIST.edits[it.key];
+    if(e) return { date: e.date || '', cat: e.cat || '', title: e.title || '', desc: e.desc || '', edited: true };
+    return { date: it.date || '', cat: it.cat || '', title: it.title || '', desc: it.desc || '', edited: false };
+  }
+  function hsPhotoSrc(ph){
+    if(!ph || !ph.url) return '';
+    return ph.url + (ph.url.indexOf('?') >= 0 ? '&' : '?') + 'v=' + (ph.updatedAt || 0);
+  }
+  function histApiGet(action){
+    return fetch(API + '?action=' + action + '&_=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.json(); });
+  }
+  function hsStatus(msg, kind){
+    var el = $('#hsStatus'); if(!el) return;
+    el.textContent = msg || '';
+    el.className = 'hs-status' + (kind ? ' ' + kind : '');
+  }
+  function loadHistoryTab(force){
+    if(HIST.loaded && !force){ renderHs(); return Promise.resolve(); }
+    if(HIST.loadP) return HIST.loadP;
+    hsStatus('연혁 자료를 불러오는 중…');
+    HIST.loadP = new Promise(function(res){
+      if(window.HISTORY_ITEMS){ res(); return; }
+      loadScript('admin-data/history-items.js').then(res).catch(res);
+    }).then(function(){
+      var hi = window.HISTORY_ITEMS || { years: [], items: {} };
+      HIST.years = hi.years || [];
+      HIST.items = hi.items || {};
+      return Promise.all([histApiGet('historyPhotos').catch(function(){ return null; }), histApiGet('historyEdits').catch(function(){ return null; })]);
+    }).then(function(res){
+      var hp = res[0], he = res[1];
+      HIST.photos = (hp && hp.ok && hp.items) ? hp.items : {};
+      HIST.edits = (he && he.ok && he.items) ? he.items : {};
+      HIST.loaded = true;
+      HIST.loadP = null;
+      if(!HIST.year || HIST.years.indexOf(HIST.year) < 0){
+        var ys = HIST.years.slice().reverse(), def = '';
+        for(var i = 0; i < ys.length; i++){ if((HIST.items[ys[i]] || []).length){ def = ys[i]; break; } }
+        HIST.year = def || ys[0] || '';
+      }
+      hsStatus('');
+      renderHs();
+    }).catch(function(e){
+      HIST.loadP = null;
+      hsStatus('연혁 자료를 불러오지 못했습니다 — ' + ((e && e.message) || '서버에 연결하지 못했습니다.'), 'err');
+    });
+    return HIST.loadP;
+  }
+  function renderHsYears(){
+    var box = $('#hsYears'); if(!box) return;
+    var ys = HIST.years.slice().reverse(), h = '';
+    ys.forEach(function(y){
+      var arr = HIST.items[y] || [];
+      var ph = arr.filter(function(it){ return !!HIST.photos[it.key]; }).length;
+      h += '<button type="button" class="uupg-chip' + (HIST.year === y ? ' on' : '') + '" data-hy="' + y + '" role="tab" aria-selected="' + (HIST.year === y ? 'true' : 'false') + '">' + y + '년 <small>(' + arr.length + (arr.length ? ' · 사진 ' + ph : '') + ')</small></button>';
+    });
+    box.innerHTML = h;
+  }
+  function hsEditorHtml(it, v, ph){
+    var key = esc(it.key);
+    var src = hsPhotoSrc(ph);
+    return '<div class="hs-edit" data-hsedit="' + key + '">' +
+      '<div class="hs-photo">' +
+        (src ? '<img class="hs-pv" src="' + esc(src) + '" alt="' + esc(v.title) + ' 사진">' : '<div class="hs-pv-empty">아직 이 항목에는 사진이 없습니다</div>') +
+        '<div class="hs-pacts">' +
+          '<label class="adm-btn line sm hs-filelbl">' + (ph ? '사진 바꾸기' : '＋ 사진 올리기') + '<input type="file" accept="image/jpeg,image/png,image/webp,image/*" data-hsfile="' + key + '" hidden></label>' +
+          (ph ? '<button type="button" class="adm-btn line sm" data-hsdel="' + key + '">사진 지우기</button>' : '') +
+        '</div>' +
+        (ph ? '<label class="hs-cap">사진 설명<input type="text" id="hsCapIn" maxlength="160" value="' + esc(ph.cap || '') + '" placeholder="사진 아래에 작게 붙는 설명 (160자까지)"></label>' +
+              '<div class="hs-pacts"><button type="button" class="adm-btn line sm" data-hscap="' + key + '">설명 저장</button></div>' : '') +
+        '<div class="hs-prog" id="hsProg" hidden><div class="hs-pbar"><i id="hsBar"></i></div><span class="hs-pct" id="hsPct">0%</span></div>' +
+        '<p class="hs-pmsg" id="hsPmsg" role="status" aria-live="polite"></p>' +
+      '</div>' +
+      '<div class="hs-fields">' +
+        '<div class="hs-row2">' +
+          '<label>날짜<input type="text" id="hsDate" maxlength="40" value="' + esc(v.date) + '"></label>' +
+          '<label>분류<input type="text" id="hsCat" maxlength="24" value="' + esc(v.cat) + '"></label>' +
+        '</div>' +
+        '<label>제목<input type="text" id="hsTitle" maxlength="200" value="' + esc(v.title) + '"></label>' +
+        '<label>내용 <span>(제목 아래 작게 붙는 설명 · 비워도 됩니다)</span><textarea id="hsDesc" rows="2" maxlength="600">' + esc(v.desc) + '</textarea></label>' +
+        '<div class="hs-fbtns">' +
+          '<button type="button" class="adm-btn" data-hssave="' + key + '">글 저장</button>' +
+          (v.edited ? '<button type="button" class="adm-btn line" data-hsreset="' + key + '">원래 글로 되돌리기</button>' : '') +
+          '<span class="hs-note">저장하면 연혁 페이지에 바로 보입니다.</span>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+  function hsCardHtml(it){
+    var v = hsVal(it), ph = HIST.photos[it.key];
+    var open = HIST.open === it.key;
+    var src = hsPhotoSrc(ph);
+    return '<article class="hs-item' + (open ? ' on' : '') + '" data-hkey="' + esc(it.key) + '">' +
+      '<button type="button" class="hs-head" data-hsopen="' + esc(it.key) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+        '<span class="hs-thumb">' + (src ? '<img src="' + esc(src) + '" alt="">' : '<span class="hs-noph">사진 없음</span>') + '</span>' +
+        '<span class="hs-info">' +
+          '<span class="hs-date">' + esc(v.date) + (v.cat ? '<em>' + esc(v.cat) + '</em>' : '') + (v.edited ? '<i class="hs-edited">고침</i>' : '') + '</span>' +
+          '<b>' + esc(v.title) + '</b>' +
+          (v.desc ? '<span class="hs-desc">' + esc(v.desc) + '</span>' : '') +
+        '</span>' +
+        '<span class="hs-caret" aria-hidden="true">' + (open ? '접기' : '사진 · 글 고치기') + '</span>' +
+      '</button>' +
+      (open ? hsEditorHtml(it, v, ph) : '') +
+    '</article>';
+  }
+  function renderHs(){
+    renderHsYears();
+    var box = $('#hsList'); if(!box) return;
+    if(!HIST.years.length){ box.innerHTML = '<p class="hs-empty">연혁 목록을 불러오지 못했습니다.</p>'; return; }
+    var arr = HIST.items[HIST.year] || [];
+    if(!arr.length){ box.innerHTML = '<p class="hs-empty">' + esc(HIST.year) + '년에는 아직 연혁 항목이 없습니다.</p>'; $('#hsCap').textContent = ''; return; }
+    box.innerHTML = arr.map(hsCardHtml).join('');
+    $('#hsCap').textContent = HIST.year + '년 연혁 ' + arr.length + '건 · 사진 있는 항목 ' + arr.filter(function(it){ return !!HIST.photos[it.key]; }).length + '건';
+  }
+  function hsSetPmsg(msg, kind){
+    var el = $('#hsPmsg'); if(!el) return;
+    el.textContent = msg || ''; el.className = 'hs-pmsg' + (kind ? ' ' + kind : '');
+  }
+  function hsSetProg(on, pct){
+    var box = $('#hsProg'), bar = $('#hsBar'), pctEl = $('#hsPct');
+    if(!box) return;
+    box.hidden = !on;
+    if(bar) bar.style.width = (on ? Math.max(0, Math.min(100, pct || 0)) : 0) + '%';
+    if(pctEl && on) pctEl.textContent = Math.round(pct || 0) + '%';
+  }
+  function hsFindItem(key){
+    var ys = Object.keys(HIST.items);
+    for(var i = 0; i < ys.length; i++){
+      var arr = HIST.items[ys[i]] || [];
+      for(var j = 0; j < arr.length; j++){ if(arr[j].key === key) return arr[j]; }
+    }
+    return null;
+  }
+  function hsPrepImage(file){
+    return new Promise(function(resolve, reject){
+      if(!file){ reject(new Error('올릴 사진을 고르지 않았습니다.')); return; }
+      if(!/^image\//.test(file.type || '')){ reject(new Error('사진 파일(JPG · PNG · WEBP)만 올릴 수 있습니다.')); return; }
+      if(file.size > 30 * 1000 * 1000){ reject(new Error('사진이 너무 큽니다. 30MB 이하 사진을 골라 주세요.')); return; }
+      var objUrl = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function(){
+        try{
+          var w = img.naturalWidth, h = img.naturalHeight;
+          var needShrink = (Math.max(w, h) > 1600) || file.size > 1.8 * 1000 * 1000 || !/^image\/(jpeg|png|webp)$/.test(file.type || '');
+          if(!needShrink && file.size <= 8 * 1000 * 1000){
+            var fr = new FileReader();
+            fr.onload = function(){
+              URL.revokeObjectURL(objUrl);
+              var s = String(fr.result || '');
+              resolve({ b64: s.slice(s.indexOf(',') + 1), bytes: file.size });
+            };
+            fr.onerror = function(){ URL.revokeObjectURL(objUrl); reject(new Error('사진을 읽지 못했습니다.')); };
+            fr.readAsDataURL(file);
+            return;
+          }
+          var scale = Math.min(1, 1600 / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+          var c = document.createElement('canvas'); c.width = cw; c.height = ch;
+          var ctx = c.getContext('2d');
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cw, ch);
+          ctx.drawImage(img, 0, 0, cw, ch);
+          URL.revokeObjectURL(objUrl);
+          var dataUrl = c.toDataURL('image/jpeg', 0.86);
+          var b64 = dataUrl.slice(dataUrl.indexOf(',') + 1);
+          var bytes = Math.round(b64.length * 3 / 4);
+          if(bytes > 8 * 1000 * 1000){ reject(new Error('줄여도 사진이 8MB를 넘습니다. 더 작은 사진을 골라 주세요.')); return; }
+          resolve({ b64: b64, bytes: bytes });
+        }catch(e){ URL.revokeObjectURL(objUrl); reject(new Error('사진을 준비하지 못했습니다.')); }
+      };
+      img.onerror = function(){ URL.revokeObjectURL(objUrl); reject(new Error('사진 파일을 열지 못했습니다. 다른 사진을 골라 주세요.')); };
+      img.src = objUrl;
+    });
+  }
+  function hsXhrSave(payload, onProg){
+    return new Promise(function(resolve, reject){
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', API, true);
+      xhr.setRequestHeader('Content-Type', 'application/json');
+      xhr.upload.onprogress = function(ev){ if(ev.lengthComputable && onProg) onProg(Math.round(ev.loaded / ev.total * 100)); };
+      xhr.onload = function(){
+        var r = null;
+        try{ r = JSON.parse(xhr.responseText); }catch(e){}
+        if(!r){ reject(new Error('서버 응답을 읽지 못했습니다.')); return; }
+        if(!r.ok){ reject(new Error(r.message || '저장하지 못했습니다.')); return; }
+        resolve(r);
+      };
+      xhr.onerror = function(){ reject(new Error('서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.')); };
+      xhr.send(JSON.stringify(payload));
+    });
+  }
+  function hsUpload(key, file){
+    if(!isMasterSess()){ hsStatus('마스터만 사진을 올릴 수 있습니다.', 'err'); return; }
+    hsSetPmsg('사진을 준비하는 중…'); hsSetProg(true, 4);
+    hsPrepImage(file).then(function(prep){
+      var capEl = $('#hsCapIn');
+      hsSetPmsg('올리는 중…');
+      return hsXhrSave({ action: 'historyPhotoSave', token: state.sess.token, key: key, cap: capEl ? String(capEl.value || '').trim() : '', data: prep.b64 }, function(pct){
+        var v = 10 + Math.round(pct * 0.9);
+        hsSetProg(true, v); hsSetPmsg('올리는 중… ' + v + '%');
+      }).then(function(r){
+        HIST.photos[key] = r.item;
+        HIST.open = key;
+        hsSetProg(false);
+        renderHs();
+        hsStatus('사진을 올렸습니다 — 연혁 페이지 이 항목 자리에 바로 보입니다.', 'ok');
+      });
+    }).catch(function(e){
+      hsSetProg(false);
+      hsSetPmsg((e && e.message) || '사진을 올리지 못했습니다.', 'err');
+    });
+  }
+  function hsSaveEdit(key){
+    var date = ($('#hsDate') && $('#hsDate').value || '').trim();
+    var cat = ($('#hsCat') && $('#hsCat').value || '').trim();
+    var title = ($('#hsTitle') && $('#hsTitle').value || '').trim();
+    var desc = ($('#hsDesc') && $('#hsDesc').value || '').trim();
+    if(!title){ hsStatus('제목을 비울 수 없습니다.', 'err'); var tf = $('#hsTitle'); if(tf) tf.focus(); return; }
+    hsStatus('저장하는 중…');
+    api('historyEditSave', { token: state.sess.token, key: key, date: date, cat: cat, title: title, desc: desc }).then(function(r){
+      if(!r || !r.ok) throw new Error((r && r.message) || '저장하지 못했습니다.');
+      HIST.edits[key] = r.item;
+      HIST.open = key;
+      renderHs();
+      hsStatus('저장했습니다 — 연혁 페이지에 바로 반영됩니다.', 'ok');
+    }).catch(function(e){ hsStatus((e && e.message) || '저장하지 못했습니다.', 'err'); });
+  }
+  function hsResetEdit(key){
+    if(!window.confirm('이 항목의 고친 글을 되돌려 원래 글로 만들까요?')) return;
+    hsStatus('되돌리는 중…');
+    api('historyEditDelete', { token: state.sess.token, key: key }).then(function(r){
+      if(!r || !r.ok) throw new Error((r && r.message) || '되돌리지 못했습니다.');
+      delete HIST.edits[key];
+      HIST.open = key;
+      renderHs();
+      hsStatus('원래 글로 되돌렸습니다.', 'ok');
+    }).catch(function(e){ hsStatus((e && e.message) || '되돌리지 못했습니다.', 'err'); });
+  }
+  function hsSaveCap(key){
+    var capEl = $('#hsCapIn');
+    var cap = capEl ? String(capEl.value || '').trim() : '';
+    hsSetPmsg('설명을 저장하는 중…');
+    api('historyPhotoSave', { token: state.sess.token, key: key, cap: cap }).then(function(r){
+      if(!r || !r.ok) throw new Error((r && r.message) || '설명을 저장하지 못했습니다.');
+      HIST.photos[key] = r.item;
+      HIST.open = key;
+      renderHs();
+      hsStatus('사진 설명을 저장했습니다.', 'ok');
+    }).catch(function(e){ hsSetPmsg((e && e.message) || '설명을 저장하지 못했습니다.', 'err'); });
+  }
+  function hsDeletePhoto(key){
+    if(!window.confirm('이 항목의 사진을 지울까요?\n지우면 연혁 페이지에서 이 사진이 사라집니다.')) return;
+    hsStatus('사진을 지우는 중…');
+    api('historyPhotoDelete', { token: state.sess.token, key: key }).then(function(r){
+      if(!r || !r.ok) throw new Error((r && r.message) || '사진을 지우지 못했습니다.');
+      delete HIST.photos[key];
+      HIST.open = key;
+      renderHs();
+      hsStatus('사진을 지웠습니다.', 'ok');
+    }).catch(function(e){ hsStatus((e && e.message) || '사진을 지우지 못했습니다.', 'err'); });
+  }
+  (function bindHistoryTab(){
+    var list = $('#hsList');
+    if(!list) return;
+    var years = $('#hsYears');
+    if(years) years.addEventListener('click', function(ev){
+      var b = ev.target && ev.target.closest ? ev.target.closest('[data-hy]') : null; if(!b) return;
+      HIST.year = b.getAttribute('data-hy'); HIST.open = '';
+      hsStatus('');
+      renderHs();
+    });
+    var reload = $('#hsReload');
+    if(reload) reload.addEventListener('click', function(){ loadHistoryTab(true); });
+    list.addEventListener('click', function(ev){
+      var t = ev.target;
+      if(!t || !t.closest) return;
+      var op = t.closest('[data-hsopen]');
+      if(op){ var k = op.getAttribute('data-hsopen'); HIST.open = (HIST.open === k) ? '' : k; hsStatus(''); renderHs(); return; }
+      var sv = t.closest('[data-hssave]'); if(sv){ hsSaveEdit(sv.getAttribute('data-hssave')); return; }
+      var rs = t.closest('[data-hsreset]'); if(rs){ hsResetEdit(rs.getAttribute('data-hsreset')); return; }
+      var dl = t.closest('[data-hsdel]'); if(dl){ hsDeletePhoto(dl.getAttribute('data-hsdel')); return; }
+      var cp = t.closest('[data-hscap]'); if(cp){ hsSaveCap(cp.getAttribute('data-hscap')); return; }
+    });
+    list.addEventListener('change', function(ev){
+      var t = ev.target;
+      if(t && t.getAttribute && t.getAttribute('data-hsfile')){
+        var f = t.files && t.files[0];
+        if(f) hsUpload(t.getAttribute('data-hsfile'), f);
+      }
+    });
+  })();
 
   /* 첫 화면: 키 입력칸에 포커스 · 이 창에서 앞서 들어왔던 로그인이 살아 있으면 바로 연다 */
   window.addEventListener('load', function(){
