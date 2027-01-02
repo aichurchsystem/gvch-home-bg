@@ -550,18 +550,24 @@ h1,h2,h3,h4,p,blockquote,dl,dd,figure{margin:0;}
 .phero-ppt{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding:11px 20px;border-radius:999px;background:#ffb13b;color:#17384d;font-weight:800;font-size:15.5px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.18);}
 .phero-ppt:hover{background:#ffc15e;}
 
-/* ---------- UUPG 이번 주 중보: 종족 사진 + 분포 지도 나란히 (2027-01-02) ---------- */
-.uupg-pics{display:flex;gap:14px;align-items:flex-start;justify-content:center;max-width:920px;margin:0 auto 22px;}
-.uupg-hero .uupg-pics img{width:auto;height:auto;margin:0;border-radius:16px;border:1px solid #dce4e6;box-shadow:0 14px 36px rgba(20,50,70,.12);display:block;background:#fff;}
-.uupg-hero .uupg-pics .uupg-pic{width:190px;max-width:34%;flex:0 0 auto;}
-.uupg-hero .uupg-pics .uupg-map{flex:1 1 auto;min-width:0;max-width:100%;}
+/* ---------- UUPG 이번 주 중보: 종족 사진 + 분포 지도(높이 맞춤·위치 표시) (2027-01-02) ---------- */
+.uupg-pics{display:flex;gap:12px;align-items:stretch;justify-content:center;max-width:920px;margin:0 auto 22px;}
+.uupg-hero .uupg-pics img{margin:0;height:100%;max-width:100%;border-radius:16px;border:1px solid #dce4e6;box-shadow:0 14px 36px rgba(20,50,70,.12);display:block;background:#fff;}
+.uupg-hero .uupg-pics .uupg-pic{flex:0 0 34%;width:34%;min-width:0;align-self:stretch;min-height:120px;background-size:cover;background-position:center 18%;background-repeat:no-repeat;}
+.uupg-pics .uupg-mapwrap{position:relative;flex:1 1 auto;min-width:0;line-height:0;}
+.uupg-hero .uupg-pics .uupg-map{width:100%;height:auto;}
+.uupg-mark{position:absolute;left:58.8%;top:55.8%;width:0;height:0;z-index:2;}
+.uupg-mark i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:rgba(224,32,32,.25);border:3px solid #e02020;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 2px 6px rgba(0,0,0,.35);animation:uupgPing 1.8s ease-out infinite;}
+.uupg-mark em{position:absolute;left:0;top:14px;transform:translateX(-50%);font-style:normal;font-size:12.5px;line-height:1;font-weight:800;color:#fff;background:#e02020;padding:5px 8px;border-radius:6px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.28);letter-spacing:-.2px;}
+@keyframes uupgPing{0%{box-shadow:0 0 0 0 rgba(224,32,32,.55),0 0 0 3px rgba(255,255,255,.85);}100%{box-shadow:0 0 0 12px rgba(224,32,32,0),0 0 0 3px rgba(255,255,255,.85);}}
 @media (max-width:760px){
-  .uupg-pics{gap:10px;margin-bottom:18px;align-items:center;}
-  .uupg-hero .uupg-pics .uupg-pic{width:34%;}
+  .uupg-pics{gap:8px;margin-bottom:18px;}
+  .uupg-mark i{left:-7px;top:-7px;width:14px;height:14px;border-width:2.5px;}
+  .uupg-mark em{font-size:10.5px;top:11px;padding:4px 6px;}
 }
 
 /* ---------- 맨 위로(원위치) 떠 있는 단추 (2027-01-02) ---------- */
-.gotop{position:fixed;right:16px;bottom:18px;z-index:80;display:none;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;border:0;border-radius:999px;background:var(--green);color:#fff;font-family:inherit;font-weight:800;font-size:14.5px;letter-spacing:-.2px;box-shadow:0 10px 24px rgba(10,90,60,.35);cursor:pointer;}
+.gotop{position:fixed;right:16px;bottom:18px;z-index:80;display:none;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;border:0;background:var(--green);color:#fff;font-family:inherit;font-weight:800;font-size:14.5px;letter-spacing:-.2px;box-shadow:0 10px 24px rgba(10,90,60,.35);cursor:pointer;}
 .gotop.on{display:inline-flex;}
 .gotop:active{transform:translateY(1px);}
 .gotop-inline{display:flex;justify-content:center;margin:18px 0 0;}
