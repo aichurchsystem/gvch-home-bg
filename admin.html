@@ -196,38 +196,40 @@
     <section class="adm-panel" id="atabStudy" role="tabpanel" aria-labelledby="atabStudyBtn">
       <div class="ac-head">
         <div>
-          <p class="adm-kicker2">성경공부 · 하이델베르크 요리문답 주간 문답</p>
-          <h2 class="of-title">성경공부 문답</h2>
-          <p class="of-lead">교회 홈페이지 「성경공부」 게시판에 올릴 <b>한 주 한 문항</b>을 씁니다. 주일 날짜·문항 번호·질문·답·해설·나눔 질문을 넣고 저장하면 <b>gvchurch.kr/study.html</b>에 바로 올라갑니다. 이 탭은 목사님(마스터)께만 보입니다.</p>
+          <p class="adm-kicker2">성경공부 · 하이델베르크 · 웨스트민스터 · 벨기에 신앙고백서</p>
+          <h2 class="of-title">성경공부 주차 문답</h2>
+          <p class="of-lead">교회 홈페이지 「성경공부」 게시판(하이델베르크 52주 · 웨스트민스터 107주 · 벨기에 52주)에 올릴 <b>한 주차</b>를 씁니다. 문서·주차 번호·주일 날짜·제목과 그 주의 문항(질문·답·해설·나눔 질문)을 넣고 저장하면 <b>gvchurch.kr/study.html</b>에 바로 올라갑니다. 이 탭은 목사님(마스터)께만 보입니다.</p>
         </div>
       </div>
       <div class="jb-toolbar">
-        <div class="uupg-chips" id="syYears" role="tablist" aria-label="연도 선택"></div>
-        <button type="button" class="adm-btn" id="syNew">+ 새 문답 쓰기</button>
+        <div class="uupg-chips" id="syDocs" role="tablist" aria-label="문서 선택"></div>
+        <button type="button" class="adm-btn" id="syNew">+ 새 주차 쓰기</button>
       </div>
+      <div class="uupg-chips" id="syYears" role="tablist" aria-label="연도 선택" style="margin-top:6px"></div>
       <div class="jb-pager" id="syPager" aria-live="polite"></div>
       <div class="bd-table" id="syList" aria-label="성경공부 문답 목록"></div>
       <article class="jb-detail bd-detail" id="syDetail" aria-live="polite"></article>
 
-      <!-- 문답 쓰기 · 고치기 -->
-      <section class="nw-card" id="syCard" hidden aria-label="성경공부 문답 쓰기">
-        <div class="nw-head"><h3 id="syCardTitle">새 문답 쓰기</h3><span>한 주일에 한 문항입니다. 같은 주일 날짜로 다시 저장하면 그 회차를 고쳐 씁니다.</span></div>
+      <!-- 주차 쓰기 · 고치기 -->
+      <section class="nw-card" id="syCard" hidden aria-label="성경공부 주차 쓰기">
+        <div class="nw-head"><h3 id="syCardTitle">새 주차 쓰기</h3><span>한 주차(주일 날짜)가 한 건입니다. 같은 문서·같은 주일로 다시 저장하면 그 주차를 고쳐 씁니다.</span></div>
         <div class="nw-grid">
-          <label>주일 날짜 <span>(회차 키)</span><input type="date" id="syWeek"></label>
-          <label>주차 <span>(예: 제1주)</span><input id="syWeekNo" placeholder="제1주"></label>
-          <label>문항 번호 <span>(1~129)</span><input type="number" id="syNo" min="1" max="129" placeholder="1"></label>
+          <label>문서 <select id="syDocSel"><option value="h">하이델베르크 요리문답</option><option value="w">웨스트민스터 요리문답</option><option value="b">벨기에 신앙고백서</option></select></label>
+          <label>주차 번호 <span>(제N주 — 숫자만)</span><input type="number" id="syWeekNo" min="1" placeholder="1"></label>
+          <label>주일 날짜 <span>(주차 키)</span><input type="date" id="syWeek"></label>
+          <label>종류 <select id="syKind"><option value="week">문답 주차 (questions)</option><option value="guide">안내·복습 주차 (해설·나눔 질문만)</option></select></label>
         </div>
-        <label class="nw-full">질문 <span>(문항 번호 빼고 — 예: 살아서나 죽어서나 당신의 유일한 위로는 무엇입니까?)</span><textarea id="syQ" rows="2"></textarea></label>
-        <label class="nw-full">답 <span>(주보에 실린 그대로)</span><textarea id="syA" rows="5"></textarea></label>
-        <label class="nw-full">성구 증거 <span>(한 줄에 하나 — 없으면 비워 둡니다)</span><textarea id="syRefs" rows="3"></textarea></label>
-        <label class="nw-full">해설 <span>(비워 두면 게시판에 「해설 준비 중」으로 보입니다 · 빈 줄로 문단을 나눕니다)</span><textarea id="syExplain" rows="7"></textarea></label>
-        <label class="nw-full">나눔 질문 <span>(한 줄에 하나 — 비워 두면 「나눔 질문 준비 중」으로 보입니다)</span><textarea id="syShare" rows="4"></textarea></label>
+        <label class="nw-full">주차 제목 <span>(예: 유일한 위로 — 문답의 문)</span><input id="syTitle"></label>
+        <label class="nw-full">주차 소개 <span>(목록 카드에 보이는 1~2문장)</span><textarea id="syIntro" rows="2"></textarea></label>
+        <label class="nw-full">문항 JSON <span>(questions 배열 — [{no, q, a, refs[], short, explain, share[], video?, title?}])</span><textarea id="syQs" rows="12" spellcheck="false"></textarea></label>
+        <label class="nw-full">안내·복습 주차 해설 <span>(kind=guide일 때만)</span><textarea id="syExplain" rows="5"></textarea></label>
+        <label class="nw-full">안내·복습 주차 나눔 질문 <span>(한 줄에 하나)</span><textarea id="syShare" rows="3"></textarea></label>
         <div class="nw-actions">
           <button type="button" class="adm-btn" id="sySave">저장해서 게시하기</button>
           <button type="button" class="adm-btn line" id="syCancel">닫기</button>
         </div>
         <p class="adm-err" id="syErr" role="alert"></p>
-        <p class="adm-fine nw-fine">게시판의 기본 문답(2027-01-03 제1문 등)은 정적 파일 <b>study-data.js</b>에 있습니다. 여기서 저장한 문답은 서버(Netlify Blobs <b>data:study</b>)에 쌓여 정적 문답 위에 덧입혀집니다.</p>
+        <p class="adm-fine nw-fine">기본 데이터(하이델베르크 52주 · 웨스트민스터 107주 · 벨기에 52주)는 정적 파일 <b>study-data.js</b>에 있습니다. 여기서 저장한 주차는 서버(Netlify Blobs <b>data:study</b>, 항목마다 <b>doc</b>·<b>week</b>)에 쌓여 정적 데이터 위에 덧입혀집니다.</p>
       </section>
       <p class="ac-ok" id="syOk" role="status"></p>
       <p class="adm-cap" id="syCap"></p>
@@ -517,7 +519,7 @@
   var loaded = false;
   var state = { issues: [], imgs: {}, days: [], year: 'all', jbPage: 0, ofYear: 'all', ofPage: 0, finYear: 'all', finPage: 0, monthYear: 'all', monthPage: 0, q: '', week: '', ofDate: '', ofQ: '', finQ: '', monthQ: '', finSel: '', monthSel: '', tab: 'jubo', editing: false, sess: null,
     serverJubo: [], serverFin: [], serverMonth: [], editSrc: null, finEdit: '', monthEdit: '',
-    syItems: [], syServer: [], syLoaded: false, syYear: 'all', syPage: 0, sySel: '', syq: '' };
+    syItems: [], syServer: [], syLoaded: false, syDoc: 'all', syYear: 'all', syPage: 0, sySel: '', syq: '' };
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function md(s){ return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
@@ -2282,37 +2284,51 @@
        · 읽기(studyData)는 누구나, 쓰기·지우기는 마스터 토큰만
        · study.html 은 정적 study-data.js 위에 서버 studyData 를 덧입힌다
      ===================================================================== */
-  var SY_PER = 4;
+  var SY_PER = 5;
+  var SY_DOCS = { h: ['하이델베르크 요리문답', '하이델베르크'], w: ['웨스트민스터 요리문답', '웨스트민스터'], b: ['벨기에 신앙고백서', '벨기에'] };
+  var SY_ORDER = ['h', 'w', 'b'];
+  function syKey(it){ return (it.doc || 'h') + '|' + it.week; }
+  function syDocName(d){ return (SY_DOCS[d] || [d])[1] || d; }
   function syItemsSorted(arr){
     return arr.slice().sort(function(x, y){
-      if(String(x.week) !== String(y.week)) return String(x.week) < String(y.week) ? 1 : -1;
-      return (Number(x.no) || 0) - (Number(y.no) || 0);
+      var dx = SY_ORDER.indexOf(x.doc || 'h'), dy = SY_ORDER.indexOf(y.doc || 'h');
+      if(dx !== dy) return dx - dy;
+      return String(x.week) < String(y.week) ? -1 : 1;
     });
   }
-  function syFind(w){ for(var i = 0; i < state.syItems.length; i++){ if(state.syItems[i].week === w) return state.syItems[i]; } return null; }
+  function syFind(k){ for(var i = 0; i < state.syItems.length; i++){ if(syKey(state.syItems[i]) === k) return state.syItems[i]; } return null; }
   function syFilteredItems(){
     var q = (state.syq || '').trim().toLowerCase();
     return state.syItems.filter(function(it){
+      if(state.syDoc && state.syDoc !== 'all' && (it.doc || 'h') !== state.syDoc) return false;
       if(state.syYear !== 'all' && String(it.week || '').slice(0, 4) !== state.syYear) return false;
       if(!q) return true;
-      return [it.week, it.weekNo, '제' + it.no + '문', it.q, it.a, it.explain].join(' ').toLowerCase().indexOf(q) >= 0;
+      var txt = [it.week, it.title, it.intro, it.explain].join(' ') + ' ' + (it.questions || []).map(function(x){ return [x.no, x.q, x.a, x.title, x.explain].join(' '); }).join(' ');
+      return txt.toLowerCase().indexOf(q) >= 0;
     });
   }
   function syBaseline(){
-    var B = (window.STUDY && window.STUDY.items) ? window.STUDY.items : [];
-    return B.map(function(x){ var o = {}; for(var k in x) o[k] = x[k]; o._base = true; return o; });
+    var out = [], D = (window.STUDY && window.STUDY.docs) ? window.STUDY.docs : {};
+    SY_ORDER.forEach(function(id){
+      var doc = D[id]; if(!doc || !doc.weeks) return;
+      doc.weeks.forEach(function(w){
+        var o = {}; for(var k in w) o[k] = w[k];
+        o.doc = id; o._base = true; out.push(o);
+      });
+    });
+    return syItemsSorted(out);
   }
-  /* 기본 문답(정적 study-data.js) 위에 서버 저장분을 덧입힌다 — 같은 주일은 서버 쪽이 이긴다(게시판과 같은 규칙) */
+  /* 기본 데이터(정적 study-data.js) 위에 서버 저장분을 덧입힌다 — 같은 문서·같은 주일은 서버 쪽이 이긴다 */
   function syRebuild(){
     var map = {};
-    syBaseline().forEach(function(it){ if(it.week) map[it.week] = { base: it }; });
+    syBaseline().forEach(function(it){ if(it.week) map[syKey(it)] = { base: it }; });
     (state.syServer || []).forEach(function(it){
       if(!it || !it.week) return;
-      var o = {}; for(var k in it) o[k] = it[k]; o._srv = true;
-      map[it.week] = { srv: o };
+      var o = {}; for(var k in it) o[k] = it[k]; o.doc = it.doc || 'h'; o._srv = true;
+      map[syKey(o)] = { srv: o };
     });
     var out = [];
-    Object.keys(map).forEach(function(w){ out.push(map[w].srv || map[w].base); });
+    Object.keys(map).forEach(function(k){ out.push(map[k].srv || map[k].base); });
     state.syItems = syItemsSorted(out);
   }
   function loadStudyTab(force){
@@ -2326,18 +2342,29 @@
       var ys = yearsOfDates(state.syItems, function(it){ return it.week; });
       if(state.syYear !== 'all' && ys.indexOf(state.syYear) < 0) state.syYear = 'all';
       if(state.sySel && !syFind(state.sySel)) state.sySel = '';
-      if(!state.sySel && state.syItems.length) state.sySel = state.syItems[0].week;
+      if(!state.sySel && state.syItems.length) state.sySel = syKey(state.syItems[0]);
       syRenderAll();
     }).catch(function(e){
       state.syLoaded = true;
-      box.innerHTML = '<p class="bd-empty">서버에서 문답을 불러오지 못했습니다. — ' + esc((e && e.message) || '') + '</p>';
+      box.innerHTML = '<p class="bd-empty">서버에서 성경공부 데이터를 불러오지 못했습니다. — ' + esc((e && e.message) || '') + '</p>';
     });
   }
-  function syRenderAll(){ syRenderYears(); syRenderList(); syRenderDetail(); }
+  function syRenderAll(){ syRenderDocChips(); syRenderYears(); syRenderList(); syRenderDetail(); }
+  function syRenderDocChips(){
+    var box = $('#syDocs'); if(!box) return;
+    var all = state.syItems.length;
+    var h = '<button type="button" class="uupg-chip' + ((state.syDoc || 'all') === 'all' ? ' on' : '') + '" data-d="all">전체 <small>(' + all + ')</small></button>';
+    SY_ORDER.forEach(function(id){
+      var n = state.syItems.filter(function(it){ return (it.doc || 'h') === id; }).length;
+      h += '<button type="button" class="uupg-chip' + (state.syDoc === id ? ' on' : '') + '" data-d="' + id + '">' + esc(syDocName(id)) + ' <small>(' + n + ')</small></button>';
+    });
+    box.innerHTML = h;
+  }
   function syRenderYears(){
     var box = $('#syYears'); if(!box) return;
-    var ys = yearsOfDates(state.syItems, function(it){ return it.week; });
-    box.innerHTML = yearChipsHTML('syYears', ys, state.syYear, state.syItems, function(it){ return it.week; }, '전체');
+    var arr = state.syItems.filter(function(it){ return !state.syDoc || state.syDoc === 'all' || (it.doc || 'h') === state.syDoc; });
+    var ys = yearsOfDates(arr, function(it){ return it.week; });
+    box.innerHTML = yearChipsHTML('syYears', ys, state.syYear, arr, function(it){ return it.week; }, '전체');
   }
   function syRenderList(){
     var arr = syFilteredItems();
@@ -2347,92 +2374,116 @@
     var from = state.syPage * SY_PER;
     var pageArr = arr.slice(from, from + SY_PER);
     var rows = pageArr.map(function(it){
-      return { k: it.week, num: '제' + (it.no || 0) + '문', title: it.q, date: fmtDot(it.week), tag: it.explain ? '해설' : '', tagCls: '' };
+      var q1 = (it.questions || [])[0] || {};
+      var label = it.kind === 'guide' ? '안내·복습' : (it.doc === 'b' ? ('제' + (q1.no || it.no) + '조') : ('제' + (q1.no || it.no) + '문'));
+      return { k: syKey(it), num: '제' + it.no + '주', title: '[' + syDocName(it.doc || 'h') + '] ' + (it.title || '') + (q1.q ? ' — ' + q1.q : ''), date: fmtDot(it.week), tag: (it.questions || []).length ? (label + ((it.questions || []).length > 1 ? ' 외 ' + ((it.questions || []).length - 1) : '')) : '', tagCls: '' };
     });
     boardRows('#syList', rows, state.sySel);
     var pg = $('#syPager');
     if(arr.length <= SY_PER){
-      pg.innerHTML = '<span class="jb-pg-now">' + (state.syYear === 'all' ? '전체' : state.syYear + '년') + ' · ' + arr.length + '문항</span>';
+      pg.innerHTML = '<span class="jb-pg-now">' + (state.syYear === 'all' ? '전체' : state.syYear + '년') + ' · ' + arr.length + '주</span>';
     } else {
-      pg.innerHTML = '<button type="button" class="jb-pg-btn" data-pg="-1"' + (state.syPage <= 0 ? ' disabled' : '') + ' aria-label="이전 4문항">‹ 이전</button>'
-        + '<span class="jb-pg-now">' + (from + 1) + '–' + Math.min(from + SY_PER, arr.length) + ' / ' + arr.length + '문항 · ' + (state.syPage + 1) + '/' + pages + '</span>'
-        + '<button type="button" class="jb-pg-btn" data-pg="1"' + (state.syPage >= pages - 1 ? ' disabled' : '') + ' aria-label="다음 4문항">다음 ›</button>';
+      pg.innerHTML = '<button type="button" class="jb-pg-btn" data-pg="-1"' + (state.syPage <= 0 ? ' disabled' : '') + ' aria-label="이전 5주">‹ 이전</button>'
+        + '<span class="jb-pg-now">' + (from + 1) + '–' + Math.min(from + SY_PER, arr.length) + ' / ' + arr.length + '주 · ' + (state.syPage + 1) + '/' + pages + '</span>'
+        + '<button type="button" class="jb-pg-btn" data-pg="1"' + (state.syPage >= pages - 1 ? ' disabled' : '') + ' aria-label="다음 5주">다음 ›</button>';
     }
     var cap = $('#syCap');
-    if(cap) cap.textContent = (state.syYear === 'all' ? '전체 ' : state.syYear + '년 ') + arr.length + '문항 · 서버 저장 ' + (state.syServer || []).length + '건 · 기본 문답(study-data.js) ' + syBaseline().length + '건' + ((state.syServer || []).length ? '' : ' — 아직 서버에 저장한 문답은 없습니다');
+    if(cap) cap.textContent = (state.syYear === 'all' ? '전체 ' : state.syYear + '년 ') + arr.length + '주 · 서버 저장 ' + (state.syServer || []).length + '건 · 기본 데이터(study-data.js) ' + syBaseline().length + '주' + ((state.syServer || []).length ? '' : ' — 아직 서버에 저장한 주는 없습니다');
   }
   function syRenderDetail(){
     var box = $('#syDetail'); if(!box) return;
     var it = state.sySel ? syFind(state.sySel) : null;
-    if(!it){ box.innerHTML = '<p class="jlist-empty">성경공부 문답이 아직 없습니다. 「+ 새 문답 쓰기」로 첫 문항을 올려 주세요.</p>'; return; }
-    var refs = (it.refs || []).map(function(x){ return '<div>' + esc(x) + '</div>'; }).join('');
-    var share = (it.share || []).map(function(x, i){ return '<div>' + (i + 1) + '. ' + esc(x) + '</div>'; }).join('');
-    box.innerHTML = '<header class="jbd-head">'
-      + '<p class="jbd-kicker">' + esc(fmtDot(it.week)) + (it.weekNo ? ' · ' + esc(it.weekNo) : '') + ' · 제' + esc(it.no || 0) + '문 · ' + (it._srv ? '서버 저장' : '기본 문답 · study-data.js') + '</p>'
-      + '<h2 class="jbd-title">' + esc(it.q || '') + '</h2>'
+    if(!it){ box.innerHTML = '<p class="jlist-empty">성경공부 주차가 아직 없습니다. 「+ 새 주차 쓰기」로 첫 주를 올려 주세요.</p>'; return; }
+    var qs = it.questions || [];
+    var h = '<header class="jbd-head">'
+      + '<p class="jbd-kicker">' + esc(syDocName(it.doc || 'h')) + ' · ' + esc(fmtDot(it.week)) + ' · 제' + esc(it.no) + '주 · ' + (it._srv ? '서버 저장' : '기본 데이터 · study-data.js') + '</p>'
+      + '<h2 class="jbd-title">' + esc(it.title || '') + '</h2>'
+      + (it.intro ? '<p class="jbd-sub">' + esc(it.intro) + '</p>' : '')
       + '<p class="jbd-sub">작성자 · ' + esc(it.by || '관리자') + (it.updatedAt ? ' · ' + esc(fmtWhen(it.updatedAt)) : '') + '</p>'
-      + '<div class="jbd-acts"><button type="button" class="adm-btn line sm" id="syEdit">' + (it._srv ? '이 문답 불러와 고치기' : '기본 문답 불러와 고치기') + '</button>'
-      + (it._srv ? '<button type="button" class="adm-btn line sm" id="syDel">문답 지우기</button>' : '') + '</div>'
-      + '</header>'
-      + '<div class="jbd-sec"><h4>답</h4><div class="sy-text">' + esc(it.a || '') + '</div>' + (refs ? '<div class="sy-refs">' + refs + '</div>' : '') + '</div>'
-      + '<div class="jbd-sec"><h4>해설</h4>' + (it.explain ? '<div class="sy-text">' + esc(it.explain) + '</div>' : '<div class="sy-empty">비어 있음 — 게시판에는 「해설 준비 중」으로 보입니다.</div>') + '</div>'
-      + '<div class="jbd-sec"><h4>나눔 질문</h4>' + (share ? '<div class="sy-text">' + share + '</div>' : '<div class="sy-empty">비어 있음 — 게시판에는 「나눔 질문 준비 중」으로 보입니다.</div>') + '</div>';
+      + '<div class="jbd-acts"><button type="button" class="adm-btn line sm" id="syEdit">' + (it._srv ? '이 주차 불러와 고치기' : '기본 주차 불러와 고치기') + '</button>'
+      + (it._srv ? '<button type="button" class="adm-btn line sm" id="syDel">이 주차 지우기</button>' : '') + '</div>'
+      + '</header>';
+    if(it.kind === 'guide'){
+      h += '<div class="jbd-sec"><h4>해설</h4><div class="sy-text">' + esc(it.explain || '') + '</div></div>'
+        + '<div class="jbd-sec"><h4>나눔 질문</h4>' + ((it.share || []).length ? '<div class="sy-text">' + it.share.map(function(x, i){ return '<div>' + (i + 1) + '. ' + esc(x) + '</div>'; }).join('') + '</div>' : '<div class="sy-empty">없음</div>') + '</div>';
+    } else {
+      qs.forEach(function(q){
+        var refs = (q.refs || []).map(function(x){ return '<div>' + esc(x) + '</div>'; }).join('');
+        var share = (q.share || []).map(function(x, i){ return '<div>' + (i + 1) + '. ' + esc(x) + '</div>'; }).join('');
+        h += '<div class="jbd-sec"><h4>' + esc(it.doc === 'b' ? ('제' + q.no + '조 · ' + (q.title || '')) : ('제' + q.no + '문' + (q.title ? ' · ' + q.title : ''))) + '</h4>'
+          + (q.q ? '<div class="sy-text"><b>' + esc(q.q) + '</b></div>' : '')
+          + '<div class="sy-text">' + esc(q.a || '') + '</div>' + (refs ? '<div class="sy-refs">' + refs + '</div>' : '')
+          + '<div class="sy-text" style="margin-top:8px"><b>짧은 소개</b> ' + esc(q.short || '') + '</div>'
+          + '<div class="sy-text" style="margin-top:8px"><b>해설</b><br>' + esc(q.explain || '') + '</div>'
+          + '<div class="sy-text" style="margin-top:8px"><b>나눔 질문</b><br>' + (share || '없음') + '</div>'
+          + (q.video ? '<div class="sy-text" style="margin-top:6px"><b>영상</b> https://www.youtube.com/watch?v=' + esc(q.video) + '</div>' : '')
+          + '</div>';
+      });
+    }
+    box.innerHTML = h;
   }
   function sySet(id, v){ var el = $(id); if(el) el.value = v == null ? '' : v; }
   function syMsg(errTxt, okTxt){ var e = $('#syErr'), o = $('#syOk'); if(e) e.textContent = errTxt || ''; if(o) o.textContent = okTxt || ''; }
   function syOpenForm(it){
     var card = $('#syCard'); if(!card) return;
-    $('#syCardTitle').textContent = it ? ('문답 고치기 · 제' + it.no + '문') : '새 문답 쓰기';
+    $('#syCardTitle').textContent = it ? ('주차 고치기 · ' + syDocName(it.doc || 'h') + ' 제' + it.no + '주') : '새 주차 쓰기';
+    sySet('#syDocSel', it ? (it.doc || 'h') : (state.syDoc && state.syDoc !== 'all' ? state.syDoc : 'h'));
+    sySet('#syWeekNo', it ? it.no : '');
     sySet('#syWeek', it ? it.week : '');
-    sySet('#syWeekNo', it ? (it.weekNo || '') : '');
-    sySet('#syNo', it ? it.no : '');
-    sySet('#syQ', it ? it.q : '');
-    sySet('#syA', it ? it.a : '');
-    sySet('#syRefs', it ? (it.refs || []).join('\n') : '');
+    sySet('#syTitle', it ? it.title : '');
+    sySet('#syIntro', it ? it.intro : '');
+    sySet('#syKind', it ? (it.kind || 'week') : 'week');
+    sySet('#syQs', (it && it.kind !== 'guide') ? JSON.stringify(it.questions || [], null, 1) : '[]');
     sySet('#syExplain', it ? (it.explain || '') : '');
     sySet('#syShare', it ? (it.share || []).join('\n') : '');
     syMsg('', '');
     card.hidden = false;
     card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    try{ $(it ? '#syQ' : '#syWeek').focus({ preventScroll: true }); }catch(e){}
+    try{ $(it ? '#syTitle' : '#syWeek').focus({ preventScroll: true }); }catch(e){}
   }
   function syCloseForm(){ var card = $('#syCard'); if(card) card.hidden = true; syMsg('', ''); }
   function syCollect(){
     return {
+      doc: $('#syDocSel').value || 'h',
+      no: parseInt($('#syWeekNo').value, 10) || 0,
       week: ($('#syWeek').value || '').trim(),
-      weekNo: ($('#syWeekNo').value || '').trim(),
-      no: parseInt($('#syNo').value, 10) || 0,
-      q: ($('#syQ').value || '').trim(),
-      a: ($('#syA').value || '').trim(),
-      refs: ($('#syRefs').value || '').split('\n').map(function(x){ return x.trim(); }).filter(Boolean),
+      title: ($('#syTitle').value || '').trim(),
+      intro: ($('#syIntro').value || '').trim(),
+      kind: ($('#syKind').value || 'week'),
+      qs: ($('#syQs').value || '').trim(),
       explain: ($('#syExplain').value || '').trim(),
       share: ($('#syShare').value || '').split('\n').map(function(x){ return x.trim(); }).filter(Boolean)
     };
   }
   var sySaveBtn = $('#sySave');
   if(sySaveBtn) sySaveBtn.addEventListener('click', function(){
-    var item = syCollect(), err = '';
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(item.week)) err = '주일 날짜를 골라 주세요.';
-    else if(!(item.no >= 1 && item.no <= 129)) err = '문항 번호를 1~129 사이로 넣어 주세요.';
-    else if(!item.q) err = '질문을 넣어 주세요.';
-    else if(!item.a) err = '답을 넣어 주세요.';
+    var c = syCollect(), err = '', questions = [];
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(c.week)) err = '주일 날짜를 골라 주세요.';
+    else if(!(c.no >= 1)) err = '주차 번호(제N주)를 넣어 주세요.';
+    else if(!c.title) err = '주차 제목을 넣어 주세요.';
+    if(!err && c.kind !== 'guide'){
+      try{ questions = JSON.parse(c.qs || '[]'); }catch(e){ err = '문항 JSON을 읽지 못했습니다: ' + e.message; }
+      if(!err && !Array.isArray(questions)) err = '문항은 [ … ] 목록(JSON)이어야 합니다.';
+      if(!err && !questions.length) err = '문항이 비어 있습니다.';
+    }
     if(err){ syMsg(err, ''); return; }
+    var item = { doc: c.doc, week: c.week, weekNo: c.no, no: c.no, dateLabel: (function(){ var m = c.week.match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? (m[1] + '. ' + parseInt(m[2],10) + '. ' + parseInt(m[3],10)) : c.week; })(),
+                 title: c.title, intro: c.intro, kind: c.kind, questions: questions, explain: c.explain, share: c.share };
     var btn = sySaveBtn; btn.disabled = true; syMsg('', '');
     api('studySave', { token: state.sess.token, item: item }).then(function(r){
       if(!r || !r.ok){ syMsg((r && r.message) || '저장하지 못했습니다.', ''); return; }
       var saved = r.item || item;
       var hit = null;
-      for(var i = 0; i < state.syServer.length; i++){ if(state.syServer[i].week === saved.week){ hit = i; break; } }
+      for(var i = 0; i < state.syServer.length; i++){ if(syKey(state.syServer[i]) === syKey(saved)){ hit = i; break; } }
       if(hit === null) state.syServer.push(saved); else state.syServer[hit] = saved;
       state.syServer = syItemsSorted(state.syServer);
       syRebuild();
-      state.sySel = saved.week;
+      state.sySel = syKey(saved);
       var ys = yearsOfDates(state.syItems, function(it){ return it.week; });
       if(state.syYear !== 'all' && ys.indexOf(state.syYear) < 0) state.syYear = 'all';
       syCloseForm();
-      state.syPage = 0;
       syRenderAll();
-      syMsg('', '저장했습니다 — gvchurch.kr/study.html 「성경공부」에 바로 올라갑니다. (제' + saved.no + '문 · ' + saved.week + ')');
+      syMsg('', '저장했습니다 — gvchurch.kr/study.html 「성경공부」에 바로 올라갑니다. (' + syDocName(saved.doc) + ' 제' + saved.no + '주 · ' + saved.week + ')');
     }).catch(function(e){ syMsg((e && e.message) || '저장하지 못했습니다.', ''); })
       .then(function(){ btn.disabled = false; });
   });
@@ -2440,6 +2491,14 @@
   if(syCancelBtn) syCancelBtn.addEventListener('click', syCloseForm);
   var syNewBtn = $('#syNew');
   if(syNewBtn) syNewBtn.addEventListener('click', function(){ syOpenForm(null); });
+  var syDocsEl = $('#syDocs');
+  if(syDocsEl) syDocsEl.addEventListener('click', function(e){
+    var b = e.target.closest('.uupg-chip'); if(!b) return;
+    state.syDoc = b.getAttribute('data-d'); state.syPage = 0;
+    var arr = syFilteredItems();
+    if(arr.length && !arr.some(function(x){ return syKey(x) === state.sySel; })) state.sySel = syKey(arr[0]);
+    syRenderAll();
+  });
   var syYearsEl = $('#syYears');
   if(syYearsEl) syYearsEl.addEventListener('click', function(e){
     var b = e.target.closest('.uupg-chip'); if(!b) return;
@@ -2464,15 +2523,15 @@
     if(e.target.closest('#syEdit')){ var it = syFind(state.sySel); if(it) syOpenForm(it); return; }
     if(!e.target.closest('#syDel')) return;
     var cur = syFind(state.sySel); if(!cur) return;
-    if(!cur._srv){ window.alert('기본 문답(study-data.js)은 지울 수 없습니다. 서버에 저장한 문답만 지울 수 있습니다.'); return; }
-    if(!window.confirm('제' + cur.no + '문 (' + cur.week + ')을 게시판에서 지울까요?')) return;
-    api('studyDelete', { token: state.sess.token, week: cur.week }).then(function(r){
+    if(!cur._srv){ window.alert('기본 데이터(study-data.js)는 지울 수 없습니다. 서버에 저장한 주차만 지울 수 있습니다.'); return; }
+    if(!window.confirm(syDocName(cur.doc) + ' 제' + cur.no + '주 (' + cur.week + ')을 게시판에서 지울까요?')) return;
+    api('studyDelete', { token: state.sess.token, doc: cur.doc, week: cur.week }).then(function(r){
       if(!r || !r.ok){ window.alert((r && r.message) || '지우지 못했습니다.'); return; }
-      state.syServer = state.syServer.filter(function(x){ return x.week !== cur.week; });
+      state.syServer = state.syServer.filter(function(x){ return syKey(x) !== syKey(cur); });
       syRebuild();
-      state.sySel = state.syItems.length ? state.syItems[0].week : '';
+      state.sySel = state.syItems.length ? syKey(state.syItems[0]) : '';
       syRenderAll();
-      syMsg('', '저장본을 지웠습니다 — 제' + cur.no + '문 (' + cur.week + ')은 ' + (cur._base ? '기본 문답(study-data.js) 그대로' : '게시판에서 내려갔습니다') + '.');
+      syMsg('', '저장본을 지웠습니다 — ' + syDocName(cur.doc) + ' 제' + cur.no + '주 (' + cur.week + ')은 ' + (cur._base ? '기본 데이터(study-data.js) 그대로' : '게시판에서 내려갔습니다') + '.');
     }).catch(function(err){ window.alert((err && err.message) || '지우지 못했습니다.'); });
   });
 

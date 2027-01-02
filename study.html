@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#143562">
 <title>성경공부 — 글로벌비전교회</title>
-<meta name="description" content="글로벌비전교회 성경공부 — 하이델베르크 요리문답을 한 주에 한 문항씩 함께 나눕니다. 문항과 답, 해설, 나눔 질문으로 그 주의 말씀을 묵상합니다.">
+<meta name="description" content="글로벌비전교회 성경공부 — 하이델베르크 요리문답(129문·52주), 웨스트민스터 요리문답(107문·주 1문), 벨기에 신앙고백서(37조·52주)를 주마다 문답과 해설과 나눔 질문으로 함께 배웁니다.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css">
-<link rel="stylesheet" href="assets/sub.css?v=20261231a">
-<link rel="stylesheet" href="assets/study.css?v=20261231a">
+<link rel="stylesheet" href="assets/sub.css?v=20270102a">
+<link rel="stylesheet" href="assets/study.css?v=20270102a">
 </head>
 <body class="study-page">
 <header class="subhead">
@@ -39,34 +39,24 @@
 <section class="phero study-hero">
   <div class="wrap">
     <p class="crumb"><a href="index.html">홈</a><span>›</span>성경공부</p>
-    <p class="st-hero-kicker">HEIDELBERG CATECHISM · A.D. 1563</p>
+    <p class="st-hero-kicker">REFORMED CONFESSIONS · 1561 — 1647</p>
     <h1>성경<b>공부</b></h1>
-    <p class="plead">하이델베르크 요리문답을 한 주에 한 문항씩 함께 나눕니다 — 그 주의 문항과 답을 읽고, 해설과 나눔 질문으로 함께 묵상합니다.</p>
-    <ul class="st-hero-tags" aria-label="이 게시판의 구성">
-      <li>매주 한 문항</li>
-      <li>문항과 답</li>
-      <li>해설</li>
-      <li>나눔 질문</li>
+    <p class="plead">개혁교회의 세 신앙고백을 주마다 함께 배웁니다 — 하이델베르크 요리문답, 웨스트민스터 요리문답, 벨기에 신앙고백서. 문답과 본문을 읽고, 해설과 나눔 질문으로 그 주의 말씀을 묵상합니다.</p>
+    <ul class="st-hero-tags" aria-label="이 게시판의 세 문서">
+      <li>하이델베르크 129문 · 52주</li>
+      <li>웨스트민스터 107문 · 주 1문</li>
+      <li>벨기에 신앙고백서 37조</li>
     </ul>
     <span class="st-seal" aria-hidden="true">
-      <small>HEIDELBERG</small>
-      <b>1563</b>
-      <i>CATECHISM</i>
+      <small>SOLA FIDE</small>
+      <b>1561</b>
+      <i>1563 · 1647</i>
     </span>
   </div>
 </section>
 
 <main class="pwrap wrap st-wrap">
-  <section class="st-board" id="list" aria-label="성경공부 주간 문답">
-    <header class="st-boardhead">
-      <p class="st-band"><b>성경공부</b><small>THE HEIDELBERG CATECHISM · A.D. 1563</small></p>
-      <h2>주간 문답</h2>
-      <p class="st-lead">주보 뒷면 「성경공부」에 실리는 하이델베르크 요리문답을 한 주에 한 문항씩 모아 둡니다. 지금까지 <b id="stCount">0</b>회차가 올라 있습니다. 회차를 누르면 질문과 답이 펼쳐지고, 그 아래에 해설과 나눔 질문이 이어집니다.</p>
-    </header>
-    <div class="st-chips" id="stChips" role="tablist" aria-label="연도 선택"></div>
-    <div class="st-list" id="stList" aria-live="polite"></div>
-    <div class="st-pager" id="stPager" aria-live="polite"></div>
-  </section>
+  <section class="st-board" id="view" aria-live="polite"></section>
 </main>
 
 <div class="legal">
@@ -101,223 +91,255 @@
 <script src="study-data.js"></script>
 <script>
 (function(){
-  var D = window.STUDY || { items: [] };
-  var PER = 4;
+  var D = window.STUDY || { docs: {} };
+  var DOCS = D.docs || {};
+  var ORDER = ['h','w','b'];
   var SRV = 'https://api.gvchurch.kr/api';
   var $ = function(s){ return document.querySelector(s); };
-  var items = (D.items || []).slice();
-  var state = { year: 'all', page: 0, open: null };
+  var view = $('#view');
+
+  /* 오늘(한국 시간) — 시험·미리보기용으로 ?today=YYYY-MM-DD 로 덮을 수 있다 */
+  function todayKST(){
+    try{
+      var q = new URLSearchParams(location.search).get('today');
+      if(q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
+    }catch(e){}
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    return d.toISOString().slice(0, 10);
+  }
+  var TODAY = todayKST();
+  function isOpen(w){ return String(w.release || w.week || '') <= TODAY; }
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function md(s){ return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
   function paras(txt){
     return String(txt || '').split(/\n{2,}/).map(function(p){
-      return '<p>' + md(p).replace(/\n/g, '<br>') + '</p>';
+      if(!p.trim()) return '';
+      return '<p>' + md(p.trim()).replace(/\n/g, '<br>') + '</p>';
     }).join('');
   }
-  function fmtDate(week){
-    var m = String(week || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
-    return m ? (m[1] + '년 ' + parseInt(m[2], 10) + '월 ' + parseInt(m[3], 10) + '일') : (week || '');
+  function yt(id){ return 'https://www.youtube.com/watch?v=' + encodeURIComponent(id); }
+  function fmtLong(w){
+    var m = String(w || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? (m[1] + '년 ' + parseInt(m[2],10) + '월 ' + parseInt(m[3],10) + '일') : (w || '');
   }
-  function norm(it){
-    return {
-      week: String(it.week || ''),
-      weekNo: it.weekNo || '',
-      dateLabel: it.dateLabel || '',
-      no: Number(it.no) || 0,
-      q: String(it.q || ''),
-      a: String(it.a || ''),
-      refs: Array.isArray(it.refs) ? it.refs.slice() : [],
-      explain: String(it.explain || ''),
-      share: Array.isArray(it.share) ? it.share.slice() : []
-    };
-  }
-  function sorted(arr){
-    return arr.slice().sort(function(x, y){
-      if(x.week !== y.week) return x.week < y.week ? 1 : -1;
-      return (x.no || 0) - (y.no || 0);
-    });
-  }
-  function years(){
-    var ys = [];
-    items.forEach(function(it){ var y = it.week.slice(0, 4); if(y && ys.indexOf(y) < 0) ys.push(y); });
-    ys.sort(function(a, b){ return a < b ? 1 : -1; });
-    return ys;
-  }
-  function filtered(){
-    return sorted(items.filter(function(it){ return state.year === 'all' || it.week.slice(0, 4) === state.year; }));
+  function weekLabel(doc, w){
+    if(doc.id === 'w') return '제' + w.no + '주';
+    return '제' + w.no + '주';
   }
 
-  /* ---------------------------------------------------------- 연도 칩 */
-  function renderChips(){
-    var ys = years();
-    var h = '<button type="button" class="st-chip' + (state.year === 'all' ? ' on' : '') + '" role="tab" aria-selected="' + (state.year === 'all' ? 'true' : 'false') + '" data-y="all">전체 <small>(' + items.length + ')</small></button>';
-    ys.forEach(function(y){
-      var n = items.filter(function(it){ return it.week.slice(0, 4) === y; }).length;
-      h += '<button type="button" class="st-chip' + (state.year === y ? ' on' : '') + '" role="tab" aria-selected="' + (state.year === y ? 'true' : 'false') + '" data-y="' + y + '">' + y + '년 <small>(' + n + ')</small></button>';
+  /* 서버(관리자 저장분) 덧입히기 — 같은 문서·같은 주는 서버 쪽이 이긴다 */
+  function mergeServer(list){
+    (list || []).forEach(function(raw){
+      if(!raw || !raw.doc || !raw.week) return;
+      var doc = DOCS[raw.doc]; if(!doc) return;
+      var hit = null;
+      for(var i = 0; i < doc.weeks.length; i++){ if(doc.weeks[i].week === raw.week){ hit = doc.weeks[i]; break; } }
+      var item = { no: raw.weekNo ? Number(String(raw.weekNo).replace(/[^0-9]/g,'')) : (hit ? hit.no : 0),
+                   title: raw.title || (hit ? hit.title : ''), intro: raw.intro || '', kind: raw.kind || 'week',
+                   week: raw.week, dateLabel: raw.dateLabel || (hit ? hit.dateLabel : ''), release: hit ? hit.release : raw.week,
+                   questions: raw.questions || [], explain: raw.explain || '', share: raw.share || [] };
+      if(hit){ Object.assign(hit, item); }
+      else { item.no = item.no || (doc.weeks.length + 1); doc.weeks.push(item); }
     });
-    $('#stChips').innerHTML = h;
+    Object.keys(DOCS).forEach(function(k){ DOCS[k].weeks.sort(function(a,b){ return a.no - b.no; }); });
   }
 
-  /* ---------------------------------------------------------- 회차 카드 */
-  function cardHTML(it, open){
-    var refs = (it.refs || []).map(function(r){ return '<li>' + esc(r) + '</li>'; }).join('');
-    var hasExpl = !!it.explain;
-    var hasShare = it.share && it.share.length;
-    var noStr = String(it.no);
-    var h = '<article class="st-card' + (open ? ' open' : '') + '" data-w="' + esc(it.week) + '">'
-      + '<button type="button" class="st-cardhead" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="stB-' + esc(it.week) + '">'
-      + '<span class="st-num" aria-hidden="true"><b' + (noStr.length > 2 ? ' class="long"' : '') + '>' + esc(noStr) + '</b><small>문</small></span>'
-      + '<span class="st-cardinfo">'
-      + '<span class="st-meta">'
-      + '<em class="st-year">' + esc(fmtDate(it.week)) + '</em>'
-      + (it.weekNo ? '<em class="st-weekno">' + esc(it.weekNo) + '</em>' : '')
-      + (hasExpl ? '<em class="st-state">해설 수록</em>' : '')
-      + '</span>'
-      + '<strong class="st-q">' + esc(it.q) + '</strong>'
-      + '</span>'
-      + '<span class="st-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>'
-      + '</button>'
-      + '<div class="st-body" id="stB-' + esc(it.week) + '"' + (open ? '' : ' hidden') + '>'
-      + '<div class="st-answer">'
-      + '<div class="st-sec-lab"><span class="st-lab">답</span><span class="st-sub">Answer</span></div>'
-      + '<p class="st-a">' + esc(it.a) + '</p>'
-      + (refs ? '<ol class="st-refs">' + refs + '</ol>' : '')
-      + '</div>'
-      + '<div class="st-cols">'
-      + '<section class="st-sec st-explain">'
-      + '<div class="st-sec-lab"><span class="st-lab gold">해설</span><span class="st-sub">Exposition</span></div>'
-      + (hasExpl ? paras(it.explain)
-                 : '<div class="st-empty"><b>해설 준비 중</b>이 문답의 해설은 아직 올라오지 않았습니다. 해설이 준비되는 대로 이 자리에 실립니다.</div>')
-      + '</section>'
-      + '<section class="st-sec st-share">'
-      + '<div class="st-sec-lab"><span class="st-lab teal">나눔 질문</span><span class="st-sub">Sharing</span></div>'
-      + (hasShare ? '<ol class="st-share-list">' + it.share.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>'
-                 : '<div class="st-empty"><b>나눔 질문 준비 중</b>함께 나눌 질문은 해설과 함께 이 자리에 올라갑니다.</div>')
-      + '</section>'
-      + '</div>'
-      + '</div>'
-      + '</article>';
+  /* ---------------------------------------------------------------- 입구: 표지 카드 셋 */
+  function renderHome(){
+    var cc = {};
+    ORDER.forEach(function(k){ cc[k] = (DOCS[k].weeks || []).filter(isOpen).length; });
+    var h = '<header class="st-boardhead">'
+      + '<p class="st-band"><b>성경공부</b><small>REFORMED CONFESSIONS · THREE DOCUMENTS</small></p>'
+      + '<h2>세 신앙고백을 함께 배웁니다</h2>'
+      + '<p class="st-lead">개혁교회가 함께 고백해 온 세 문서를 주마다 한 걸음씩 읽습니다. 표지를 누르면 그 문서의 주차별 문답과 해설, 나눔 질문이 열립니다. <b>오늘(' + esc(fmtLong(TODAY)) + ')까지 공개된 주</b>부터 보실 수 있고, 앞으로의 주는 날짜에 맞추어 차례로 열립니다.</p>'
+      + '</header><div class="st-covers">';
+    ORDER.forEach(function(k){
+      var d = DOCS[k];
+      h += '<a class="st-cover cov-' + k + '" href="#' + k + '">'
+        + '<span class="st-cover-spine" aria-hidden="true"><i>' + esc(d.kicker) + '</i></span>'
+        + '<span class="st-cover-body">'
+        + '<em class="st-cover-meta">' + esc(d.meta) + '</em>'
+        + '<strong class="st-cover-name">' + esc(d.name) + '</strong>'
+        + '<span class="st-cover-desc">' + esc(d.desc) + '</span>'
+        + '<span class="st-cover-foot"><b>' + cc[k] + '주 공개</b><span>들어가기 →</span></span>'
+        + '</span></a>';
+    });
+    h += '</div>';
+    view.innerHTML = h;
+    window.scrollTo({ top: 0 });
+  }
+
+  /* ---------------------------------------------------------------- 문서 머리 + 탭 */
+  function tabsHTML(cur){
+    var h = '<nav class="st-tabs" aria-label="성경공부 세 문서">';
+    ORDER.forEach(function(k){
+      var d = DOCS[k];
+      h += '<a class="st-tab' + (k === cur ? ' on' : '') + '" href="#' + k + '"' + (k === cur ? ' aria-current="page"' : '') + '>' + esc(d.name) + '</a>';
+    });
+    h += '</nav>';
+    return h;
+  }
+  function docHeadHTML(d){
+    var open = d.weeks.filter(isOpen).length;
+    var pulled = d.weeks.filter(isOpen);
+    var cur = pulled.length ? pulled[pulled.length - 1] : null;
+    var h = '<p class="st-back"><a href="#home">← 성경공부 입구</a></p>'
+      + tabsHTML(d.id)
+      + '<header class="st-boardhead st-dochead">'
+      + '<p class="st-band"><b>' + esc(d.name) + '</b><small>' + esc(d.kicker) + '</small></p>'
+      + '<h2>' + esc(d.name) + ' <small class="st-docmeta">' + esc(d.meta) + '</small></h2>'
+      + '<p class="st-lead">' + esc(d.desc) + '</p>'
+      + '<p class="st-progressline">공개 <b>' + open + '</b> / ' + d.weeks.length + '주'
+      + (cur ? ' · 지금 <b>' + esc(weekLabel(d, cur)) + '</b> (' + esc(fmtLong(cur.week)) + ')' : ' · 아직 공개된 주가 없습니다')
+      + (d.playlist ? ' · <a href="https://www.youtube.com/playlist?list=' + esc(d.playlist) + '" target="_blank" rel="noopener">설교 영상 재생목록 ↗</a>' : '')
+      + '</p>'
+      + '</header>';
     return h;
   }
 
-  function renderList(){
-    var arr = filtered();
-    var pages = Math.max(1, Math.ceil(arr.length / PER));
-    if(state.page > pages - 1) state.page = pages - 1;
-    if(state.page < 0) state.page = 0;
-    var from = state.page * PER;
-    var pageArr = arr.slice(from, from + PER);
-    $('#stCount').textContent = items.length;
-    var html = pageArr.map(function(it){ return cardHTML(it, state.open === it.week); }).join('');
-    if(!html) html = '<p class="st-list-empty">' + (state.year === 'all' ? '아직 올라온 문답이 없습니다.' : '이 해에 올라온 문답이 없습니다.') + '</p>';
-    $('#stList').innerHTML = html;
-    var pg = $('#stPager');
-    if(arr.length <= PER){
-      pg.className = 'st-pager single';
-      pg.innerHTML = '<span class="st-pg-now">' + (state.year === 'all' ? '전체 ' : state.year + '년 ') + arr.length + '회차</span>';
-    } else {
-      pg.className = 'st-pager';
-      pg.innerHTML = '<button type="button" class="st-pg" data-pg="-1"' + (state.page <= 0 ? ' disabled' : '') + ' aria-label="이전 4회차">‹ 이전</button>'
-        + '<span class="st-pg-now">' + (from + 1) + '–' + Math.min(from + PER, arr.length) + ' / ' + arr.length + '회차<small>' + (state.page + 1) + ' / ' + pages + '쪽</small></span>'
-        + '<button type="button" class="st-pg" data-pg="1"' + (state.page >= pages - 1 ? ' disabled' : '') + ' aria-label="다음 4회차">다음 ›</button>';
-    }
-  }
-
-  function syncUrl(){
-    try{
-      var u = location.pathname + (state.open ? '?w=' + state.open : '') + (location.hash || '');
-      history.replaceState(null, '', u);
-    }catch(e){}
-  }
-
-  /* 쪽을 바꿨을 때 지금 펼친 회차가 그 쪽에 없으면, 그 쪽의 첫 회차를 펼쳐 둔다 (빈 목록만 보이지 않게) */
-  function ensureOpenOnPage(){
-    var arr = filtered();
-    var from = state.page * PER;
-    var pageArr = arr.slice(from, from + PER);
-    var has = false;
-    for(var i = 0; i < pageArr.length; i++){ if(pageArr[i].week === state.open){ has = true; break; } }
-    if(!has) state.open = pageArr.length ? pageArr[0].week : null;
-    syncUrl();
-  }
-
-  /* ---------------------------------------------------------- 이벤트 */
-  $('#stChips').addEventListener('click', function(e){
-    var b = e.target.closest('.st-chip'); if(!b) return;
-    state.year = b.getAttribute('data-y'); state.page = 0;
-    ensureOpenOnPage();
-    renderChips(); renderList();
-  });
-
-  $('#stList').addEventListener('click', function(e){
-    var head = e.target.closest('.st-cardhead'); if(!head) return;
-    var card = head.closest('.st-card');
-    var w = card.getAttribute('data-w');
-    var willOpen = state.open !== w;
-    var body = card.querySelector('.st-body');
-    /* 한 번에 한 회차만 펼친다 */
-    Array.prototype.forEach.call(document.querySelectorAll('#stList .st-card'), function(c){
-      var on = (c === card) && willOpen;
-      c.classList.toggle('open', on);
-      var hd = c.querySelector('.st-cardhead'); if(hd) hd.setAttribute('aria-expanded', on ? 'true' : 'false');
-      var bd = c.querySelector('.st-body'); if(bd) bd.hidden = !on;
+  /* ---------------------------------------------------------------- 문서: 주차 목록 */
+  function renderDoc(id){
+    var d = DOCS[id];
+    var h = docHeadHTML(d) + '<ol class="st-weeks">';
+    d.weeks.forEach(function(w){
+      var open = isOpen(w);
+      var qs = w.questions || [];
+      var short = w.kind === 'guide' ? (w.explain || '').split('\n\n')[0] : (qs.length ? qs[0].short || '' : (w.intro || ''));
+      if(qs.length > 1) short = qs.map(function(q){ return q.short; }).join(' ');
+      h += '<li><a class="st-week' + (open ? '' : ' locked') + '" href="#' + id + '/' + w.no + '">'
+        + '<span class="st-weekno"><b>' + esc(weekLabel(d, w)) + '</b><small>' + esc(w.dateLabel || w.week) + '</small></span>'
+        + '<span class="st-weekbody">'
+        + '<strong class="st-weektitle">' + esc(w.title || '') + '</strong>'
+        + (open
+            ? '<span class="st-weekqs">' + qs.map(function(q){ return '<em>' + esc((d.id === 'b' ? '제' + q.no + '조' : '제' + q.no + '문')) + '</em>' + esc(q.q || q.title || '') + '</span>'; }).join('<span class="st-weekqsep">·</span>') + '</span>'
+            : '<span class="st-weeklock">🔒 예정 — ' + esc(fmtLong(w.week)) + ' 주일부터 공개</span>')
+        + (open ? '<span class="st-weekshort">' + esc(short || '') + '</span>' : '')
+        + '</span></a></li>';
     });
-    state.open = willOpen ? w : null;
-    syncUrl();
-    if(willOpen){
-      var r = card.getBoundingClientRect();
-      if(r.top < 0 || r.top > window.innerHeight * 0.55){
-        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
-  });
-
-  $('#stPager').addEventListener('click', function(e){
-    var b = e.target.closest('.st-pg'); if(!b || b.disabled) return;
-    state.page += parseInt(b.getAttribute('data-pg'), 10);
-    ensureOpenOnPage();
-    renderList();
-    var top = $('#list'); if(top) top.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-
-  /* ---------------------------------------------------------- 시작 */
-  items = items.map(norm);
-  var q = '';
-  try{ q = new URLSearchParams(location.search).get('w') || ''; }catch(e){}
-  var init = sorted(items);
-  if(init.length){
-    var found = q && init.filter(function(x){ return x.week === q; })[0];
-    state.open = found ? q : init[0].week;
-    var idx = 0;
-    for(var i = 0; i < init.length; i++){ if(init[i].week === state.open){ idx = i; break; } }
-    state.page = Math.floor(idx / PER);
+    h += '</ol>';
+    view.innerHTML = h;
+    window.scrollTo({ top: 0 });
   }
-  renderChips();
-  renderList();
 
-  /* 서버(관리자 저장분)가 있으면 겹치는 주일은 서버 쪽으로 바꿔 끼운다 — 없으면 정적 study-data.js 그대로 */
-  function serverMerge(){
+  /* ---------------------------------------------------------------- 주차 상세 */
+  function questionHTML(d, q, idx){
+    var lab = d.id === 'b' ? ('제' + q.no + '조') : ('제' + q.no + '문');
+    var h = '<article class="st-qblock">';
+    h += '<div class="st-qhead"><span class="st-qno">' + esc(lab) + '</span>'
+       + (q.title ? ' <span class="st-qtitle">' + esc(q.title) + '</span>' : '') + '</div>';
+    if(q.q){
+      h += '<p class="st-qq"><b>문</b> ' + esc(q.q) + '</p>';
+    }
+    h += '<div class="st-answer">'
+      + '<div class="st-sec-lab"><span class="st-lab">' + esc(d.aLab) + '</span><span class="st-sub">' + (d.id === 'b' ? 'Article' : 'Answer') + '</span></div>'
+      + '<p class="st-a">' + md(q.a) + '</p>'
+      + ((q.refs && q.refs.length) ? '<ol class="st-refs">' + q.refs.map(function(r){ return '<li>' + esc(r) + '</li>'; }).join('') + '</ol>' : '')
+      + '</div>';
+    if(q.explain){
+      h += '<div class="st-cols">'
+        + '<section class="st-sec st-explain">'
+        + '<div class="st-sec-lab"><span class="st-lab gold">해설</span><span class="st-sub">Exposition</span></div>'
+        + paras(q.explain)
+        + '</section>'
+        + '<section class="st-sec st-share">'
+        + '<div class="st-sec-lab"><span class="st-lab teal">나눔 질문</span><span class="st-sub">Sharing</span></div>'
+        + ((q.share && q.share.length) ? '<ol class="st-share-list">' + q.share.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' : '<div class="st-empty">나눔 질문이 준비 중입니다.</div>')
+        + '</section>'
+        + '</div>';
+    }
+    if(q.video){
+      h += '<p class="st-video"><a href="' + yt(q.video) + '" target="_blank" rel="noopener">▶ 영상 보기 — ' + esc(lab) + ' 설교 (유튜브)</a></p>';
+    }
+    h += '</article>';
+    return h;
+  }
+
+  function renderWeek(id, no){
+    var d = DOCS[id];
+    var w = null;
+    d.weeks.forEach(function(x){ if(Number(x.no) === Number(no)) w = x; });
+    if(!w){
+      view.innerHTML = docHeadHTML(d) + '<div class="st-empty"><b>그 주를 찾지 못했습니다.</b>주차 목록으로 돌아가 다시 골라 주세요.</div>';
+      return;
+    }
+    var h = docHeadHTML(d);
+    h += '<p class="st-wcrumb"><a href="#' + id + '">' + esc(d.name) + ' 주차 목록</a><span>›</span>' + esc(weekLabel(d, w)) + '</p>';
+    if(!isOpen(w)){
+      h += '<div class="st-lockedbox"><b>🔒 ' + esc(weekLabel(d, w)) + ' — 아직 공개되지 않은 주입니다</b>'
+        + '<p>' + esc(fmtLong(w.week)) + ' 주일부터 열립니다. 그때 이 자리에서 문답과 해설과 나눔 질문을 함께 보실 수 있습니다.</p>'
+        + '<p><a class="st-pg" href="#' + id + '">주차 목록으로</a></p></div>';
+      view.innerHTML = h; window.scrollTo({ top: 0 }); return;
+    }
+    h += '<header class="st-weekhead">'
+      + '<p class="st-weekdate">' + esc(fmtLong(w.week)) + ' 주일</p>'
+      + '<h2 class="st-weekbig">' + esc(weekLabel(d, w)) + '</h2>'
+      + (w.title ? '<p class="st-weektitle2">' + esc(w.title) + '</p>' : '')
+      + (w.intro ? '<p class="st-weekintro">' + esc(w.intro) + '</p>' : '')
+      + '</header>';
+    if(w.kind === 'guide'){
+      h += '<div class="st-cols">'
+        + '<section class="st-sec st-explain"><div class="st-sec-lab"><span class="st-lab gold">해설</span><span class="st-sub">Exposition</span></div>' + paras(w.explain) + '</section>'
+        + '<section class="st-sec st-share"><div class="st-sec-lab"><span class="st-lab teal">나눔 질문</span><span class="st-sub">Sharing</span></div>'
+        + ((w.share && w.share.length) ? '<ol class="st-share-list">' + w.share.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' : '')
+        + '</section></div>';
+    } else {
+      h += (w.questions || []).map(function(q){ return questionHTML(d, q); }).join('');
+    }
+    /* 이전·다음 주 */
+    var prev = null, next = null;
+    d.weeks.forEach(function(x){
+      if(x.no < w.no) prev = x;
+      if(x.no > w.no && !next) next = x;
+    });
+    h += '<div class="st-pager">'
+      + (prev ? '<a class="st-pg" href="#' + id + '/' + prev.no + '">‹ ' + esc(weekLabel(d, prev)) + '</a>' : '<span class="st-pg" disabled>‹ 이전</span>')
+      + '<span class="st-pg-now">' + esc(weekLabel(d, w)) + ' / ' + d.weeks.length + '주</span>'
+      + (next ? '<a class="st-pg" href="#' + id + '/' + next.no + '">' + esc(weekLabel(d, next)) + ' ›</a>' : '<span class="st-pg" disabled>다음 ›</span>')
+      + '</div>';
+    h += '<p class="st-source">' + esc(d.source || '') + '</p>';
+    view.innerHTML = h;
+    window.scrollTo({ top: 0 });
+  }
+
+  /* ---------------------------------------------------------------- 길잡이 (해시·쿼리) */
+  function route(){
+    var raw = String(location.hash || '').replace(/^#\/?/, '');
+    if(!raw){
+      // 옛 주소 ?w=2027-01-03 은 하이델베르크 그 주로
+      try{
+        var qw = new URLSearchParams(location.search).get('w');
+        if(qw){ var hit = DOCS.h.weeks.filter(function(x){ return x.week === qw; })[0]; if(hit){ location.hash = '#h/' + hit.no; return; } }
+      }catch(e){}
+      return renderHome();
+    }
+    var p = raw.split('/');
+    var id = p[0];
+    if(id === 'home' || !DOCS[id]) return renderHome();
+    if(p[1]) return renderWeek(id, p[1]);
+    return renderDoc(id);
+  }
+
+  window.addEventListener('hashchange', route);
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href="#home"]');
+    if(a){ e.preventDefault(); if(location.hash === '' || location.hash === '#'){ renderHome(); } else { location.hash = '#home'; } }
+  });
+
+  route();
+
+  /* 관리자 저장분이 있으면 덧입힌다 — 없으면 정적 study-data.js 그대로 */
+  (function serverMerge(){
     if(!/^https?:$/.test(location.protocol) || !window.fetch) return;
     fetch(SRV, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'studyData' }) })
       .then(function(r){ return r.json(); })
       .then(function(r){
         if(!r || !r.ok || !Array.isArray(r.items) || !r.items.length) return;
-        var changed = false;
-        r.items.forEach(function(raw){
-          var it = norm(raw); if(!it.week) return;
-          var hit = null;
-          for(var k = 0; k < items.length; k++){ if(items[k].week === it.week){ hit = k; break; } }
-          if(hit === null){ items.push(it); changed = true; }
-          else if(JSON.stringify(items[hit]) !== JSON.stringify(it)){ items[hit] = it; changed = true; }
-        });
-        if(!changed) return;
-        if(!state.open) state.open = sorted(items)[0].week;
-        renderChips(); renderList();
+        mergeServer(r.items);
+        route();
       })
       .catch(function(){});
-  }
-  serverMerge();
+  })();
 })();
 </script>
 </body>

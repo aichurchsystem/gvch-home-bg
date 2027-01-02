@@ -106,6 +106,17 @@
 .ps-a{font-size:.94em; line-height:1.66; text-align:justify; color:#2c3442;}
 .ps-refs{margin-top:.5em; padding-top:.35em; border-top:1px solid #e4ddcf; font-size:.78em; color:#7a8699; line-height:1.5;}
 .ps-refs li{list-style:none;}
+/* 해설 · 나눔 질문 (2027-01-02 추가 — 주보 「성경공부」 자리에서 해설 전문과 나눔 질문을 보여 준다) */
+.sp-back .p-study{overflow-y:auto; -webkit-overflow-scrolling:touch; scrollbar-width:thin;}
+.ps-explain{margin-top:.55em; padding-top:.5em; border-top:1px solid #e4ddcf;}
+.ps-explain-h, .ps-share-h{display:inline-block; font-size:.8em; font-weight:800; letter-spacing:.04em; color:#fff; background:#b9832c; border-radius:.4em; padding:.12em .55em .1em; margin-bottom:.3em;}
+.ps-explain p{font-size:.86em; line-height:1.7; text-align:justify; color:#2c3442; margin:0 0 .42em; word-break:keep-all;}
+.ps-explain p:last-child{margin-bottom:0;}
+.ps-share{margin-top:.55em; padding-top:.5em; border-top:1px solid #e4ddcf;}
+.ps-share-h{background:#0f6e72;}
+.ps-share ol{margin:0; padding:0; list-style:none; counter-reset:psq;}
+.ps-share li{position:relative; padding-left:1.45em; font-size:.86em; line-height:1.6; color:#243040; margin-bottom:.32em; text-align:left;}
+.ps-share li::before{counter-increment:psq; content:counter(psq); position:absolute; left:0; top:.08em; width:1.15em; height:1.15em; border-radius:50%; background:#e9f5f4; color:#0f6e72; font-size:.82em; font-weight:800; display:flex; align-items:center; justify-content:center;}
 
 /* ---------- 뒷면 3: 교회비전 ---------- */
 .pv-band{font-size:1.3em; font-weight:800; color:#1c3f7a; border-bottom:1.6px solid #1c3f7a; padding-bottom:.15em;}
