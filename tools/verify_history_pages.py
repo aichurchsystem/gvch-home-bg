@@ -249,9 +249,18 @@ def main():
                   f'{y}: 위 다음 해 링크 {next_y or "없음"}', results)
             fa = page.locator('.hist-footnav a')
             check(fa.count() == (1 if (not prev_y or not next_y) else 2), f'{y}: 아래 이전/다음 해 {fa.count()}개', results)
-            # 사진 자리 (빈 상태)
-            empty = page.locator('#hphotos .hphotos-empty').inner_text()
-            check(f'{y}년에 대한 사진은 아직 없습니다' in empty, f'{y}: 사진 자리 빈 안내', results)
+            # 항목별 사진 자리 — 항목(li[data-hkey])마다 그 항목의 사진 자리(.hitem-ph[data-ph])가 1:1 로
+            keys_li = page.eval_on_selector_all('.hist .hyear li[data-hkey]', 'els => els.map(e => e.getAttribute("data-hkey"))')
+            keys_ph = page.eval_on_selector_all('.hist .hyear li .hitem-ph[data-ph]', 'els => els.map(e => e.getAttribute("data-ph"))')
+            check(len(keys_li) == exp and keys_ph == keys_li, f'{y}: 항목별 사진 자리 {len(keys_ph)}개 (항목 키와 1:1)', results)
+            if exp:
+                # 사진이 없는 항목은 작은 「사진 준비 중」 표시만 — 큰 빈 틀 없음
+                n_empty_pill = page.locator('.hist .hyear li .hip-empty').count()
+                n_fig = page.locator('.hist .hyear li .hip-fig').count()
+                n_addbtn = page.locator('.hist .hyear li .hip-btn.add').count()
+                check(n_empty_pill + n_fig == exp and n_addbtn == 0, f'{y}: 사진 자리 상태 (빈 표시 {n_empty_pill} + 사진 {n_fig} = {exp} · 로그인 전엔 사진추가 단추 없음)', results)
+                big_empty = page.evaluate("""() => Array.from(document.querySelectorAll('.hist .hyear li .hitem-ph')).filter(el => { const r = el.getBoundingClientRect(); return r.height > 80 && !el.querySelector('img'); }).length""")
+                check(big_empty == 0, f'{y}: 사진 없는 자리 큰 빈 틀 0 (height>80 {big_empty})', results)
             # 전체 연혁표로 링크
             check(page.locator('a.hist-all').get_attribute('href') == 'about.html#history', f'{y}: 전체 연혁표 링크', results)
             # 머리글·푸터 공통
@@ -290,17 +299,44 @@ def main():
         check('기록 준비 중' in t27 and page.locator('.hist .hyear li').count() == 0, '2027 페이지: 「기록 준비 중」 · 항목 0', results)
         check(page.locator('.ychips a[aria-current="page"]').inner_text() == '2027', '2027 페이지: 연도 칩에 2027 포함·현재 해 표시', results)
 
-        # 사진 주입 시험 — 1997 매니페스트에 사진이 있으면 그림·설명이 뜨는지 (요청 가로채기)
-        def fake_manifest(route):
-            route.fulfill(status=200, content_type='application/javascript',
-                          body='window.HISTORY_PHOTOS = {"1997": [{"src": "assets/pastor-official.jpg", "cap": "시험 사진 설명"}]};')
+        # 항목별 사진 주입 시험 — 서버(historyPhotos)가 항목 키로 사진을 주면 그 항목 자리에 그림·설명이 뜨고, 누르면 크게 보기 창
+        import re as _re
+        png_path = PREVIEW / '_test-history-photo.jpg'
+        if not png_path.exists():
+            try:
+                from PIL import Image
+                Image.new('RGB', (800, 600), (90, 130, 120)).save(png_path, 'JPEG')
+            except Exception:
+                png_path = None
+        ph_url = 'https://api.gvchurch.kr/api?action=historyPhotoGet&key=1997-03-23-1'
+        def fake_photos(route):
+            route.fulfill(status=200, content_type='application/json',
+                          body='{"ok":true,"updated":"","items":{"1997-03-23-1":{"key":"1997-03-23-1","cap":"시험 사진 설명","url":"%s","updatedAt":1}}}' % ph_url)
+        def fake_edits(route):
+            route.fulfill(status=200, content_type='application/json', body='{"ok":true,"updated":"","items":{}}')
+        def fake_get(route):
+            if png_path and png_path.exists():
+                route.fulfill(status=200, content_type='image/jpeg', body=png_path.read_bytes())
+            else:
+                route.fulfill(status=404, body='')
         page2 = ctx.new_page()
-        page2.route('**/admin-data/history-photos.js*', fake_manifest)
+        page2.route(_re.compile(r'https://api\.gvchurch\.kr/api\?action=historyPhotos\b'), fake_photos)
+        page2.route(_re.compile(r'https://api\.gvchurch\.kr/api\?action=historyEdits\b'), fake_edits)
+        page2.route(_re.compile(r'https://api\.gvchurch\.kr/api\?action=historyPhotoGet\b'), fake_get)
         page2.goto(f'{base}/history-1997.html', wait_until='networkidle')
-        page2.wait_for_timeout(150)
-        check(page2.locator('#hphotos .hp-item img').count() == 1, '사진 주입 시: 1997 페이지에 사진 1장 그림', results)
-        check(page2.locator('#hphotos .hp-item figcaption').inner_text() == '시험 사진 설명', '사진 주입 시: 설명글 표시', results)
-        check(page2.locator('#hphotos .hphotos-empty').count() == 0, '사진 주입 시: 빈 안내 사라짐', results)
+        page2.wait_for_timeout(250)
+        check(page2.locator('.hist .hyear li[data-hkey="1997-03-23-1"] .hip-fig img').count() == 1, '사진 주입 시: 1997 항목 자리에 사진 1장 그림', results)
+        check(page2.locator('.hist .hyear li[data-hkey="1997-03-23-1"] figcaption').inner_text() == '시험 사진 설명', '사진 주입 시: 그 항목 사진 아래 설명글', results)
+        check(page2.locator('.hist .hyear li[data-hkey="1997-03-23-1"] .hip-empty').count() == 0, '사진 주입 시: 그 항목 「사진 준비 중」 표시 사라짐', results)
+        check(page2.locator('.hist .hyear li .hip-adm').count() == 0, '로그인 전: 사진 바꾸기·지우기 단추 없음', results)
+        # 사진 누르면 크게 보기 창
+        page2.locator('.hist .hyear li[data-hkey="1997-03-23-1"] .hip-open').click()
+        page2.wait_for_timeout(200)
+        check(page2.locator('.hip-modal').is_visible(), '사진 누름 → 큰 사진 보기 창 열림', results)
+        check(page2.locator('.hip-modal .hip-mfig img').count() == 1 and page2.locator('.hip-modal .hip-acts .hip-btn').count() == 0, '큰 사진 보기: 그림 있음 · 로그인 전엔 고치기 단추 없음', results)
+        page2.locator('.hip-modal .hip-x').click()
+        page2.wait_for_timeout(100)
+        check(not page2.locator('.hip-modal').is_visible(), '닫기 단추 → 큰 사진 보기 닫힘', results)
         check(page2.evaluate('document.documentElement.scrollWidth - window.innerWidth') <= 0, '사진 주입 시: 1280 넘침 0', results)
         page2.screenshot(path=str(PREVIEW / 'history-1997-photo-test-1280.png'), full_page=True)
         page2.close()

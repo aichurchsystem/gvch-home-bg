@@ -676,5 +676,45 @@
   if(location.hash){ var h = location.hash.slice(1); if(document.querySelector('.abt-panel[data-panel="' + h + '"]')) show(h, false); }
   window.addEventListener('hashchange', function(){ var h = location.hash.slice(1); if(document.querySelector('.abt-panel[data-panel="' + h + '"]')) show(h, false); });
 })();
+</script>
+<script>
+/* 교회 연혁 — 관리자 화면에서 고친 항목 글(historyEdits)을 전체 연혁표에도 반영 (2027-01-02)
+   연도 페이지(history-YYYY.html)와 같은 서버 자료·같은 항목 키(admin-data/history-items.js)를 쓴다. */
+(function(){
+  var panel = document.getElementById('history');
+  if(!panel) return;
+  var blocks = [].slice.call(panel.querySelectorAll('.hyear[id^="y"]'));
+  if(!blocks.length) return;
+  function applyEdits(){
+    var hi = window.HISTORY_ITEMS;
+    if(!hi || !hi.items) return;
+    var map = {};
+    blocks.forEach(function(b){
+      var y = b.id.slice(1), arr = hi.items[y] || [];
+      [].slice.call(b.querySelectorAll('ol > li')).forEach(function(li, i){ if(arr[i]) map[arr[i].key] = li; });
+    });
+    fetch('https://api.gvchurch.kr/api?action=historyEdits&_=' + Date.now(), { cache: 'no-store' })
+      .then(function(r){ return r.json(); })
+      .then(function(res){
+        if(!res || !res.ok || !res.items) return;
+        Object.keys(res.items).forEach(function(key){
+          var li = map[key]; if(!li) return;
+          var e = res.items[key];
+          var hd = li.querySelector('.hd'), hc = li.querySelector('.hc'), st = li.querySelector('strong'), p = li.querySelector('p');
+          if(hd && e.date) hd.textContent = e.date;
+          if(hc){ hc.textContent = e.cat || ''; hc.style.display = e.cat ? '' : 'none'; }
+          if(st && e.title) st.textContent = e.title;
+          if(e.desc){ if(!p && st){ p = document.createElement('p'); st.insertAdjacentElement('afterend', p); } if(p) p.textContent = e.desc; }
+          else if(p){ p.parentNode.removeChild(p); }
+        });
+      }).catch(function(){});
+  }
+  if(window.HISTORY_ITEMS) applyEdits();
+  else {
+    var s = document.createElement('script'); s.src = 'admin-data/history-items.js';
+    s.onload = applyEdits; s.onerror = function(){};
+    document.head.appendChild(s);
+  }
+})();
 </script></body>
 </html>
