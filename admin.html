@@ -180,7 +180,7 @@
           <a class="adm-btn line sm" id="pptDown" href="#" target="_blank" rel="noopener" hidden>템플릿 내려받기</a>
           <button type="button" class="adm-btn line sm" id="pptDel" hidden>템플릿 지우기</button>
         </div>
-        <label class="nw-full">새 템플릿 파일 <span>(.pptx · .potx · .odp — 한 파일 20MB까지)</span><input type="file" id="pptFile" accept=".pptx,.potx,.odp,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.presentationml.template,application/vnd.oasis.opendocument.presentation"></label>
+        <label class="nw-full">새 템플릿 파일 <span>(.pptx · .potx · .odp — 한 파일 60MB까지)</span><input type="file" id="pptFile" accept=".pptx,.potx,.odp,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.presentationml.template,application/vnd.oasis.opendocument.presentation"></label>
         <div class="nw-actions">
           <button type="button" class="adm-btn" id="pptUp">템플릿 올리기</button>
         </div>
@@ -306,7 +306,7 @@
         <div>
           <p class="adm-kicker2">자료실 · 악보 · 주보 PPT 템플릿</p>
           <h2 class="of-title">자료실</h2>
-          <p class="of-lead">악보와 주보 PPT 템플릿 파일을 올려 두는 곳입니다. 올린 파일에는 <b>누구나 내려받을 수 있는 주소</b>가 함께 생깁니다. 한 파일 <b>20MB까지</b> 올릴 수 있습니다.</p>
+          <p class="of-lead">악보와 주보 PPT 템플릿 파일을 올려 두는 곳입니다. 올린 파일에는 <b>누구나 내려받을 수 있는 주소</b>가 함께 생깁니다. 한 파일 <b>60MB까지</b> 올릴 수 있습니다.</p>
         </div>
       </div>
 
@@ -316,7 +316,7 @@
           <h3>자료실 파일 올리기</h3>
           <span>악보(PDF · 사진 · 악보 파일) · PPT 템플릿(.pptx · .potx · .odp) 등 — 파일을 고르고 「파일 올리기」를 누르면 바로 서버에 저장됩니다.</span>
         </div>
-        <label class="nw-full">올릴 파일 <span>(한 파일 20MB까지 · 여러 파일은 하나씩 올려 주세요)</span><input type="file" id="docFile"></label>
+        <label class="nw-full">올릴 파일 <span>(한 파일 60MB까지 · 여러 파일은 하나씩 올려 주세요)</span><input type="file" id="docFile"></label>
         <div class="nw-actions">
           <button type="button" class="adm-btn" id="docUp">파일 올리기</button>
         </div>
@@ -1671,8 +1671,8 @@
 
   /* ---------------- 파일: 주보 PPT 템플릿 · 자료실 (서버 저장 · 조각 올리기, 2026-12-31) ----------------
      Netlify Function 요청 한도 6MB 때문에 파일을 3MiB 조각으로 나누어 올리고(fileNew → filePart × n → fileFinish),
-     내려받기는 서버가 스트림으로 돌려준다(최대 20MB). 올리기·지우기는 마스터만, 목록·내려받기는 공개. */
-  var FILE_MAX = 20 * 1000 * 1000;
+     내려받기는 서버가 스트림으로 돌려준다(최대 60MB, 2027-01-02 상향 — 영상 들어간 주보 PPT 44MB). 올리기·지우기는 마스터만, 목록·내려받기는 공개. */
+  var FILE_MAX = 60 * 1000 * 1000;
   function isMasterSess(){ return !!(state.sess && state.sess.role === 'master'); }
   function fmtBytes(n){ n = Number(n) || 0; if(n >= 1000000) return (n / 1048576).toFixed(1) + 'MB'; if(n >= 1024) return Math.round(n / 1024) + 'KB'; return n + 'B'; }
   function fmtWhen(ms){ var d = new Date(Number(ms) || 0); if(isNaN(d.getTime())) return ''; return d.getFullYear() + '. ' + pad2(d.getMonth() + 1) + '. ' + pad2(d.getDate()) + '. ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
@@ -1689,7 +1689,7 @@
     if(!isMasterSess()) return Promise.reject(new Error('파일 올리기는 마스터만 할 수 있습니다.'));
     if(!file) return Promise.reject(new Error('올릴 파일을 먼저 골라 주세요.'));
     if(file.size <= 0) return Promise.reject(new Error('빈 파일은 올릴 수 없습니다.'));
-    if(file.size > FILE_MAX) return Promise.reject(new Error('파일이 너무 큽니다. 한 파일 20MB까지 올릴 수 있습니다. (' + fmtBytes(file.size) + ')'));
+    if(file.size > FILE_MAX) return Promise.reject(new Error('파일이 너무 큽니다. 한 파일 60MB까지 올릴 수 있습니다. (' + fmtBytes(file.size) + ')'));
     var upId = '', chunk = 0, n = 0;
     return api('fileNew', { token: state.sess.token, slot: slot, name: file.name, size: file.size }).then(function(r){
       if(!r || !r.ok) throw new Error((r && r.message) || '올리기를 시작하지 못했습니다.');
