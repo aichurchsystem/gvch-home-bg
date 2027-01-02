@@ -34,6 +34,17 @@
 .wp-table tbody th{width:74px;background:#fafbfe;text-align:left;padding-left:9px;white-space:nowrap;}
 .wp-table td{font-weight:700;color:#1f2937;word-break:keep-all;}
 .wp-table td.none{color:#c2c7d2;font-weight:600;}
+.wp-sub{margin:26px 0 10px;font-size:17px;font-weight:800;color:#15336b;}
+.wp-sub small{font-size:13px;font-weight:700;color:#6b7280;margin-left:8px;}
+@media (min-width:700px){
+  .wp-table th,.wp-table td{font-size:16px;padding:12px 10px;}
+  .wp-table th{font-size:15px;}
+  .wp-table tbody th{width:110px;font-size:15.5px;padding-left:12px;}
+  .wp-dream td,.wp-dream th{font-size:16px;}
+  .wp-bar b{font-size:21px;}
+  .wp-msg{font-size:16.5px;}
+  .wp-sub{font-size:20px;}
+}
 .wp-link{margin-top:12px;text-align:center;}
 .wp-link a{color:#1b6f7d;font-weight:800;font-size:14px;text-decoration:none;}
 </style>
@@ -233,7 +244,7 @@
         <b id="wpMonth">—</b>
         <button type="button" class="adm-btn line sm" id="wpNext" aria-label="다음 달">▶</button>
       </div>
-      <div class="wp-wrap" id="wpWrap" aria-live="polite"><p class="wp-msg">불러오는 중…</p></div>
+      <div id="wpWrap" aria-live="polite"><div class="wp-wrap"><p class="wp-msg">불러오는 중…</p></div></div>
       <p class="adm-cap" id="wpCap"></p>
       <p class="wp-link"><a href="https://aichurchsystem.github.io/gvch-edu/" target="_blank" rel="noopener">교육자 사역 앱에서 보기 →</a></p>
     </section>
@@ -777,6 +788,29 @@
       h += '</tr>';
     });
     h += '</tbody></table>';
+    /* 꿈이있는 예배 (주일 오후 2:00) — 편성·담당은 설교 계획(admin-data/dream-plan.js), 바뀐 값은 교육자 앱 roster의 W:날짜:dream */
+    var dp = window.DREAM_PLAN || {};
+    var hasDream = suns.some(function(w){ return dp[w] || wp.roster['W:' + w + ':dream']; });
+    if (hasDream) {
+      h += '<h3 class="wp-sub">꿈이있는 예배 <small>주일 오후 2:00 · 매월 마지막 주일은 없음</small></h3>';
+      h += '<div class="wp-wrap"><table class="wp-table wp-dream"><thead><tr><th>주일</th><th>설교자</th><th>제목</th><th>본문</th></tr></thead><tbody>';
+      suns.forEach(function(w, i){
+        var d = dp[w] || {};
+        var rec = wp.roster['W:' + w + ':dream'] || {};
+        if (d.st === '없음') {
+          h += '<tr><th>' + (i + 1) + '주 · ' + (+w.slice(5,7)) + '/' + (+w.slice(8,10)) + '</th><td class="none" colspan="3">' + esc('성찬 예배 — 꿈이있는 예배 없음') + '</td></tr>';
+          return;
+        }
+        var pre = String(rec.preach || d.d || '').trim();
+        var tit = String(rec.title || d.t || '').trim();
+        var scr = String(rec.scripture || d.s || '').trim();
+        h += '<tr><th>' + (i + 1) + '주 · ' + (+w.slice(5,7)) + '/' + (+w.slice(8,10)) + '</th>'
+          + '<td' + (pre ? '' : ' class="none"') + '>' + esc(pre || '—') + '</td>'
+          + '<td' + (tit ? '' : ' class="none"') + '>' + esc(tit || '—') + '</td>'
+          + '<td' + (scr ? '' : ' class="none"') + '>' + esc(scr || '—') + '</td></tr>';
+      });
+      h += '</tbody></table></div>';
+    }
     box.innerHTML = h;
     var cap = $('#wpCap'); if(cap) cap.textContent = '교육자 사역 앱 「예배 담당자」에 적힌 내용을 그대로 보여 줍니다. 고치실 분은 교육자 사역 앱에서 적어 주세요.';
   }
@@ -813,7 +847,8 @@
       loadScript('jubo-data.js').catch(function(){}),
       loadScript('jubo-images.js').catch(function(){}),
       loadScript('admin-data/jubo-extra.js').catch(function(){}),
-      loadScript('admin-data/board-extra.js').catch(function(){}).then(function(){ if(window.JUBO_IMG) state.imgs = window.JUBO_IMG; })
+      loadScript('admin-data/board-extra.js').catch(function(){}).then(function(){ if(window.JUBO_IMG) state.imgs = window.JUBO_IMG; }),
+      loadScript('admin-data/dream-plan.js').catch(function(){})
     ];
     Promise.all(jobs).then(function(){
       if(window.JUBO && window.JUBO.issues) state.issues = window.JUBO.issues.slice();
