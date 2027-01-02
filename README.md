@@ -14,7 +14,8 @@
 | `index.html` | 홈 — 히어로 → **영상**(메인 mp4·BTL 3분·청소년 찬양) → 5카드 → **새벽예배/설교 채널**(유튜브 썸네일·5채널 QR) → **교회 주보 미리보기**(가로 3단 펼침면 → `jubo.html`) → **목사님 저서**(자동 흐르는 슬라이드) → **웹툰 「빛을 삼킨 소년」** → 교회 소식 → 오시는 길(교회 외관) |
 | `jubo.html` | **교회 주보 전용 페이지** — **실제 교회 주보 발행본 이미지(앞면·뒷면 펼침면, 2026-03-22~12-20 40주)**을 크게 보여 주고 누르면 원본 크기(1588×832)로 확대하는 라이트박스, 모바일은 앞면·뒷면 탭, **지난 주보 게시판 556회**(2016-04-03~2026-12-27; 발행본 없는 주차는 글씨 재구성 3단 펼침면·3D 책장 넘김) |
 | `study.html` | **성경공부 — 하이델베르크 요리문답 주간 문답** (2026-12-31 신설, 머리 메뉴 「교회 주보」 옆) — 한 주 한 문항씩 회차 카드(연도 칩 · 4회차씩 이전/다음 넘김, 최신 먼저), 누르면 질문·답·성구 증거·해설·나눔 질문이 펼쳐짐. 데이터 `study-data.js`(정적 초안) 위에 서버 `studyData`(관리자 「성경공부 문답」 탭에서 저장)를 덧입힘 |
-| `about.html` | 교회 소개 — 5탭: 담임목사 소개(공식 사진·5채널 QR) / 중직자 소개 / 교회 소식 / 교회 안내(외관·카드·예배시간) / 교회 연혁 |
+| `about.html` | 교회 소개 — 7탭: 담임목사 소개(공식 사진·5채널 QR) / 중직자 소개 / 교회 소식 / 교회 안내(외관·카드·예배시간) / **교회 연혁**(전체 연혁표 141건·연도 칩 → `history-YYYY.html`) / 학습·세례 명단 / 교역자 부임·사임 |
+| `history-YYYY.html` | **교회 연혁 연도별 페이지 (2027-01-02 신설, 1997~2027 22개)** — `about.html` 「교회 연혁」에서 그 해만 나눠 보여 줌(그 해 항목만 · 위 연도 칩 · 이전/다음 해 · 「전체 연혁표 보기」) + **그 해의 사진 자리**(`admin-data/history-photos.js` 가 비어 있으면 「YYYY년에 대한 사진은 아직 없습니다」). 2027년은 「기록 준비 중」 빈 해. **자동 생성** `tools/build_history_pages.py` ← `about.html` (손으로 고치지 않는다) |
 | `worship.html` | 예배 안내 — 예배 시간·주일예배 순서 |
 | `uupg.html` | **선교 소식** — 두 탭: ① 「UUPG 중보」 이번 주 UUPG 중보(제564번째 본도 포라자)·선포와 기도·**지난 UUPG 중보 전체 548편**(연도 필터·검색·상세 모달, `uupg-data.js`·`assets/uupg/`) ② 「선교 현황」 세계 지도·동아시아 16곳·**연도별 기록 13차례**(2008~2019 중국·일본·필리핀, `uupg.html#status`) |
 | `admin.html` | **관리자 페이지**(`noindex`) — 마스터키 `Church0515`(대소문자·공백 무관)로 잠금해제. ① 「주보 자료실」 556회 목록·검색·본문(예배 순서·기도제목·UUPG·요리문답)·발행본 앞뒤 이미지·**새 주보 올리기(추가/수정)** ② 「주일 헌금 내역」 향기로운 예물 주차별 성명·인원수. 잠금 전에는 데이터 스크립트를 불러오지 않음 |
@@ -41,6 +42,14 @@
   - 입력: `work/hub-deploy/jubo-preview/data/*.json` 의 `offering`(주차 W → 직전 주일 W−7일 헌금) + `build/offering-extra.json`(옛 홈페이지 게시판 `gvch.kr/seclab_offering_board`에서 확인해 옮긴 주차)
   - `admin-data/jubo-extra.js` — 손으로 덧붙이는 주보(`window.JUBO_EXTRA = {issues:[], images:{}}`)
   - 검증 `test_admin.py`, 전 페이지 `smoke_all.py` → `preview/admin-*.jpg`
+
+## 교회 연혁 연도별 페이지 · 사진 넣기 (2027-01-02)
+
+- **원본은 `about.html` 「교회 연혁」 탭 하나** — 전체 연혁표(`.hist .hyear#yYYYY`, 21해 141건)는 그대로 두고, 연도 칩(`.ychips a`)이 `history-YYYY.html` 로 간다. 연혁 내용을 고친 뒤 다시 실행:
+  `python3 tools/build_history_pages.py` → `history-1997.html` … `history-2027.html` (22개, 머리글·약관·푸터는 `about.html` 에서 그대로 가져옴 · 자료가 있는 마지막 해 다음부터 2027까지는 빈 해 페이지 「기록 준비 중」)
+- **사진 자리**: 사진 파일은 `assets/history/<연도>/…`(예: `assets/history/1997/1997-03-23-GV청소년선교회-설립.jpg`)에 넣고, `admin-data/history-photos.js` 의 `window.HISTORY_PHOTOS["연도"]` 배열에 `{ "src": "assets/history/1997/파일.jpg", "cap": "설명" }` 을 적는다. **페이지를 다시 만들 필요 없이** 새로고침하면 `assets/history.js` 가 「YYYY년의 사진」 절에 그린다. 비어 있으면 「YYYY년에 대한 사진은 아직 없습니다」 안내. 자세한 규칙은 `assets/history/README.md`.
+- 새 연도(예: 2028) 페이지: `tools/build_history_pages.py` 의 `OPEN_UNTIL` 을 올리거나 about.html에 그 해 연혁을 넣고 다시 실행. 사진 자료 파일에 그 해 열을 추가.
+- 검증: `LD_LIBRARY_PATH=/workspace/.tools/chromelibs/root/usr/lib/x86_64-linux-gnu python3 tools/verify_history_pages.py local` (또는 `https://gvchurch.kr` 로 라이브) — 연도 페이지 22개·항목 분리·칩·이전/다음 해·사진 자리(빈 안내·주입 시 그림)·390px 넘침 0·콘솔 오류 0, about.html 연혁표·신창목 사임·중직자 목록.
 
 ## 자산
 - `assets/pastor-official.jpg`(박재용 목사 공식 사진), `assets/church-exterior(-clean).jpg`(외관 — 좌우 아파트·전봇대 정리, images 편집), `assets/channel-qr-5.jpg`, `assets/main-video.mp4`(H.264 1280×720, 30초), `assets/yt/*.jpg`(유튜브 썸네일), `assets/btl/btl-app-*.jpg`, `assets/toon/*`, `assets/welcome-step1~3.jpg`, `assets/jubo/*`
