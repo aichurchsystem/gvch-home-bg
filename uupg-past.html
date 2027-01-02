@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>지난 UUPG 중보 — 글로벌비전교회</title>
+<meta name="description" content="글로벌비전교회 선교 소식 — 매주 한 종족씩 UUPG 중보와 2008~2019년 중국·일본·필리핀 선교 현황 지도·연도별 기록">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css">
+<link rel="stylesheet" href="assets/sub.css?v=20261231a">
+</head>
+<body>
+<header class="subhead">
+  <div class="sh-top">
+    <a class="sh-home" href="index.html">← 홈으로</a>
+    <a class="sh-logo" href="index.html" aria-label="글로벌비전교회 홈으로"><img src="assets/logo.png" alt="대한예수교 장로회 글로벌비전교회 Global Vision Presbyterian Church"></a>
+    <span class="sh-spacer"></span>
+  </div>
+  <nav class="sh-nav" aria-label="주메뉴">
+    <ul>
+      <li><a href="index.html#intro">교회소개/안내</a></li>
+      <li><a href="index.html#dawn">새벽예배</a></li>
+      <li><a href="jubo.html">교회 주보</a></li>
+      <li><a href="study.html">성경공부</a></li>
+      <li><a href="uupg.html" class="on">선교 소식</a></li>
+      <li><a href="index.html#books">목사님 저서</a></li>
+      <li><a href="index.html#news">포토앨범</a></li>
+      <li><a href="shorts.html">쇼츠</a></li>
+      <li><a href="index.html#map">오시는 길</a></li>
+      <li><a href="board.html?v=20270102d" class="adm-link">교회 자료실</a></li>
+    </ul>
+  </nav>
+</header>
+<section class="phero">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">홈</a><span>›</span> <a href="uupg.html">선교 소식</a><span>›</span> 지난 UUPG 중보</p>
+    <h1>지난 UUPG <b>중보</b></h1>
+    <p class="plead">2016년 첫 글부터 지금까지 — 매주 한 종족씩 부른 UUPG 중보를 연도별로 찾아볼 수 있는 게시판입니다.</p>
+    <p class="plead"><a href="uupg.html#now">← 이번 주 UUPG 중보 보기</a></p>
+  </div>
+</section>
+<main class="pwrap wrap">
+  <section class="pblock" id="list">
+  <div class="pblock-head"><span class="num">01</span><h2>지난 UUPG 중보</h2><p id="listLead">2016년 첫 글부터 — 전체 회차를 눌러 본문을 보세요</p></div>
+    <div class="uupg-tools">
+      <div class="uupg-chips" id="uupgChips"></div>
+      <input class="uupg-search" id="uupgSearch" type="search" placeholder="종족·나라 이름으로 찾기 (예: 인도, 도디아)" aria-label="UUPG 중보 검색">
+    </div>
+    <div class="uupg-grid" id="uupgGrid"></div>
+    <button type="button" class="uupg-more" id="uupgMore" hidden>더 보기</button>
+    <p class="pnote">※ UUPG 중보는 글로벌비전교회 홈페이지(gvch.kr) UUPG 게시판에 매주 화요일 10시에 새 번호로 올라갑니다. 2026-12-26 옮김 — 전체 <span id="noteCount">548</span>편.</p>
+  </section>
+</main>
+
+<div class="uupg-modal" id="uupgModal" hidden role="dialog" aria-modal="true" aria-labelledby="umTitle">
+  <div class="uupg-modal-box" role="document">
+    <button type="button" class="uupg-modal-close" id="umClose" aria-label="닫기">✕</button>
+    <div id="umBody"></div>
+  </div>
+</div>
+
+<div class="legal">
+  <ul>
+    <li><a href="index.html">개인정보처리방침</a></li>
+    <li><a href="index.html">홈페이지이용약관</a></li>
+    <li><a href="index.html">이메일무단수집거부</a></li>
+  </ul>
+</div>
+<footer class="sfoot">
+  <div class="wrap sf-grid">
+    <div>
+      <h3>글로벌비전교회</h3>
+      <p>
+        <b>담임목사</b> : 박재용　<b>대표전화</b> : 02-429-1318<br>
+        <b>소속</b> : 대한예수교 장로회 백석총회 · 서울강동노회
+      </p>
+    </div>
+    <div>
+      <h3>예배 안내</h3>
+      <p>
+        주일예배 주일 오전 10:45 · 꿈이있는예배 주일 오후 2:00<br>
+        새벽예배 주일~금요일 오전 5:30 · 수요예배 수요일 오후 7:00 · 금요철야예배 금요일 오후 8:00
+      </p>
+    </div>
+  </div>
+  <div class="copy">
+    COPYRIGHT © 글로벌비전교회 ALL RIGHTS RESERVED.
+  </div>
+</footer>
+
+<script src="uupg-data.js"></script>
+<script>
+(function(){
+  var D = window.UUPG || {items:[]};
+  var items = (D.items || []).slice().sort(function(a,b){ return String(b.date||'').localeCompare(String(a.date||'')) || ((b.no||0)-(a.no||0)); });
+  var $ = function(s){ return document.querySelector(s); };
+  var byId = {};
+  items.forEach(function(x){ byId[x.id] = x; });
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function md(s){ return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>'); }
+
+  var total = items.length;
+  var _jc = $('#jumpCount'); if(_jc) _jc.textContent = '(' + total + '편)';
+  var _nc = $('#noteCount'); if(_nc) _nc.textContent = total;
+  $('#listLead').textContent = '2016년 첫 글부터 — 전체 ' + total + '편을 눌러 본문을 보세요 · 2027년이 맨 위에 있습니다';
+
+  function dateLabel(d){
+    var p = String(d||'').split('-');
+    return p.length === 3 ? p[0] + '.' + parseInt(p[1],10) + '.' + parseInt(p[2],10) : (d||'');
+  }
+
+  /* ---------- 목록 ---------- */
+  var filter = 'all', query = '', shown = 60;
+  var yearCount = {};
+  items.forEach(function(x){ var y = (x.date||'').slice(0,4); yearCount[y] = (yearCount[y]||0) + 1; });
+  var years = Object.keys(yearCount).sort().reverse();
+
+  function chips(){
+    var h = '<button type="button" class="uupg-chip' + (filter==='all'?' on':'') + '" data-y="all">전체 <small>(' + total + ')</small></button>';
+    years.forEach(function(y){
+      h += '<button type="button" class="uupg-chip' + (filter===y?' on':'') + '" data-y="' + y + '">' + y + '년 <small>(' + yearCount[y] + ')</small></button>';
+    });
+    $('#uupgChips').innerHTML = h;
+  }
+
+  function matched(){
+    var q = query.trim().toLowerCase();
+    return items.filter(function(x){
+      if(filter !== 'all' && (x.date||'').slice(0,4) !== filter) return false;
+      if(!q) return true;
+      return (x.title || '').toLowerCase().indexOf(q) >= 0;
+    });
+  }
+
+  function card(x){
+    var img = (x.imgs && x.imgs.length)
+      ? '<div class="uc-img"><img src="' + esc(x.imgs[0]) + '" alt="' + esc(x.title) + '" loading="lazy"></div>'
+      : '<div class="uc-img none">사진 없음</div>';
+    return '<button type="button" class="uupg-card" data-id="' + x.id + '">' + img
+      + '<span class="uc-body">'
+      + '<span class="uc-no">' + (x.no ? '제' + x.no + '번째' : 'UUPG') + '</span>'
+      + '<span class="uc-title">' + esc(x.title) + '</span>'
+      + '<span class="uc-date">' + esc(dateLabel(x.date)) + '</span></span></button>';
+  }
+
+  function render(){
+    var arr = matched();
+    var grid = $('#uupgGrid');
+    if(!arr.length){
+      grid.innerHTML = '<p class="uupg-empty">조건에 맞는 UUPG 중보가 없습니다.</p>';
+    } else {
+      grid.innerHTML = arr.slice(0, shown).map(card).join('');
+    }
+    var more = $('#uupgMore');
+    if(arr.length > shown){ more.hidden = false; more.textContent = '더 보기 (' + Math.min(shown, arr.length) + ' / ' + arr.length + ')'; }
+    else more.hidden = true;
+  }
+  $('#uupgChips').addEventListener('click', function(e){
+    var b = e.target.closest('.uupg-chip'); if(!b) return;
+    filter = b.getAttribute('data-y'); shown = 60; chips(); render();
+  });
+  $('#uupgSearch').addEventListener('input', function(e){ query = e.target.value || ''; shown = 60; render(); });
+  $('#uupgMore').addEventListener('click', function(){ shown += 60; render(); });
+
+  /* ---------- 상세 ---------- */
+  function detailHtml(x){
+    var imgs = (x.imgs||[]).map(function(src){ return '<img class="um-img" src="' + esc(src) + '" alt="' + esc(x.title) + '">'; }).join('');
+    var body = (x.b||[]).map(function(b){
+      return b.h ? '<h4 class="um-h">' + esc(b.t) + '</h4>' : '<p class="um-p">' + md(b.t) + '</p>';
+    }).join('');
+    return '<p class="um-kicker">UUPG 중보' + (x.no ? ' · 제' + x.no + '번째' : '') + ' · ' + esc(dateLabel(x.date)) + '</p>'
+      + '<h2 class="um-title" id="umTitle">' + esc(x.title) + '</h2>'
+      + imgs
+      + '<div class="um-body">' + body + '</div>'
+      + '<p class="um-foot"><a href="' + esc(x.url) + '" target="_blank" rel="noopener">교회 홈페이지 원문 게시글 보기 ↗</a></p>';
+  }
+
+  var modal = $('#uupgModal');
+  function openDetail(id, push){
+    var x = byId[id]; if(!x) return;
+    $('#umBody').innerHTML = detailHtml(x);
+    document.querySelectorAll('#umBody .um-img').forEach(function(im){
+      var mark = function(){ if(im.naturalWidth && im.naturalWidth < 340) im.classList.add('sm'); };
+      if(im.complete) mark(); else im.addEventListener('load', mark);
+    });
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    modal.scrollTop = 0;
+    try{ if(push) history.replaceState(null, '', location.pathname + location.hash.split('#')[0] + '#' + id); }catch(e){}
+  }
+  function closeDetail(){
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    try{ history.replaceState(null, '', location.pathname); }catch(e){}
+  }
+  $('#uupgGrid').addEventListener('click', function(e){
+    var b = e.target.closest('.uupg-card'); if(!b) return;
+    openDetail(b.getAttribute('data-id'), true);
+  });
+  $('#umClose').addEventListener('click', closeDetail);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeDetail(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !modal.hidden) closeDetail(); });
+  
+  function openFromHash(){ var h=(location.hash||'').replace('#',''); if(h && byId[h]) openDetail(h, false); }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+})();
+</script>
+</body>
+</html>
