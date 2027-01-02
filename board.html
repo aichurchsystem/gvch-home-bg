@@ -1321,6 +1321,8 @@ A: 답 : …"></textarea></label>
       var h = '<div class="sc-w"><b>' + esc(w.k) + '</b>' + time;
       if(w.k === '꿈이있는예배'){
         if(w.w) h += ' · <span class="sc-t">' + esc(w.w) + '</span>';
+        if(w.t) h += ' 「<span class="sc-t">' + esc(w.t) + '</span>」';
+        if(w.s) h += ' <span class="sc-s">' + esc(w.s) + '</span>';
       } else {
         if(w.g) h += ' <span class="sc-g">' + esc(w.g) + '</span>';
         if(w.t) h += ' 「<span class="sc-t">' + esc(w.t) + '</span>」';
@@ -1624,9 +1626,9 @@ A: 답 : …"></textarea></label>
       loadScript('jubo-images.js?v=20270102d').catch(function(){}),
       loadScript('admin-data/jubo-extra.js').catch(function(){}),
       loadScript('admin-data/board-extra.js').catch(function(){}).then(function(){ if(window.JUBO_IMG) state.imgs = window.JUBO_IMG; }),
-      loadScript('admin-data/dream-plan.js').catch(function(){}),
+      loadScript('admin-data/dream-plan.js?v=20270102a').catch(function(){}),
       loadScript('admin-data/wed-plan.js?v=20270102a').catch(function(){}),
-      loadScript('admin-data/schedule-2027.js?v=20270102f').catch(function(){})
+      loadScript('admin-data/schedule-2027.js?v=20270102g').catch(function(){})
     ];
     Promise.all(jobs).then(function(){
       if(window.JUBO && window.JUBO.issues) state.issues = window.JUBO.issues.slice();
