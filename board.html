@@ -23,6 +23,19 @@
 .legacy-drafts .lg-txt{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;font-size:14.5px;color:#5a4300;}
 .legacy-drafts .lg-it{display:inline-block;margin:4px 6px 0 0;padding:2px 9px;border:1px solid #e3cf9a;border-radius:999px;background:#fff;font-size:12.5px;font-weight:700;color:#5a4300;}
 .legacy-drafts .lg-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+/* 예배 담당 표 */
+.wp-bar{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 10px;}
+.wp-bar b{font-size:17px;font-weight:800;color:#15336b;letter-spacing:-.3px;}
+.wp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.wp-msg{padding:22px 4px;font-size:14.5px;color:#6b7280;text-align:center;}
+.wp-table{width:100%;border-collapse:collapse;min-width:320px;background:#fff;border:1px solid #e3e7ef;border-radius:12px;overflow:hidden;}
+.wp-table th,.wp-table td{border:1px solid #e8ecf3;padding:8px 6px;text-align:center;font-size:13.5px;}
+.wp-table th{background:#f4f7fc;font-weight:800;color:#15336b;font-size:13px;}
+.wp-table tbody th{width:74px;background:#fafbfe;text-align:left;padding-left:9px;white-space:nowrap;}
+.wp-table td{font-weight:700;color:#1f2937;word-break:keep-all;}
+.wp-table td.none{color:#c2c7d2;font-weight:600;}
+.wp-link{margin-top:12px;text-align:center;}
+.wp-link a{color:#1b6f7d;font-weight:800;font-size:14px;text-decoration:none;}
 </style>
 </head>
 <body class="adm-page">
@@ -73,6 +86,7 @@
       <button type="button" class="ms-tab" role="tab" id="btabOfferBtn" aria-controls="btabOffer" aria-selected="false" data-btab="offer">주일 헌금 내역</button>
       <button type="button" class="ms-tab" role="tab" id="btabFinBtn" aria-controls="btabFin" aria-selected="false" data-btab="fin">재정보고 자료실</button>
       <button type="button" class="ms-tab" role="tab" id="btabMonthBtn" aria-controls="btabMonth" aria-selected="false" data-btab="month">자료실</button>
+      <button type="button" class="ms-tab" role="tab" id="btabWorshipBtn" aria-controls="btabWorship" aria-selected="false" data-btab="worship">예배 담당</button>
     </div>
 
     <!-- 주보 자료실 -->
@@ -203,6 +217,25 @@
       </section>
       <p class="ac-ok" id="bMonthOk" role="status"></p>
       <p class="adm-cap" id="bMonthCap"></p>
+    </section>
+
+    <!-- 예배 담당 (교육자 사역 앱과 같은 자료 — 보기 전용) -->
+    <section class="adm-panel" id="btabWorship" role="tabpanel" aria-labelledby="btabWorshipBtn">
+      <div class="ac-head">
+        <div>
+          <p class="adm-kicker2">예배 담당 · 교육자 사역 앱과 같은 자료</p>
+          <h2 class="of-title" id="wpTitle">예배 담당</h2>
+          <p class="of-lead">주일 예배의 <b>기도 · UUPG · 헌금 위원 · 강단물 · 주방 담당 · 설거지 · 청소</b> 담당입니다. 교육자 사역 앱에서 쓰면 여기에 바로 보입니다.</p>
+        </div>
+      </div>
+      <div class="wp-bar">
+        <button type="button" class="adm-btn line sm" id="wpPrev" aria-label="이전 달">◀</button>
+        <b id="wpMonth">—</b>
+        <button type="button" class="adm-btn line sm" id="wpNext" aria-label="다음 달">▶</button>
+      </div>
+      <div class="wp-wrap" id="wpWrap" aria-live="polite"><p class="wp-msg">불러오는 중…</p></div>
+      <p class="adm-cap" id="wpCap"></p>
+      <p class="wp-link"><a href="https://aichurchsystem.github.io/gvch-edu/" target="_blank" rel="noopener">교육자 사역 앱에서 보기 →</a></p>
     </section>
   </section>
 </main>
@@ -485,12 +518,13 @@
   }
 
   /* ---------------- 탭 ---------------- */
-  var TAB_PANEL = { jubo: 'btabJubo', offer: 'btabOffer', fin: 'btabFin', month: 'btabMonth' };
+  var TAB_PANEL = { jubo: 'btabJubo', offer: 'btabOffer', fin: 'btabFin', month: 'btabMonth', worship: 'btabWorship' };
   function setTab(n){
     if(!TAB_PANEL[n]) n = 'jubo';
     state.tab = n;
     $$('.ms-tab[data-btab]').forEach(function(x){ var on = x.getAttribute('data-btab') === n; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
     Object.keys(TAB_PANEL).forEach(function(k){ var p = $('#' + TAB_PANEL[k]); if(p) p.classList.toggle('on', k === n); });
+    if(n === 'worship') wpStart();
   }
   $$('.ms-tab[data-btab]').forEach(function(b){ b.addEventListener('click', function(){ setTab(b.getAttribute('data-btab')); }); });
 
@@ -677,6 +711,78 @@
     });
   });
 
+
+  /* ---------------- 예배 담당 (교육자 사역 앱과 같은 Firestore 문서 — 보기 전용) ----------------
+     문서 gd27/gvch-edu-state · roster["W:YYYY-MM-DD:sunday"] 의 prayer·uupg·offering·water·kitchen·dishes·clean
+     교육자 사역 앱에서 저장하면 이 문서가 바뀌고, 이 화면은 열 때마다 새로 읽는다. */
+  var WP_ROWS = [['prayer','기도'],['uupg','UUPG'],['offering','헌금 위원'],['water','강단물'],['kitchen','주방 담당'],['dishes','설거지'],['clean','청소']];
+  var WP_CFG = { apiKey: 'AIzaSyCajDdfxobtdGQUJDuqMWBQhnorlJe1D_U', authDomain: 'gd27-checkin.firebaseapp.com', projectId: 'gd27-checkin', storageBucket: 'gd27-checkin.firebasestorage.app', messagingSenderId: '333945778892', appId: '1:333945778892:web:7ee328abac7284e403c869' };
+  var WP_FB_SRC = [
+    ['https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js', 'https://aichurchsystem.github.io/gvch-edu/vendor/firebase-app-compat.js'],
+    ['https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js', 'https://aichurchsystem.github.io/gvch-edu/vendor/firebase-auth-compat.js'],
+    ['https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js', 'https://aichurchsystem.github.io/gvch-edu/vendor/firebase-firestore-compat.js']
+  ];
+  var wp = { month: '', roster: {}, loaded: false, loading: false, err: '' };
+  function wpMonthNow(){ var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1); }
+  function wpSundays(ym){
+    var n = new Date(+ym.slice(0,4), +ym.slice(5,7), 0).getDate(), out = [];
+    for(var d = 1; d <= n; d++){ var ds = ym + '-' + pad2(d); if(new Date(+ym.slice(0,4), +ym.slice(5,7)-1, d).getDay() === 0) out.push(ds); }
+    return out;
+  }
+  function wpScript(a, b){
+    return new Promise(function(res){
+      var s = document.createElement('script'); s.src = a; s.async = false;
+      s.onload = function(){ res(); };
+      s.onerror = function(){ var s2 = document.createElement('script'); s2.src = b; s2.async = false; s2.onload = function(){ res(); }; s2.onerror = function(){ res(); }; document.head.appendChild(s2); };
+      document.head.appendChild(s);
+    });
+  }
+  function wpStart(){
+    if(wp.loaded || wp.loading) return;
+    wp.loading = true; wp.err = ''; wpRender();
+    var chain = Promise.resolve();
+    WP_FB_SRC.forEach(function(pair){ chain = chain.then(function(){ return wpScript(pair[0], pair[1]); }); });
+    chain.then(function(){
+      if(!window.firebase || !firebase.firestore) throw new Error('불러오지 못했습니다');
+      if(!firebase.apps || !firebase.apps.length) firebase.initializeApp(WP_CFG);
+      var go = function(){ return firebase.firestore().doc('gd27/gvch-edu-state').get(); };
+      if(firebase.auth){ return firebase.auth().signInAnonymously().catch(function(){}).then(go); }
+      return go();
+    }).then(function(snap){
+      var d = (snap && snap.exists !== false && snap.data) ? (snap.data() || {}) : {};
+      wp.roster = d.roster || {};
+      wp.loaded = true; wp.loading = false;
+      wpRender();
+    }).catch(function(){
+      wp.loading = false; wp.err = '예배 담당을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.';
+      wpRender();
+    });
+  }
+  function wpRender(){
+    var box = $('#wpWrap'); if(!box) return;
+    var ym = wp.month || (wp.month = wpMonthNow());
+    var lbl = $('#wpMonth'); if(lbl) lbl.textContent = ym.slice(0,4) + '년 ' + (+ym.slice(5,7)) + '월';
+    if(!wp.loaded){ box.innerHTML = '<p class="wp-msg">' + esc(wp.err || '불러오는 중…') + '</p>'; return; }
+    var suns = wpSundays(ym);
+    var h = '<table class="wp-table"><thead><tr><th>담당</th>';
+    suns.forEach(function(w, i){ h += '<th>' + (i + 1) + '주<br>' + (+w.slice(5,7)) + '/' + (+w.slice(8,10)) + '</th>'; });
+    h += '</tr></thead><tbody>';
+    WP_ROWS.forEach(function(r){
+      h += '<tr><th>' + esc(r[1]) + '</th>';
+      suns.forEach(function(w){
+        var rec = wp.roster['W:' + w + ':sunday'] || {};
+        var v = String(rec[r[0]] || '').trim();
+        h += '<td' + (v ? '' : ' class="none"') + '>' + esc(v || '—') + '</td>';
+      });
+      h += '</tr>';
+    });
+    h += '</tbody></table>';
+    box.innerHTML = h;
+    var cap = $('#wpCap'); if(cap) cap.textContent = '교육자 사역 앱 「예배 담당자」에 적힌 내용을 그대로 보여 줍니다. 고치실 분은 교육자 사역 앱에서 적어 주세요.';
+  }
+  $('#wpPrev').addEventListener('click', function(){ var ym = wp.month || wpMonthNow(); var d = new Date(+ym.slice(0,4), +ym.slice(5,7) - 2, 1); wp.month = d.getFullYear() + '-' + pad2(d.getMonth() + 1); wpRender(); });
+  $('#wpNext').addEventListener('click', function(){ var ym = wp.month || wpMonthNow(); var d = new Date(+ym.slice(0,4), +ym.slice(5,7), 1); wp.month = d.getFullYear() + '-' + pad2(d.getMonth() + 1); wpRender(); });
+
   /* ---------------- 로그아웃 ---------------- */
   $('#bdOut').addEventListener('click', function(){
     if(state.sess && state.sess.token){ api('logout', { token: state.sess.token }).catch(function(){}); }
@@ -702,6 +808,7 @@
     $('#bdSess').innerHTML = '<span class="adm-role edu">' + esc(sess.office || sess.grade || '회원') + '</span>' + esc(sess.name || '');
     /* 교회 자료실에 들어올 수 있는 분은 누구나 새 글·고치기·지우기를 한다 (2027-01-02) */
     ['#bJuboNew', '#bOfferNew', '#bFinNew', '#bMonthNew'].forEach(function(sel){ var el = $(sel); if(el) el.hidden = false; });
+    if(String(location.hash || '').replace('#','') === 'worship'){ setTab('worship'); }
     var jobs = [
       loadScript('jubo-data.js').catch(function(){}),
       loadScript('jubo-images.js').catch(function(){}),

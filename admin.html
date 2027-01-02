@@ -362,7 +362,7 @@
         <div>
           <p class="adm-kicker2">예배 담당자 · 교육자 사역 앱과 같은 자료</p>
           <h2 class="of-title">예배 담당자</h2>
-          <p class="of-lead">주일 예배의 <b>예배 인도 · 기도 · UUPG · 헌금 위원 · 강단 물 · 주방 담당 · 설거지 담당</b>을 적습니다. 매월 마지막 주일에는 <b>성찬 · 분잔 · 분병 담당자</b>도 함께 적습니다. 여기서 고치면 <b>교육자 사역 앱 「예배」 화면에 바로 보입니다</b>.</p>
+          <p class="of-lead">주일 예배의 <b>예배 인도 · 기도 · UUPG · 헌금 위원 · 강단 물 · 주방 담당 · 설거지 담당 · 청소 담당</b>을 적습니다. 매월 마지막 주일에는 <b>성찬 · 분잔 · 분병 담당자</b>도 함께 적습니다. 여기서 고치면 <b>교육자 사역 앱 「예배」 화면에 바로 보입니다</b>.</p>
         </div>
       </div>
       <div class="rs-bar">
@@ -1961,7 +1961,7 @@
     }
     return '';
   }
-  var RS_HINT = { lead: '이름', prayer: '이름', uupg: 'UUPG', offering: '헌금 위원', water: '이름', kitchen: '이름', dishes: '이름',
+  var RS_HINT = { lead: '이름', prayer: '이름', uupg: 'UUPG', offering: '헌금 위원', water: '이름', kitchen: '이름', dishes: '이름', clean: '이름',
     communion: '성찬 담당자', cup: '분잔 담당자', bread: '분병 담당자', title: '설교 제목', scripture: '본문', preach: '설교자',
     series: '책 이름 (예: 여호수아)', praise: '찬양 담당' };
   function rsPh(code, field, w){
@@ -2013,7 +2013,7 @@
       + (opts.list ? '<span class="rs-quick" role="group" aria-label="교역자 이름 빠른 선택">' + RS_STAFF.map(function(nm){ return '<button type="button" tabindex="-1" data-rs-pick="' + esc(nm) + '">' + esc(nm) + '</button>'; }).join('') + '</span>' : '')
       + '</label>';
   }
-  var WS_SUN = [['lead', '예배 인도', 1], ['prayer', '기도', 1], ['uupg', 'UUPG', 0], ['offering', '헌금 위원', 1, 1], ['water', '강단 물', 1], ['kitchen', '주방 담당', 1, 1], ['dishes', '설거지 담당', 1, 1]];
+  var WS_SUN = [['lead', '예배 인도', 1], ['prayer', '기도', 1], ['uupg', 'UUPG', 0], ['offering', '헌금 위원', 1, 1], ['water', '강단 물', 1], ['kitchen', '주방 담당', 1, 1], ['dishes', '설거지 담당', 1, 1], ['clean', '청소 담당', 1, 1]];
   var WS_LAST = [['communion', '성찬 담당자', 1], ['cup', '분잔 담당자', 1], ['bread', '분병 담당자', 1]];
   var SM_DEF = {
     sunday: [['title', '설교 제목', 0], ['scripture', '설교 본문', 0], ['preach', '설교자', 1]],
