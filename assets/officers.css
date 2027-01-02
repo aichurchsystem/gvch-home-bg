@@ -118,7 +118,8 @@
 .oroster{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:12px 8px;align-items:start;}
 .ogroup{display:flex;flex-direction:column;min-width:0;grid-column:span var(--n,1);}
 /* 2027-01-02 목사님 지시: 1줄은 전임 교역자 4 + 선교사 2(6명)로 끝내고, 협동목사부터 새 줄 */
-.oroster > .ogroup:nth-child(3){grid-column:1 / span var(--n,1);}
+.oroster > .ogroup:nth-child(4){grid-column:1 / span var(--n,1);}
+.oroster > .ogroup:nth-child(6){grid-column:1 / span var(--n,1);}
 .og-h{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.02em;color:#fff;margin:0 0 5px;line-height:1.25;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.55);}
 .og-h::before{content:"";width:3px;height:10px;border-radius:2px;background:#6fd6a8;flex:0 0 auto;}
 .ogrid{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0;}
