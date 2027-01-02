@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#143562">
+<title>성경공부 — 글로벌비전교회</title>
+<meta name="description" content="글로벌비전교회 성경공부 — 하이델베르크 요리문답을 한 주에 한 문항씩 함께 나눕니다. 문항과 답, 해설, 나눔 질문으로 그 주의 말씀을 묵상합니다.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css">
+<link rel="stylesheet" href="assets/sub.css?v=20261231a">
+<link rel="stylesheet" href="assets/study.css?v=20261231a">
+</head>
+<body class="study-page">
+<header class="subhead">
+  <div class="sh-top">
+    <a class="sh-home" href="index.html">← 홈으로</a>
+    <a class="sh-logo" href="index.html" aria-label="글로벌비전교회 홈으로"><img src="assets/logo.png" alt="대한예수교 장로회 글로벌비전교회 Global Vision Presbyterian Church"></a>
+    <span class="sh-spacer"></span>
+  </div>
+  <nav class="sh-nav" aria-label="주메뉴">
+    <ul>
+      <li><a href="index.html#intro">교회소개/안내</a></li>
+      <li><a href="index.html#dawn">새벽예배</a></li>
+      <li><a href="jubo.html">교회 주보</a></li>
+      <li><a href="study.html" class="on">성경공부</a></li>
+      <li><a href="uupg.html">선교 소식</a></li>
+      <li><a href="index.html#books">목사님 저서</a></li>
+      <li><a href="index.html#news">포토앨범</a></li>
+      <li><a href="shorts.html">쇼츠</a></li>
+      <li><a href="index.html#map">오시는 길</a></li>
+      <li><a href="admin.html" class="adm-link">관리자 페이지</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="phero study-hero">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">홈</a><span>›</span>성경공부</p>
+    <p class="st-hero-kicker">HEIDELBERG CATECHISM · A.D. 1563</p>
+    <h1>성경<b>공부</b></h1>
+    <p class="plead">하이델베르크 요리문답을 한 주에 한 문항씩 함께 나눕니다 — 그 주의 문항과 답을 읽고, 해설과 나눔 질문으로 함께 묵상합니다.</p>
+    <ul class="st-hero-tags" aria-label="이 게시판의 구성">
+      <li>매주 한 문항</li>
+      <li>문항과 답</li>
+      <li>해설</li>
+      <li>나눔 질문</li>
+    </ul>
+    <span class="st-seal" aria-hidden="true">
+      <small>HEIDELBERG</small>
+      <b>1563</b>
+      <i>CATECHISM</i>
+    </span>
+  </div>
+</section>
+
+<main class="pwrap wrap st-wrap">
+  <section class="st-board" id="list" aria-label="성경공부 주간 문답">
+    <header class="st-boardhead">
+      <p class="st-band"><b>성경공부</b><small>THE HEIDELBERG CATECHISM · A.D. 1563</small></p>
+      <h2>주간 문답</h2>
+      <p class="st-lead">주보 뒷면 「성경공부」에 실리는 하이델베르크 요리문답을 한 주에 한 문항씩 모아 둡니다. 지금까지 <b id="stCount">0</b>회차가 올라 있습니다. 회차를 누르면 질문과 답이 펼쳐지고, 그 아래에 해설과 나눔 질문이 이어집니다.</p>
+    </header>
+    <div class="st-chips" id="stChips" role="tablist" aria-label="연도 선택"></div>
+    <div class="st-list" id="stList" aria-live="polite"></div>
+    <div class="st-pager" id="stPager" aria-live="polite"></div>
+  </section>
+</main>
+
+<div class="legal">
+  <ul>
+    <li><a href="index.html">개인정보처리방침</a></li>
+    <li><a href="index.html">홈페이지이용약관</a></li>
+    <li><a href="index.html">이메일무단수집거부</a></li>
+  </ul>
+</div>
+<footer class="sfoot">
+  <div class="wrap sf-grid">
+    <div>
+      <h3>글로벌비전교회</h3>
+      <p>
+        <b>담임목사</b> : 박재용　<b>대표전화</b> : 02-429-1318<br>
+        <b>소속</b> : 대한예수교 장로회 백석총회 · 서울강동노회
+      </p>
+    </div>
+    <div>
+      <h3>예배 안내</h3>
+      <p>
+        주일예배 주일 오전 10:45 · 꿈이있는예배 주일 오후 2:00<br>
+        새벽예배 주일~금요일 오전 5:30 · 수요예배 수요일 오후 7:00 · 금요철야예배 금요일 오후 8:00
+      </p>
+    </div>
+  </div>
+  <div class="copy">
+    COPYRIGHT © 글로벌비전교회 ALL RIGHTS RESERVED.
+  </div>
+</footer>
+
+<script src="study-data.js"></script>
+<script>
+(function(){
+  var D = window.STUDY || { items: [] };
+  var PER = 4;
+  var SRV = 'https://gvch-home-api.netlify.app/api';
+  var $ = function(s){ return document.querySelector(s); };
+  var items = (D.items || []).slice();
+  var state = { year: 'all', page: 0, open: null };
+
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function md(s){ return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
+  function paras(txt){
+    return String(txt || '').split(/\n{2,}/).map(function(p){
+      return '<p>' + md(p).replace(/\n/g, '<br>') + '</p>';
+    }).join('');
+  }
+  function fmtDate(week){
+    var m = String(week || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? (m[1] + '년 ' + parseInt(m[2], 10) + '월 ' + parseInt(m[3], 10) + '일') : (week || '');
+  }
+  function norm(it){
+    return {
+      week: String(it.week || ''),
+      weekNo: it.weekNo || '',
+      dateLabel: it.dateLabel || '',
+      no: Number(it.no) || 0,
+      q: String(it.q || ''),
+      a: String(it.a || ''),
+      refs: Array.isArray(it.refs) ? it.refs.slice() : [],
+      explain: String(it.explain || ''),
+      share: Array.isArray(it.share) ? it.share.slice() : []
+    };
+  }
+  function sorted(arr){
+    return arr.slice().sort(function(x, y){
+      if(x.week !== y.week) return x.week < y.week ? 1 : -1;
+      return (x.no || 0) - (y.no || 0);
+    });
+  }
+  function years(){
+    var ys = [];
+    items.forEach(function(it){ var y = it.week.slice(0, 4); if(y && ys.indexOf(y) < 0) ys.push(y); });
+    ys.sort(function(a, b){ return a < b ? 1 : -1; });
+    return ys;
+  }
+  function filtered(){
+    return sorted(items.filter(function(it){ return state.year === 'all' || it.week.slice(0, 4) === state.year; }));
+  }
+
+  /* ---------------------------------------------------------- 연도 칩 */
+  function renderChips(){
+    var ys = years();
+    var h = '<button type="button" class="st-chip' + (state.year === 'all' ? ' on' : '') + '" role="tab" aria-selected="' + (state.year === 'all' ? 'true' : 'false') + '" data-y="all">전체 <small>(' + items.length + ')</small></button>';
+    ys.forEach(function(y){
+      var n = items.filter(function(it){ return it.week.slice(0, 4) === y; }).length;
+      h += '<button type="button" class="st-chip' + (state.year === y ? ' on' : '') + '" role="tab" aria-selected="' + (state.year === y ? 'true' : 'false') + '" data-y="' + y + '">' + y + '년 <small>(' + n + ')</small></button>';
+    });
+    $('#stChips').innerHTML = h;
+  }
+
+  /* ---------------------------------------------------------- 회차 카드 */
+  function cardHTML(it, open){
+    var refs = (it.refs || []).map(function(r){ return '<li>' + esc(r) + '</li>'; }).join('');
+    var hasExpl = !!it.explain;
+    var hasShare = it.share && it.share.length;
+    var noStr = String(it.no);
+    var h = '<article class="st-card' + (open ? ' open' : '') + '" data-w="' + esc(it.week) + '">'
+      + '<button type="button" class="st-cardhead" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="stB-' + esc(it.week) + '">'
+      + '<span class="st-num" aria-hidden="true"><b' + (noStr.length > 2 ? ' class="long"' : '') + '>' + esc(noStr) + '</b><small>문</small></span>'
+      + '<span class="st-cardinfo">'
+      + '<span class="st-meta">'
+      + '<em class="st-year">' + esc(fmtDate(it.week)) + '</em>'
+      + (it.weekNo ? '<em class="st-weekno">' + esc(it.weekNo) + '</em>' : '')
+      + (hasExpl ? '<em class="st-state">해설 수록</em>' : '')
+      + '</span>'
+      + '<strong class="st-q">' + esc(it.q) + '</strong>'
+      + '</span>'
+      + '<span class="st-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>'
+      + '</button>'
+      + '<div class="st-body" id="stB-' + esc(it.week) + '"' + (open ? '' : ' hidden') + '>'
+      + '<div class="st-answer">'
+      + '<div class="st-sec-lab"><span class="st-lab">답</span><span class="st-sub">Answer</span></div>'
+      + '<p class="st-a">' + esc(it.a) + '</p>'
+      + (refs ? '<ol class="st-refs">' + refs + '</ol>' : '')
+      + '</div>'
+      + '<div class="st-cols">'
+      + '<section class="st-sec st-explain">'
+      + '<div class="st-sec-lab"><span class="st-lab gold">해설</span><span class="st-sub">Exposition</span></div>'
+      + (hasExpl ? paras(it.explain)
+                 : '<div class="st-empty"><b>해설 준비 중</b>이 문답의 해설은 아직 올라오지 않았습니다. 해설이 준비되는 대로 이 자리에 실립니다.</div>')
+      + '</section>'
+      + '<section class="st-sec st-share">'
+      + '<div class="st-sec-lab"><span class="st-lab teal">나눔 질문</span><span class="st-sub">Sharing</span></div>'
+      + (hasShare ? '<ol class="st-share-list">' + it.share.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>'
+                 : '<div class="st-empty"><b>나눔 질문 준비 중</b>함께 나눌 질문은 해설과 함께 이 자리에 올라갑니다.</div>')
+      + '</section>'
+      + '</div>'
+      + '</div>'
+      + '</article>';
+    return h;
+  }
+
+  function renderList(){
+    var arr = filtered();
+    var pages = Math.max(1, Math.ceil(arr.length / PER));
+    if(state.page > pages - 1) state.page = pages - 1;
+    if(state.page < 0) state.page = 0;
+    var from = state.page * PER;
+    var pageArr = arr.slice(from, from + PER);
+    $('#stCount').textContent = items.length;
+    var html = pageArr.map(function(it){ return cardHTML(it, state.open === it.week); }).join('');
+    if(!html) html = '<p class="st-list-empty">' + (state.year === 'all' ? '아직 올라온 문답이 없습니다.' : '이 해에 올라온 문답이 없습니다.') + '</p>';
+    $('#stList').innerHTML = html;
+    var pg = $('#stPager');
+    if(arr.length <= PER){
+      pg.className = 'st-pager single';
+      pg.innerHTML = '<span class="st-pg-now">' + (state.year === 'all' ? '전체 ' : state.year + '년 ') + arr.length + '회차</span>';
+    } else {
+      pg.className = 'st-pager';
+      pg.innerHTML = '<button type="button" class="st-pg" data-pg="-1"' + (state.page <= 0 ? ' disabled' : '') + ' aria-label="이전 4회차">‹ 이전</button>'
+        + '<span class="st-pg-now">' + (from + 1) + '–' + Math.min(from + PER, arr.length) + ' / ' + arr.length + '회차<small>' + (state.page + 1) + ' / ' + pages + '쪽</small></span>'
+        + '<button type="button" class="st-pg" data-pg="1"' + (state.page >= pages - 1 ? ' disabled' : '') + ' aria-label="다음 4회차">다음 ›</button>';
+    }
+  }
+
+  function syncUrl(){
+    try{
+      var u = location.pathname + (state.open ? '?w=' + state.open : '') + (location.hash || '');
+      history.replaceState(null, '', u);
+    }catch(e){}
+  }
+
+  /* 쪽을 바꿨을 때 지금 펼친 회차가 그 쪽에 없으면, 그 쪽의 첫 회차를 펼쳐 둔다 (빈 목록만 보이지 않게) */
+  function ensureOpenOnPage(){
+    var arr = filtered();
+    var from = state.page * PER;
+    var pageArr = arr.slice(from, from + PER);
+    var has = false;
+    for(var i = 0; i < pageArr.length; i++){ if(pageArr[i].week === state.open){ has = true; break; } }
+    if(!has) state.open = pageArr.length ? pageArr[0].week : null;
+    syncUrl();
+  }
+
+  /* ---------------------------------------------------------- 이벤트 */
+  $('#stChips').addEventListener('click', function(e){
+    var b = e.target.closest('.st-chip'); if(!b) return;
+    state.year = b.getAttribute('data-y'); state.page = 0;
+    ensureOpenOnPage();
+    renderChips(); renderList();
+  });
+
+  $('#stList').addEventListener('click', function(e){
+    var head = e.target.closest('.st-cardhead'); if(!head) return;
+    var card = head.closest('.st-card');
+    var w = card.getAttribute('data-w');
+    var willOpen = state.open !== w;
+    var body = card.querySelector('.st-body');
+    /* 한 번에 한 회차만 펼친다 */
+    Array.prototype.forEach.call(document.querySelectorAll('#stList .st-card'), function(c){
+      var on = (c === card) && willOpen;
+      c.classList.toggle('open', on);
+      var hd = c.querySelector('.st-cardhead'); if(hd) hd.setAttribute('aria-expanded', on ? 'true' : 'false');
+      var bd = c.querySelector('.st-body'); if(bd) bd.hidden = !on;
+    });
+    state.open = willOpen ? w : null;
+    syncUrl();
+    if(willOpen){
+      var r = card.getBoundingClientRect();
+      if(r.top < 0 || r.top > window.innerHeight * 0.55){
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  });
+
+  $('#stPager').addEventListener('click', function(e){
+    var b = e.target.closest('.st-pg'); if(!b || b.disabled) return;
+    state.page += parseInt(b.getAttribute('data-pg'), 10);
+    ensureOpenOnPage();
+    renderList();
+    var top = $('#list'); if(top) top.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  /* ---------------------------------------------------------- 시작 */
+  items = items.map(norm);
+  var q = '';
+  try{ q = new URLSearchParams(location.search).get('w') || ''; }catch(e){}
+  var init = sorted(items);
+  if(init.length){
+    var found = q && init.filter(function(x){ return x.week === q; })[0];
+    state.open = found ? q : init[0].week;
+    var idx = 0;
+    for(var i = 0; i < init.length; i++){ if(init[i].week === state.open){ idx = i; break; } }
+    state.page = Math.floor(idx / PER);
+  }
+  renderChips();
+  renderList();
+
+  /* 서버(관리자 저장분)가 있으면 겹치는 주일은 서버 쪽으로 바꿔 끼운다 — 없으면 정적 study-data.js 그대로 */
+  function serverMerge(){
+    if(!/^https?:$/.test(location.protocol) || !window.fetch) return;
+    fetch(SRV, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'studyData' }) })
+      .then(function(r){ return r.json(); })
+      .then(function(r){
+        if(!r || !r.ok || !Array.isArray(r.items) || !r.items.length) return;
+        var changed = false;
+        r.items.forEach(function(raw){
+          var it = norm(raw); if(!it.week) return;
+          var hit = null;
+          for(var k = 0; k < items.length; k++){ if(items[k].week === it.week){ hit = k; break; } }
+          if(hit === null){ items.push(it); changed = true; }
+          else if(JSON.stringify(items[hit]) !== JSON.stringify(it)){ items[hit] = it; changed = true; }
+        });
+        if(!changed) return;
+        if(!state.open) state.open = sorted(items)[0].week;
+        renderChips(); renderList();
+      })
+      .catch(function(){});
+  }
+  serverMerge();
+})();
+</script>
+</body>
+</html>

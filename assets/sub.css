@@ -307,6 +307,11 @@ h1,h2,h3,h4,p,blockquote,dl,dd,figure{margin:0;}
   .pm-channels{grid-template-columns:1fr;}
   .sfoot .sf-grid{grid-template-columns:1fr;gap:22px;}
 }
+@media (max-width:860px){
+  /* 머리 메뉴가 한 줄에 다 들어가도록(성경공부 탭 추가, 2026-12-31) — 761~860px 구간 */
+  .sh-nav ul{gap:12px;padding:0 10px;}
+  .sh-nav a{font-size:15.5px;}
+}
 @media (max-width:760px){
   body{font-size:16.5px;}
   .wrap{width:calc(100% - 32px);}
