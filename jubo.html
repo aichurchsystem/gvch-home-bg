@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css">
 <link rel="stylesheet" href="assets/sub.css?v=20261231a">
-<link rel="stylesheet" href="assets/jubo.css">
+<link rel="stylesheet" href="assets/jubo.css?v=20270102a">
 </head>
 <body class="jubo-page">
 <header class="subhead">
@@ -131,6 +131,9 @@
       <div class="jv-side"><span id="jvSideLabel">앞면</span> · <span id="jvPageNum">1 / 2</span></div>
       <p class="jv-hint"><b>화살표</b>나 <b>펼침면</b>을 누르면 책장이 넘어갑니다 — 앞면(알립니다·교회안내·주일예배 순서) / 뒷면(UUPG·성경공부·교회비전)</p>
     </div>
+
+    <!-- 3) 발행본 이미지 모드에서도 함께 보는 글 — 알립니다 · 광고 · 기도제목 / UUPG 중보 / 하이델베르크 주간 문답 해설·나눔 질문 -->
+    <div class="jve" id="jvExtra" hidden aria-label="이번 주 알립니다·해설·나눔 질문·UUPG"></div>
   </section>
 
   <!-- ============================================================ 지난 주보 목록 (주보 게시판) ============================================================ -->
@@ -199,12 +202,20 @@
   </div>
 </footer>
 
-<script src="jubo-data.js"></script>
-<script src="jubo-images.js"></script>
+<script src="jubo-data.js?v=20270102a"></script>
+<script src="jubo-images.js?v=20270102a"></script>
+<script src="study-data.js?v=20270102a"></script>
 <script>
 (function(){
   var D = window.JUBO || {issues:[], times:[]};
   var IMG = window.JUBO_IMG || {};
+  /* 성경공부(하이델베르크) 주간 자료 — study-data.js. 그 주일 주차의 해설(explain)·나눔 질문(share)을 읽는다 */
+  var STUDY_H = (window.STUDY && window.STUDY.docs && window.STUDY.docs.h) || null;
+  function studyWeekOf(week){
+    if(!STUDY_H || !Array.isArray(STUDY_H.weeks)) return null;
+    for(var i = 0; i < STUDY_H.weeks.length; i++){ if(STUDY_H.weeks[i] && STUDY_H.weeks[i].week === week) return STUDY_H.weeks[i]; }
+    return null;
+  }
   /* 주보 PPT 파일 — 날짜별. 없으면 PPT 탭은 숨김 */
   var PPT = {'2026-12-27':'assets/jubo/ppt/jubo-2026-12-27.pptx'};
   var $ = function(s){ return document.querySelector(s); };
@@ -423,6 +434,59 @@
     n.textContent = notice; n.hidden = !notice;
   }
 
+  /* ---- 발행본 이미지 모드에서도 보이는 이번 주 글: 알립니다·광고·기도제목 / UUPG 중보 / 하이델베르크 해설·나눔 질문 ----
+     글씨 재구성 판(txt)은 펼침면 안에 이미 들어 있으므로 CSS 로 감춘다(#viewer[data-mode="txt"] .jve). */
+  function renderExtra(d){
+    var box = $('#jvExtra'); if(!box) return;
+    var h = '';
+    var ns = (d.notices || []).filter(function(g){ return g && (g.it || []).length; });
+    if(ns.length){
+      h += '<section class="jve-sec jve-news"><h3 class="jve-band">알립니다 <small>· 광고 · 기도제목</small></h3>';
+      ns.forEach(function(g){ h += '<div class="jve-g"><h4>' + esc(g.t) + '</h4><ul>' + (g.it || []).map(function(x){ return '<li>' + md(x) + '</li>'; }).join('') + '</ul></div>'; });
+      h += '</section>';
+    }
+    var u = d.uupg || {};
+    if(u.t){
+      h += '<section class="jve-sec jve-uupg"><h3 class="jve-band">UUPG 중보 <small>Unreached Unengaged People Group</small></h3>'
+        + '<p class="jve-uupg-t">' + esc(u.t) + (u.en ? ' <span>' + esc(u.en) + '</span>' : '') + '</p>'
+        + (u.img ? '<img class="jve-uupg-img" src="' + esc(u.img) + '" alt="' + esc(u.t) + '" loading="lazy">' : '')
+        + (u.b || []).map(function(p){ return '<p>' + esc(p) + '</p>'; }).join('')
+        + (u.src ? '<p class="jve-src">' + esc(u.src) + '</p>' : '')
+        + '</section>';
+    }
+    /* 하이델베르크 주간 문답 — study-data.js 의 그 주일 주차(제1·2문 …)를 먼저 읽고,
+       없으면 jubo-data.js 의 cat(묻고 답·해설·나눔 질문)을 그대로 쓴다. */
+    var wk = studyWeekOf(d.week);
+    var qs = [];
+    if(wk && (wk.questions || []).length){
+      qs = wk.questions.map(function(q){ return { no: q.no, q: q.q, a: q.a, explain: q.explain || '', share: q.share || [] }; });
+    } else if(d.cat && d.cat.q){
+      qs = [{ no: '', wk: d.cat.wk || '', q: d.cat.q, a: d.cat.a || '', explain: d.cat.explain || '', share: d.cat.share || [] }];
+    }
+    if(qs.length){
+      h += '<section class="jve-sec jve-study"><h3 class="jve-band">하이델베르크 주간 문답' + ((wk && wk.title) ? ' <small>· ' + esc(wk.title) + '</small>' : '') + '</h3>';
+      if(wk && wk.intro) h += '<p class="jve-intro">' + esc(wk.intro) + '</p>';
+      qs.forEach(function(q){
+        var lab = q.no ? ('제 ' + q.no + ' 문') : (q.wk || '');
+        h += '<div class="jve-q">'
+          + (lab ? '<p class="jve-qno">' + esc(lab) + '</p>' : '')
+          + '<p class="jve-qt">' + esc(q.q) + '</p>'
+          + '<p class="jve-a">' + esc(q.a) + '</p>';
+        if(q.explain){
+          h += '<div class="jve-explain"><b class="jve-badge">해설</b>'
+            + String(q.explain).split(/\n{2,}/).map(function(x){ return '<p>' + esc(x.trim()).replace(/\n/g, '<br>') + '</p>'; }).join('') + '</div>';
+        }
+        if(q.share && q.share.length){
+          h += '<div class="jve-share"><b class="jve-badge t">나눔 질문</b><ol>' + q.share.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>';
+        }
+        h += '</div>';
+      });
+      h += '</section>';
+    }
+    box.innerHTML = h;
+    box.hidden = !h;
+  }
+
   function renderIssue(){
     var d = cur(); if(!d) return;
     var v = $('#viewer');
@@ -448,6 +512,7 @@
     }
     /* 목록 활성 표시 */
     $$('#jlistGrid .jli').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-w') === d.week); });
+    renderExtra(d);
   }
 
   function selectIssue(w, scroll){
@@ -654,6 +719,15 @@
       it.order = Array.isArray(it.order) ? it.order : [];
       it.notices = Array.isArray(it.notices) ? it.notices : [];
       it.uupg = (it.uupg && typeof it.uupg === 'object') ? it.uupg : {};
+      /* 서버 저장분에 없는 해설·나눔 질문·참고구절은 정적 jubo-data.js 값에서 채운다(서버는 cat 의 묻고 답만 저장하므로) */
+      if(it.cat && typeof it.cat === 'object'){
+        var oc = byWeek[it.week] && byWeek[it.week].cat;
+        if(oc){
+          if(!it.cat.explain && oc.explain) it.cat.explain = oc.explain;
+          if((!it.cat.share || !it.cat.share.length) && oc.share && oc.share.length) it.cat.share = oc.share;
+          if((!it.cat.refs || !it.cat.refs.length) && oc.refs && oc.refs.length) it.cat.refs = oc.refs;
+        }
+      }
       if(!it.dateLabel){
         var m = it.week.match(/^(\d{4})-(\d{2})-(\d{2})$/);
         it.dateLabel = m ? (m[1] + '. ' + parseInt(m[2], 10) + '. ' + parseInt(m[3], 10)) : it.week;
