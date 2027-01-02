@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css">
 <link rel="stylesheet" href="assets/sub.css?v=20261231a">
-<link rel="stylesheet" href="assets/jubo.css?v=20270102a">
+<link rel="stylesheet" href="assets/jubo.css?v=20270102b">
 </head>
 <body class="jubo-page">
 <header class="subhead">
@@ -202,7 +202,7 @@
   </div>
 </footer>
 
-<script src="jubo-data.js?v=20270102d"></script>
+<script src="jubo-data.js?v=20270102e"></script>
 <script src="jubo-images.js?v=20270102d"></script>
 <script src="study-data.js?v=20270102a"></script>
 <script>
@@ -301,17 +301,19 @@
   function pUupg(d){
     var u = d.uupg;
     if(!u || !u.t){
-      return '<div class="sp-panel p-uupg"><div class="pu-band">UUPG를 위한 기도 <small>Unreached Unengaged People Group</small></div>'
+      return '<div class="sp-panel p-uupg"><div class="pu-band">UUPG를 위한 기도</div>'
         + '<p class="pu-empty">이 주의 UUPG 중보 제목은 정리되어 있지 않습니다. 원문 주보에서 확인해 주세요.</p>'
         + (d.post?'<a class="pu-post" href="'+esc(d.post)+'" target="_blank" rel="noopener">원문 주보 보기 ↗</a>':'') + '</div>';
     }
     var img = u.img ? '<img class="pu-img" src="'+esc(u.img)+'" alt="'+esc(u.t)+'" loading="lazy">' : '';
+    var map = u.map ? '<figure class="pu-map"><img src="'+esc(u.map)+'" alt="'+esc(u.t)+' 분포 지도" loading="lazy"><figcaption>분포 지도 — Joshua Project</figcaption></figure>' : '';
     var body = (u.b||[]).map(function(p){ return '<p>'+esc(p)+'</p>'; }).join('');
     return '<div class="sp-panel p-uupg">'
-      + '<div class="pu-band">UUPG를 위한 기도 <small>Unreached Unengaged People Group</small></div>'
+      + '<div class="pu-band">UUPG를 위한 기도</div>'
       + '<p class="pu-note">복음화율이 2% 이하인 미전도 종족은 6,800개, 인구는 약 40억 명에 이릅니다.</p>'
       + '<h3 class="pu-title">'+esc(u.t)+'<span>'+esc(u.en||'')+'</span></h3>'
       + img
+      + map
       + (body ? '<div class="pu-body">'+body+'</div>' : '<p class="pu-empty">이 회차의 종족 설명 본문은 정리되어 있지 않습니다. 원문 주보에서 확인해 주세요.</p>')
       + (u.src ? '<p class="pu-src">'+esc(u.src)+'</p>' : '')
       + '</div>';
@@ -447,9 +449,10 @@
     }
     var u = d.uupg || {};
     if(u.t){
-      h += '<section class="jve-sec jve-uupg"><h3 class="jve-band">UUPG 중보 <small>Unreached Unengaged People Group</small></h3>'
+      h += '<section class="jve-sec jve-uupg"><h3 class="jve-band">UUPG 중보</h3>'
         + '<p class="jve-uupg-t">' + esc(u.t) + (u.en ? ' <span>' + esc(u.en) + '</span>' : '') + '</p>'
         + (u.img ? '<img class="jve-uupg-img" src="' + esc(u.img) + '" alt="' + esc(u.t) + '" loading="lazy">' : '')
+        + (u.map ? '<img class="jve-uupg-map" src="' + esc(u.map) + '" alt="' + esc(u.t) + ' 분포 지도" loading="lazy">' : '')
         + (u.b || []).map(function(p){ return '<p>' + esc(p) + '</p>'; }).join('')
         + (u.src ? '<p class="jve-src">' + esc(u.src) + '</p>' : '')
         + '</section>';
@@ -743,6 +746,9 @@
           var changed = false;
           r.items.forEach(function(raw){
             var it = normIssue(raw); if(!it.week) return;
+            var st = byWeek[it.week];
+            if(st && st.uupg && st.uupg.map && !(it.uupg && it.uupg.map)){ it.uupg = Object.assign({}, it.uupg || {}, { map: st.uupg.map }); }
+            if(st && st.uupg && st.uupg.img && !(it.uupg && it.uupg.img)){ it.uupg = Object.assign({}, it.uupg || {}, { img: st.uupg.img }); }
             var hit = -1;
             for(var k = 0; k < issues.length; k++){ if(issues[k].week === it.week){ hit = k; break; } }
             if(hit >= 0) issues[hit] = it; else issues.push(it);
