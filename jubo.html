@@ -242,19 +242,24 @@
     (d.notices||[]).forEach(function(g){
       news += '<div class="ng"><h4>'+esc(g.t)+'</h4><ul>'+g.it.map(function(x){ return '<li>'+md(x)+'</li>'; }).join('')+'</ul></div>';
     });
+    /* 관리자·자료실에서 간단히 올린 주보의 「메모」(body) — 있으면 알립니다 맨 위에 보여 준다 */
+    if(d.body && String(d.body).trim()){
+      var bl = String(d.body).split(/\n+/).map(function(x){ return x.trim(); }).filter(Boolean);
+      news = '<div class="ng"><h4>주보 메모</h4><ul>' + bl.map(function(x){ return '<li>' + md(x) + '</li>'; }).join('') + '</ul></div>' + news;
+    }
     if(!news) news = '<p class="pn-empty">이 주의 알립니다 내용은 정리되어 있지 않습니다. 원문 주보를 확인해 주세요.</p>';
     return '<div class="sp-panel p-news">'
-      + '<div class="sp-mast"><span>글로벌비전교회</span><span>'+esc(d.issue)+' · '+esc(d.dateLabel)+'</span></div>'
+      + '<div class="sp-mast"><span>글로벌비전교회</span><span>'+esc(d.issue||'')+' · '+esc(d.dateLabel||'')+'</span></div>'
       + '<h3 class="pn-title">알립니다 <em>· 교우소식</em></h3>'
       + '<div class="pn-news">'+news+'</div>'
-      + '<p class="pn-motto">표어 · '+esc(d.motto[0])+' <span>('+esc(d.motto[1])+')</span></p>'
+      + ((d.motto && d.motto[0]) ? '<p class="pn-motto">표어 · '+esc(d.motto[0])+' <span>('+esc(d.motto[1]||'')+')</span></p>' : '')
       + '</div>';
   }
   function pGuide(d){
     var times = TIMES.map(function(t){ return '<li><b>'+esc(t.k)+'</b><span>'+esc(t.v)+'</span></li>'; }).join('');
     return '<div class="sp-panel p-guide">'
       + '<p class="pg-kicker">교회안내 <em>· 상담사역</em></p>'
-      + '<h3 class="pg-motto">'+esc(d.motto[0])+'</h3>'
+      + ((d.motto && d.motto[0]) ? '<h3 class="pg-motto">'+esc(d.motto[0])+'</h3>' : '')
       + (d.intro ? '<p class="pg-intro">'+md(d.intro)+'</p>' : '')
       + '<div class="pg-times"><h4 class="pg-h">예배 시간 안내 <small>WORSHIP TIMES</small></h4><ul>'+times+'</ul></div>'
       + '<div class="pg-place"><h4 class="pg-h">오시는 길 <small>DIRECTIONS</small></h4>'
@@ -302,9 +307,14 @@
   }
   function pStudy(d){
     var c = d.cat;
+    /* 해설(explain) — 빈 줄로 문단을 나눈다 · 나눔 질문(share) — 번호 목록 */
+    var expl = (c && c.explain) ? String(c.explain).split(/\n{2,}/).map(function(x){ return '<p>'+esc(x.trim()).replace(/\n/g,'<br>')+'</p>'; }).join('') : '';
+    var share = (c && c.share && c.share.length) ? '<div class="ps-share"><b class="ps-share-h">나눔 질문</b><ol>'+c.share.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ol></div>' : '';
     var body = c
       ? '<p class="ps-week">'+esc(c.wk)+'</p><p class="ps-q">'+esc(c.q)+'</p><p class="ps-a">'+esc(c.a)+'</p>'
         + ((c.refs&&c.refs.length) ? '<ol class="ps-refs">'+c.refs.map(function(r){ return '<li>'+esc(r)+'</li>'; }).join('')+'</ol>' : '')
+        + (expl ? '<div class="ps-explain"><b class="ps-explain-h">해설</b>'+expl+'</div>' : '')
+        + share
       : '<p class="ps-empty">이 회차의 하이델베르그 교리문답 본문은 정리되어 있지 않습니다. 원문 주보에서 확인해 주세요.</p>';
     return '<div class="sp-panel p-study"><div class="ps-band">성경공부 <small>The Heidelberg Catechism A.D.1563</small></div>'
       + '<h3 class="ps-title">하이델베르그 교리문답</h3>'+body+'</div>';
@@ -633,6 +643,51 @@
     renderIssue();
     if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ if($('#viewer').getAttribute('data-mode') === 'txt') fit(); }); }
     setTimeout(function(){ if($('#viewer').getAttribute('data-mode') === 'txt') fit(); }, 300);
+
+    /* 서버 저장분(관리자 「새 주보 올리기」 → data:jubo)을 정적 주보(jubo-data.js) 위에 덧입힌다 —
+       같은 주차는 서버 쪽이 이기고, 새 주차는 목록 맨 위에 붙는다. 서버가 없거나 비면 정적 주보 그대로. */
+    function normIssue(raw){
+      var it = {}; for(var k in raw) it[k] = raw[k];
+      it.week = String(it.week || '');
+      var mo = Array.isArray(it.motto) ? it.motto : [];
+      it.motto = [mo[0] || '', mo[1] || ''];
+      it.order = Array.isArray(it.order) ? it.order : [];
+      it.notices = Array.isArray(it.notices) ? it.notices : [];
+      it.uupg = (it.uupg && typeof it.uupg === 'object') ? it.uupg : {};
+      if(!it.dateLabel){
+        var m = it.week.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        it.dateLabel = m ? (m[1] + '. ' + parseInt(m[2], 10) + '. ' + parseInt(m[3], 10)) : it.week;
+      }
+      return it;
+    }
+    function serverMerge(){
+      if(!/^https?:$/.test(location.protocol) || !window.fetch) return;
+      fetch('https://api.gvchurch.kr/api', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'juboData' }) })
+        .then(function(r){ return r.json(); })
+        .then(function(r){
+          if(!r || !r.ok || !Array.isArray(r.items) || !r.items.length) return;
+          var changed = false;
+          r.items.forEach(function(raw){
+            var it = normIssue(raw); if(!it.week) return;
+            var hit = -1;
+            for(var k = 0; k < issues.length; k++){ if(issues[k].week === it.week){ hit = k; break; } }
+            if(hit >= 0) issues[hit] = it; else issues.push(it);
+            changed = true;
+          });
+          if(!changed) return;
+          issues.sort(function(a, b){ return (a.week || '') < (b.week || '') ? 1 : -1; });
+          byWeek = {};
+          issues.forEach(function(x){ byWeek[x.week] = x; });
+          yearCount = {};
+          issues.forEach(function(d){ var y = d.week.slice(0, 4); yearCount[y] = (yearCount[y] || 0) + 1; });
+          years = Object.keys(yearCount).sort().reverse();
+          if(q && byWeek[q]) state.week = q;
+          else if(!state.week || !byWeek[state.week]) state.week = latestImgWeek || issues[0].week;
+          renderChips(); renderList(); renderIssue();
+        })
+        .catch(function(){});
+    }
+    serverMerge();
   }
 })();
 </script>

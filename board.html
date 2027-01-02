@@ -16,6 +16,14 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css">
 <link rel="stylesheet" href="assets/sub.css?v=20261230e">
 <link rel="stylesheet" href="assets/admin.css?v=20261230f">
+<style>
+/* 예전 「임시 저장」(localStorage) 안내 띠 */
+.legacy-drafts{margin:0 0 16px;padding:14px 16px;border:1.5px solid #e3b341;border-radius:14px;background:#fffaf0;}
+.legacy-drafts[hidden]{display:none;}
+.legacy-drafts .lg-txt{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;font-size:14.5px;color:#5a4300;}
+.legacy-drafts .lg-it{display:inline-block;margin:4px 6px 0 0;padding:2px 9px;border:1px solid #e3cf9a;border-radius:999px;background:#fff;font-size:12.5px;font-weight:700;color:#5a4300;}
+.legacy-drafts .lg-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+</style>
 </head>
 <body class="adm-page">
 
@@ -59,6 +67,12 @@
       </div>
     </div>
 
+    <div class="legacy-drafts" id="legacyBar" hidden>
+      <div class="lg-txt"><b>예전 「임시 저장」으로 이 브라우저에만 남아 있던 글이 있습니다. 아직 홈페이지에는 안 올라갔습니다.</b><span id="legacyList"></span></div>
+      <div class="lg-acts"><a class="adm-btn sm" href="admin.html" style="text-decoration:none;">관리자 페이지에서 서버로 올리기</a></div>
+    </div>
+    <p class="adm-cap" id="bdWriteNote" hidden>새 글 올리기는 목사님(마스터) 계정에서만 저장됩니다. (관리자 페이지에서 로그인)</p>
+
     <div class="ms-tabs adm-tabs" role="tablist" aria-label="교회 자료실 메뉴">
       <button type="button" class="ms-tab on" role="tab" id="btabJuboBtn" aria-controls="btabJubo" aria-selected="true" data-btab="jubo">주보 자료실</button>
       <button type="button" class="ms-tab" role="tab" id="btabOfferBtn" aria-controls="btabOffer" aria-selected="false" data-btab="offer">주일 헌금 내역</button>
@@ -76,7 +90,7 @@
       <div class="bd-table" id="bJuboList" aria-label="주보 목록"></div>
       <div class="bd-detail" id="bJuboDetail" aria-live="polite"></div>
       <section class="nw-card" id="bJuboCard" hidden aria-label="새 주보 올리기">
-        <div class="nw-head"><h3>새 주보 올리기</h3><span>여기서 저장한 주보는 <b>이 브라우저에만</b> 임시로 남습니다. 실제 홈페이지 반영은 관리자 페이지의 「새 주보 올리기」로 올립니다.</span></div>
+        <div class="nw-head"><h3>새 주보 올리기</h3><span>여기에 적은 주보는 저장하면 바로 서버에 올라가 <b>홈페이지 「교회 주보」</b>에 게시됩니다. 같은 주차를 다시 저장하면 고쳐 씁니다.</span></div>
         <div class="nw-grid nw-two">
           <label>주차 (주일 날짜)<input type="date" id="bJuboWeek"></label>
           <label>설교 제목<input id="bJuboSermon"></label>
@@ -84,11 +98,12 @@
         <label class="nw-full">성경 본문<input id="bJuboScripture" placeholder="사무엘하 14:1-10"></label>
         <label class="nw-full">메모<textarea id="bJuboBody" rows="4" placeholder="주보 내용 메모"></textarea></label>
         <div class="nw-actions">
-          <button type="button" class="adm-btn" id="bJuboSave">임시 저장</button>
+          <button type="button" class="adm-btn" id="bJuboSave">저장해서 게시하기</button>
           <button type="button" class="adm-btn line" id="bJuboCancel">닫기</button>
         </div>
         <p class="adm-err" id="bJuboErr" role="alert"></p>
       </section>
+      <p class="ac-ok" id="bJuboOk" role="status"></p>
       <p class="adm-cap" id="bJuboCap"></p>
     </section>
 
@@ -114,7 +129,7 @@
         <div class="bd-table" id="bOfferList" aria-label="주일 헌금 내역 목록"></div>
         <div class="bd-detail" id="bOfferDetail" aria-live="polite"></div>
         <section class="nw-card" id="bOfferCard" hidden aria-label="새 헌금 내역 올리기">
-          <div class="nw-head"><h3>새 헌금 내역 올리기</h3><span>여기서 저장한 헌금 내역은 <b>이 브라우저에만</b> 임시로 남습니다. 금액은 적지 않고 구분과 성명만 적습니다.</span></div>
+          <div class="nw-head"><h3>새 헌금 내역 올리기</h3><span>여기에 적은 헌금 내역은 저장하면 바로 서버에 올라가 <b>홈페이지 교회 자료실 「주일 헌금 내역」</b>에 게시됩니다. 금액은 적지 않고 구분과 성명만 적습니다.</span></div>
           <div class="nw-grid nw-two">
             <label>주일 날짜<input type="date" id="bOfferDate"></label>
           </div>
@@ -122,11 +137,12 @@
             <textarea id="bOfferText" rows="8" placeholder="주일헌금: 박재용, 전자옥, 김성미&#10;십일조: 박재용(전자옥)&#10;감사헌금: 박재용"></textarea>
           </label>
           <div class="nw-actions">
-            <button type="button" class="adm-btn" id="bOfferSave">임시 저장</button>
+            <button type="button" class="adm-btn" id="bOfferSave">저장해서 게시하기</button>
             <button type="button" class="adm-btn line" id="bOfferCancel">닫기</button>
           </div>
           <p class="adm-err" id="bOfferErr" role="alert"></p>
         </section>
+        <p class="ac-ok" id="bOfferOk" role="status"></p>
         <p class="adm-cap" id="bOfferCap"></p>
       </div>
     </section>
@@ -140,18 +156,19 @@
       <div class="bd-table" id="bFinList" aria-label="재정보고 자료실 목록"></div>
       <div class="bd-detail" id="bFinDetail" aria-live="polite"></div>
       <section class="nw-card" id="bFinCard" hidden aria-label="재정보고 새 글">
-        <div class="nw-head"><h3>재정보고 자료실 새 글</h3><span>여기서 저장한 글은 <b>이 브라우저에만</b> 임시로 남습니다.</span></div>
+        <div class="nw-head"><h3>재정보고 자료실 새 글</h3><span>여기에 적은 글은 저장하면 바로 서버에 올라가 <b>홈페이지 교회 자료실 「재정보고 자료실」</b>에 게시됩니다.</span></div>
         <div class="nw-grid nw-two">
           <label>날짜<input type="date" id="bFinDate"></label>
           <label>제목<input id="bFinTitle" placeholder="예) 2026년 12월 20일 재정보고"></label>
         </div>
         <label class="nw-full">내용 · 메모<textarea id="bFinBody" rows="5" placeholder="재정보고 요약, 첨부 안내"></textarea></label>
         <div class="nw-actions">
-          <button type="button" class="adm-btn" id="bFinSave">임시 저장</button>
+          <button type="button" class="adm-btn" id="bFinSave">저장해서 게시하기</button>
           <button type="button" class="adm-btn line" id="bFinCancel">닫기</button>
         </div>
         <p class="adm-err" id="bFinErr" role="alert"></p>
       </section>
+      <p class="ac-ok" id="bFinOk" role="status"></p>
       <p class="adm-cap" id="bFinCap"></p>
     </section>
 
@@ -177,18 +194,19 @@
       <div class="bd-table" id="bMonthList" aria-label="자료실 목록"></div>
       <div class="bd-detail" id="bMonthDetail" aria-live="polite"></div>
       <section class="nw-card" id="bMonthCard" hidden aria-label="자료실 새 글">
-        <div class="nw-head"><h3>자료실 새 글</h3><span>여기서 저장한 글은 <b>이 브라우저에만</b> 임시로 남습니다.</span></div>
+        <div class="nw-head"><h3>자료실 새 글</h3><span>여기에 적은 글은 저장하면 바로 서버에 올라가 <b>홈페이지 교회 자료실 「자료실」</b>에 게시됩니다.</span></div>
         <div class="nw-grid nw-two">
           <label>날짜<input type="date" id="bMonthDate"></label>
           <label>제목<input id="bMonthTitle" placeholder="예) 자료실 안내"></label>
         </div>
         <label class="nw-full">내용 · 메모<textarea id="bMonthBody" rows="5" placeholder="자료실 내용"></textarea></label>
         <div class="nw-actions">
-          <button type="button" class="adm-btn" id="bMonthSave">임시 저장</button>
+          <button type="button" class="adm-btn" id="bMonthSave">저장해서 게시하기</button>
           <button type="button" class="adm-btn line" id="bMonthCancel">닫기</button>
         </div>
         <p class="adm-err" id="bMonthErr" role="alert"></p>
       </section>
+      <p class="ac-ok" id="bMonthOk" role="status"></p>
       <p class="adm-cap" id="bMonthCap"></p>
     </section>
   </section>
@@ -199,15 +217,17 @@
   'use strict';
   var $ = function(s, c){ return (c || document).querySelector(s); };
   var $$ = function(s, c){ return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
-  var API = 'https://gvch-home-api.netlify.app/api';
+  var API = 'https://api.gvchurch.kr/api';
   var SESSION_KEY = 'gvch_session_v1';
   var OFFICES = ['사모', '목사', '전도사', '강도사', '간사'];
   var DRAFT = {
     jubo: 'gvch_board_jubo_v1', offer: 'gvch_board_offer_v1', fin: 'gvch_board_fin_v1', month: 'gvch_board_month_v1'
-  };
+  };   /* 예전 「임시 저장」 키 — 이제 새로 쓰지 않는다. 남아 있으면 안내 띠만 띄운다(서버로 올리기는 admin.html 에서) */
+  var LEGACY_ADM = { jubo: 'gvch_adm_jubo_v1', offer: 'gvch_adm_offering_v1', fin: 'gvch_adm_fin_v1', month: 'gvch_adm_month_v1' };
   var OFFER_SS_KEY = 'gvch_board_offer_pass_v1';   /* 주일 헌금 내역 — 이 탭에서 연 자료실 암호(성공한 뒤에만) */
   var dataLoaded = false;
-  var state = { sess: null, issues: [], imgs: {}, days: [], year: 'all', q: '', week: '', ofQ: '', ofDate: '', finQ: '', finSel: '', monthQ: '', monthSel: '', tab: 'jubo', serverOffer: false, serverDays: [], encDays: [], offerUnlocked: false };
+  var state = { sess: null, issues: [], imgs: {}, days: [], year: 'all', q: '', week: '', ofQ: '', ofDate: '', finQ: '', finSel: '', monthQ: '', monthSel: '', tab: 'jubo', serverOffer: false, serverDays: [], encDays: [], offerUnlocked: false,
+    serverJubo: [], serverFin: [], serverMonth: [] };
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function md(s){ return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
@@ -216,7 +236,14 @@
 
   function lsGet(k){ try{ return JSON.parse(localStorage.getItem(k) || '[]') || []; }catch(e){ return []; } }
   function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
-  function readSess(){ try{ var s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); return (s && s.name) ? s : null; }catch(e){ return null; } }
+  function readSess(){
+    try{ var s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); if(s && s.name) return s; }catch(e){}
+    /* 관리자 페이지에서 목사님(마스터)으로 들어와 이 탭에서 넘어오면 그 로그인을 그대로 쓴다 */
+    try{ var a = JSON.parse(sessionStorage.getItem('gvch_adm_sess') || 'null'); if(a && a.token && a.role === 'master') return { name: a.name || '박재용 목사', office: '', grade: '마스터', role: 'master', token: a.token, authorName: a.authorName || '관리자', adminAccess: true }; }catch(e){}
+    try{ var k = JSON.parse(localStorage.getItem('gvch_adm_keep') || 'null'); if(k && k.token && k.role === 'master') return { name: k.name || '박재용 목사', office: '', grade: '마스터', role: 'master', token: k.token, authorName: k.authorName || '관리자', adminAccess: true }; }catch(e){}
+    return null;
+  }
+  function isMaster(){ return !!(state.sess && state.sess.role === 'master'); }
 
   function api(action, payload){
     var body = JSON.stringify(Object.assign({ action: action }, payload || {}));
@@ -276,8 +303,8 @@
     var arr = filteredIssues(), total = state.issues.length;
     var rows = arr.map(function(it){
       var idx = state.issues.indexOf(it);
-      var tag = it._draft ? '임시' : (state.imgs[it.week] ? '발행본' : '');
-      return { k: it.week, num: total - idx, title: issueLabel(it) + (it.issue ? ' [' + esc(it.issue) + ']' : '') + (it.sermon ? ' · ' + it.sermon : ''), date: fmtDot(it.week), tag: tag, tagCls: it._draft ? 'draft' : '' };
+      var tag = state.imgs[it.week] ? '발행본' : '';
+      return { k: it.week, num: total - idx, title: issueLabel(it) + (it.issue ? ' [' + esc(it.issue) + ']' : '') + (it.sermon ? ' · ' + it.sermon : ''), date: fmtDot(it.week), tag: tag, tagCls: '' };
     });
     boardRows('#bJuboList', rows, state.week);
     $('#bJuboCap').textContent = '전체 ' + state.issues.length + '회 · 보이는 주보 ' + arr.length + '회';
@@ -291,15 +318,15 @@
       + '<h2 class="jbd-title">' + esc(it.sermon || '') + '</h2>'
       + '<p class="jbd-sub">' + esc(it.scripture || '') + (it.preacher ? ' · ' + esc(it.preacher) : '') + (it.time ? ' · ' + esc(it.time) : '') + (it.place ? ' · ' + esc(it.place) : '') + '</p>'
       + ((it.motto && it.motto[0]) ? '<p class="jbd-motto">표어 · ' + esc(it.motto[0]) + ' <span>' + esc(it.motto[1] || '') + '</span></p>' : '')
-      + '<p class="jbd-by">작성자 · <b>' + esc(it.by || '관리자') + '</b>' + (it._draft ? ' · 임시(이 브라우저)' : '') + '</p></header>';
-    if(it._draft && it.body) h += '<section class="jbd-sec"><p class="jbd-p">' + md(it.body).replace(/\n/g, '<br>') + '</p></section>';
+      + '<p class="jbd-by">작성자 · <b>' + esc(it.by || '관리자') + '</b>' + (it._srv ? ' · 서버 저장(온라인 게시)' : '') + '</p></header>';
+    if(it.body) h += '<section class="jbd-sec"><h4>메모</h4><p class="jbd-p">' + md(it.body).replace(/\n/g, '<br>') + '</p></section>';
     var im = state.imgs[it.week];
     if(im){
       h += '<div class="jbd-imgs">'
         + '<figure><a href="' + esc(im.f) + '" target="_blank" rel="noopener"><img src="' + esc(im.f) + '" alt="' + esc(issueLabel(it)) + ' 주보 앞면" loading="lazy"></a><figcaption>앞면 — 누르면 원본 크기</figcaption></figure>'
         + '<figure><a href="' + esc(im.b) + '" target="_blank" rel="noopener"><img src="' + esc(im.b) + '" alt="' + esc(issueLabel(it)) + ' 주보 뒷면" loading="lazy"></a><figcaption>뒷면 — 누르면 원본 크기</figcaption></figure>'
         + '</div>';
-    } else if(!it._draft) {
+    } else {
       h += '<p class="jbd-noimg">※ 이 주차는 발행본 이미지가 없고, 홈페이지용으로 정리한 글씨 내용만 있습니다.</p>';
     }
     if((it.order || []).length){
@@ -376,7 +403,7 @@
     var days = state.days || [];
     var q = String(state.ofQ || '').trim().toLowerCase();
     var arr = days.filter(function(d){ return !q || (ofLabel(d) + ' ' + d.date + ' 주일 헌금').toLowerCase().indexOf(q) >= 0; });
-    var rows = arr.map(function(d){ return { k: d.date, num: days.length - days.indexOf(d), title: ofLabel(d) + ' 주일 헌금', date: fmtDot(d.date), tag: d._draft ? '임시' : '', tagCls: d._draft ? 'draft' : '' }; });
+    var rows = arr.map(function(d){ return { k: d.date, num: days.length - days.indexOf(d), title: ofLabel(d) + ' 주일 헌금', date: fmtDot(d.date), tag: '', tagCls: '' }; });
     boardRows('#bOfferList', rows, state.ofDate);
     $('#bOfferCap').textContent = days.length ? ('모두 ' + days.length + '주 · ' + ofLabel(days[days.length - 1]) + ' ~ ' + ofLabel(days[0])) : '';
     renderOfferDetail();
@@ -389,7 +416,7 @@
     if(!d){ box.innerHTML = '<p class="jlist-empty">헌금 내역이 없습니다.</p>'; return; }
     var st = ofStats(d);
     var h = '<header class="of-head2"><p class="jlist-kicker">' + esc(d.band || '향기로운 예물') + '</p><h3>' + esc(ofLabel(d)) + ' 주일 헌금</h3>'
-      + '<p class="of-sub">' + (d._draft ? '이 브라우저에 임시로 저장한 주차입니다. ' : '') + '헌금 구분 ' + st.groups + ' · 이름(연인원) ' + st.total + ' · 중복 제외 ' + st.uniq + '</p></header>'
+      + '<p class="of-sub">헌금 구분 ' + st.groups + ' · 이름(연인원) ' + st.total + ' · 중복 제외 ' + st.uniq + '</p></header>'
       + '<div class="of-stats"><div class="of-stat"><b>' + st.groups + '</b><span>헌금 구분</span></div><div class="of-stat"><b>' + st.total + '</b><span>이름 수 (연인원)</span></div><div class="of-stat"><b>' + st.uniq + '</b><span>중복 제외 성명</span></div></div><ul class="of-groups">';
     (d.groups || []).forEach(function(g){ h += '<li class="of-g"><h4>' + esc(g.k) + '<small>' + (g.names || []).length + '명</small></h4><p class="names">' + (g.names || []).map(function(n){ return '<span>' + esc(n) + '</span>'; }).join('') + '</p></li>'; });
     h += '</ul><p class="of-note">※ 주보 「향기로운 예물」에는 금액 없이 성명만 적힙니다.</p>';
@@ -400,7 +427,13 @@
   function boardExtra(kind){
     var ex = (window.GVCH_BOARD_EXTRA && window.GVCH_BOARD_EXTRA[kind]) || [];
     var arr = ex.map(function(x){ return { id: x.id || ('ex-' + x.date), date: x.date, title: x.title, by: x.by || '관리자', body: x.body || '', att: x.att || [], note: x.note || '' }; });
-    lsGet(DRAFT[kind]).forEach(function(x){ var y = Object.assign({}, x); y._draft = true; arr.push(y); });
+    var srv = kind === 'fin' ? (state.serverFin || []) : (state.serverMonth || []);
+    srv.forEach(function(x){
+      var y = {}; for(var k in x) y[k] = x[k]; y._srv = true;
+      var hit = false;
+      for(var i = 0; i < arr.length; i++){ if(arr[i].id === y.id){ arr[i] = y; hit = true; break; } }
+      if(!hit) arr.push(y);
+    });
     arr.sort(function(a, b){ return (a.date || '') < (b.date || '') ? 1 : -1; });
     return arr;
   }
@@ -410,18 +443,18 @@
     var q = String((isFin ? state.finQ : state.monthQ) || '').trim().toLowerCase();
     var view = arr.filter(function(x){ return !q || (x.title + ' ' + x.date + ' ' + (x.body || '')).toLowerCase().indexOf(q) >= 0; });
     var sel = isFin ? state.finSel : state.monthSel;
-    var rows = view.map(function(x, i){ return { k: x.id, num: view.length - i, title: x.title, date: fmtDot(x.date), tag: x._draft ? '임시' : '', tagCls: x._draft ? 'draft' : '' }; });
+    var rows = view.map(function(x, i){ return { k: x.id, num: view.length - i, title: x.title, date: fmtDot(x.date), tag: '', tagCls: '' }; });
     boardRows(isFin ? '#bFinList' : '#bMonthList', rows, sel);
     $(isFin ? '#bFinCap' : '#bMonthCap').textContent = '모두 ' + arr.length + '건 · 보이는 글 ' + view.length + '건';
     var cur = null; for(var i = 0; i < arr.length; i++) if(arr[i].id === sel) cur = arr[i];
     if(!cur) cur = arr[0];
     var box = $(isFin ? '#bFinDetail' : '#bMonthDetail');
     if(!cur){ box.innerHTML = '<p class="jlist-empty">' + (isFin ? '재정보고 자료가 없습니다.' : '자료실에 올린 글이 없습니다.') + '</p>'; return; }
-    var h = '<header class="jbd-head"><p class="jbd-kicker">' + esc(fmtDot(cur.date)) + ' · ' + esc(cur.by || '관리자') + (cur._draft ? ' · 임시(이 브라우저)' : '') + '</p><h2 class="jbd-title">' + esc(cur.title) + '</h2></header>';
+    var h = '<header class="jbd-head"><p class="jbd-kicker">' + esc(fmtDot(cur.date)) + ' · ' + esc(cur.by || '관리자') + (cur._srv ? ' · 서버 저장(온라인 게시)' : '') + '</p><h2 class="jbd-title">' + esc(cur.title) + '</h2></header>';
     if(cur.body) h += '<section class="jbd-sec"><p class="jbd-p">' + md(cur.body).replace(/\n/g, '<br>') + '</p></section>';
     if(cur.note) h += '<p class="jbd-noimg">※ ' + esc(cur.note) + '</p>';
     if((cur.att || []).length) h += '<section class="jbd-sec"><h4>첨부</h4><ul class="jbd-refs">' + cur.att.map(function(a){ return '<li>' + esc(a) + ' — 재정 엑셀 원본은 개인정보·금액이 들어 있어 공개 사이트에 올리지 않았습니다.</li>'; }).join('') + '</ul></section>';
-    if(cur._draft) h += '<div class="jbd-acts"><button type="button" class="adm-btn line sm" data-bdel="' + esc(cur.id) + '">임시 글 지우기</button></div>';
+    if(cur._srv && isMaster()) h += '<div class="jbd-acts"><button type="button" class="adm-btn line sm" data-bdel="' + esc(cur.id) + '">서버에서 지우기</button></div>';
     box.innerHTML = h;
   }
   function renderFin(){ renderBoard('fin'); }
@@ -466,7 +499,9 @@
   }
   $$('.ms-tab[data-btab]').forEach(function(b){ b.addEventListener('click', function(){ setTab(b.getAttribute('data-btab')); }); });
 
-  /* ---------------- 새 글 (이 브라우저 임시 저장) ---------------- */
+  /* ---------------- 새 글 — 서버에 바로 저장 (data:jubo · data:offering · data:fin · data:month) ----------------
+     저장은 마스터(목사님) 로그인에서만 된다 — 관리자 페이지에서 들어온 토큰 또는 admin.html 세션(같은 탭)을 그대로 쓴다.
+     성공하면 홈페이지 「교회 주보」·교회 자료실에 바로 보인다. */
   function parseOfferingText(txt){
     var lines = String(txt || '').split(/\n/).map(function(s){ return s.trim(); }).filter(Boolean);
     var groups = lines.map(function(l){
@@ -476,15 +511,40 @@
     if(!groups.length) throw new Error('「구분: 이름, 이름」 꼴로 한 줄 이상 적어 주세요.');
     return groups;
   }
+  function putIssueByWeek(arr, it){
+    for(var i = 0; i < arr.length; i++) if(arr[i].week === it.week){ arr[i] = it; return; }
+    arr.push(it);
+  }
   function reloadJubo(){
     var base = (window.JUBO && window.JUBO.issues) ? window.JUBO.issues.slice() : [];
     var extra = window.JUBO_EXTRA || {};
-    (extra.issues || []).forEach(function(it){ for(var i = 0; i < base.length; i++) if(base[i].week === it.week){ base[i] = it; return; } base.push(it); });
-    lsGet(DRAFT.jubo).forEach(function(it){ var y = Object.assign({}, it); y._draft = true; for(var i = 0; i < base.length; i++) if(base[i].week === y.week){ base[i] = y; return; } base.push(y); });
+    (extra.issues || []).forEach(function(it){ putIssueByWeek(base, it); });
+    (state.serverJubo || []).forEach(function(it){ var y = {}; for(var k in it) y[k] = it[k]; y._srv = true; putIssueByWeek(base, y); });
     base.sort(function(a, b){ return (a.week || '') < (b.week || '') ? 1 : -1; });
     state.issues = base;
     if(!findIssue(state.week)) state.week = base.length ? base[0].week : '';
     renderYears(); renderJuboList(); renderJuboDetail();
+  }
+  function upsertServerDay(day){
+    var l = (state.serverDays || []).filter(function(x){ return x.date !== day.date; });
+    l.push(day);
+    l.sort(function(a, b){ return a.date < b.date ? 1 : -1; });
+    state.serverDays = l; state.serverOffer = true;
+  }
+  function showLegacy(){
+    var bar = $('#legacyBar'); if(!bar) return;
+    var list = [];
+    [DRAFT.jubo, DRAFT.offer, DRAFT.fin, DRAFT.month, LEGACY_ADM.jubo, LEGACY_ADM.offer, LEGACY_ADM.fin, LEGACY_ADM.month].forEach(function(k){
+      var arr = lsGet(k); if(!Array.isArray(arr)) return;
+      arr.forEach(function(x){ if(x && typeof x === 'object') list.push(x); });
+    });
+    if(!list.length){ bar.hidden = true; return; }
+    bar.hidden = false;
+    $('#legacyList').innerHTML = list.map(function(x){
+      var t = x.week || x.date || '';
+      if(x.sermon) t += ' · ' + x.sermon; else if(x.title) t += ' · ' + x.title;
+      return '<span class="lg-it">' + esc(t) + '</span>';
+    }).join('');
   }
 
   $('#bYears').addEventListener('click', function(e){ var b = e.target.closest('.uupg-chip'); if(!b) return; state.year = b.getAttribute('data-y'); renderYears(); renderJuboList(); });
@@ -495,16 +555,29 @@
     $$('#bJuboList .bd-row').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-k') === state.week); });
     renderJuboDetail();
   });
-  $('#bJuboNew').addEventListener('click', function(){ $('#bJuboCard').hidden = false; $('#bJuboErr').textContent = ''; $('#bJuboWeek').value = ''; $('#bJuboSermon').value = ''; $('#bJuboScripture').value = ''; $('#bJuboBody').value = ''; $('#bJuboCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  $('#bJuboNew').addEventListener('click', function(){ $('#bJuboCard').hidden = false; $('#bJuboErr').textContent = ''; $('#bJuboOk').textContent = ''; $('#bJuboWeek').value = ''; $('#bJuboSermon').value = ''; $('#bJuboScripture').value = ''; $('#bJuboBody').value = ''; $('#bJuboCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   $('#bJuboCancel').addEventListener('click', function(){ $('#bJuboCard').hidden = true; });
   $('#bJuboSave').addEventListener('click', function(){
-    var err = $('#bJuboErr'); err.textContent = '';
+    var err = $('#bJuboErr'); err.textContent = ''; $('#bJuboOk').textContent = '';
+    if(!isMaster()){ err.textContent = '주보 올리기는 목사님(마스터) 로그인에서만 할 수 있습니다.'; return; }
     var w = $('#bJuboWeek').value;
     if(!/^\d{4}-\d{2}-\d{2}$/.test(w)){ err.textContent = '주차(주일 날짜)를 넣어 주세요.'; return; }
     var d = new Date(w + 'T00:00:00');
-    var it = { week: w, dateLabel: d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate(), sermon: $('#bJuboSermon').value.trim(), scripture: $('#bJuboScripture').value.trim(), body: $('#bJuboBody').value.trim(), by: state.sess.name };
-    var arr = lsGet(DRAFT.jubo).filter(function(x){ return x.week !== w; }); arr.push(it); lsSet(DRAFT.jubo, arr);
-    state.week = w; reloadJubo(); $('#bJuboCard').hidden = true;
+    var it = { week: w, dateLabel: d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate(), sermon: $('#bJuboSermon').value.trim(), scripture: $('#bJuboScripture').value.trim(), body: $('#bJuboBody').value.trim() };
+    var btn = this; btn.disabled = true;
+    api('juboSave', { token: state.sess.token, issue: it }).then(function(r){
+      if(!r || !r.ok) throw new Error((r && r.message) || '서버에 저장하지 못했습니다.');
+      var saved = r.item;
+      var l = (state.serverJubo || []).slice(), hit = false;
+      for(var i = 0; i < l.length; i++){ if(l[i].week === saved.week){ l[i] = saved; hit = true; break; } }
+      if(!hit) l.push(saved);
+      state.serverJubo = l;
+      state.week = w; state.year = String(w).slice(0, 4);
+      reloadJubo(); state.week = w; renderJuboList(); renderJuboDetail();
+      $('#bJuboCard').hidden = true;
+      $('#bJuboOk').textContent = '주보를 서버에 저장했습니다 — 홈페이지 「교회 주보」에 바로 올라갑니다. (' + (saved.dateLabel || w) + (saved.sermon ? ' · ' + saved.sermon : '') + ')';
+    }).catch(function(e){ err.textContent = (e && e.message) || '저장하지 못했습니다.'; })
+      .then(function(){ btn.disabled = false; });
   });
 
   function tryOfferPass(){
@@ -523,22 +596,29 @@
   $('#bOfferPass').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); tryOfferPass(); } });
   $('#bOfferSearch').addEventListener('input', function(e){ state.ofQ = e.target.value || ''; renderOffer(); });
   $('#bOfferList').addEventListener('click', function(e){ var b = e.target.closest('.bd-row'); if(!b) return; state.ofDate = b.getAttribute('data-k'); renderOffer(); });
-  $('#bOfferNew').addEventListener('click', function(){ $('#bOfferCard').hidden = false; $('#bOfferErr').textContent = ''; $('#bOfferDate').value = ''; $('#bOfferText').value = ''; $('#bOfferCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  $('#bOfferNew').addEventListener('click', function(){ $('#bOfferCard').hidden = false; $('#bOfferErr').textContent = ''; $('#bOfferOk').textContent = ''; $('#bOfferDate').value = ''; $('#bOfferText').value = ''; $('#bOfferCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   $('#bOfferCancel').addEventListener('click', function(){ $('#bOfferCard').hidden = true; });
   $('#bOfferSave').addEventListener('click', function(){
-    var err = $('#bOfferErr'); err.textContent = '';
+    var err = $('#bOfferErr'); err.textContent = ''; $('#bOfferOk').textContent = '';
+    if(!isMaster()){ err.textContent = '헌금 내역 올리기는 목사님(마스터) 로그인에서만 할 수 있습니다.'; return; }
     var date = $('#bOfferDate').value;
     if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){ err.textContent = '주일 날짜를 넣어 주세요.'; return; }
     var groups; try{ groups = parseOfferingText($('#bOfferText').value); }catch(e){ err.textContent = e.message; return; }
     var d = new Date(date + 'T00:00:00');
     var day = { date: date, label: d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate(), band: '향기로운 예물', groups: groups, src: 'board-form' };
-    var arr = lsGet(DRAFT.offer).filter(function(x){ return x.date !== date; }); arr.push(day); lsSet(DRAFT.offer, arr);
-    state.ofDate = date; mergeOffer(); $('#bOfferCard').hidden = true;
+    var btn = this; btn.disabled = true;
+    api('offeringDaySave', { token: state.sess.token, day: day }).then(function(r){
+      if(!r || !r.ok) throw new Error((r && r.message) || '서버에 저장하지 못했습니다.');
+      var saved = r.day || day;
+      upsertServerDay(saved);
+      state.ofDate = saved.date; mergeOffer(); $('#bOfferCard').hidden = true;
+      $('#bOfferOk').textContent = '주일 헌금 내역을 서버에 저장했습니다 — 교회 자료실 「주일 헌금 내역」에 바로 올라갑니다. (' + ofLabel(saved) + ')';
+    }).catch(function(e){ err.textContent = (e && e.message) || '저장하지 못했습니다.'; })
+      .then(function(){ btn.disabled = false; });
   });
   function mergeOffer(){
     var base = (state.serverDays && state.serverDays.length) ? state.serverDays : (state.offerUnlocked ? (state.encDays || []) : []);
     var days = base.slice();
-    lsGet(DRAFT.offer).forEach(function(d){ var y = Object.assign({}, d); y._draft = true; for(var i = 0; i < days.length; i++) if(days[i].date === y.date){ days[i] = y; return; } days.push(y); });
     days.sort(function(a, b){ return a.date < b.date ? 1 : -1; });
     state.days = days;
     if(!days.some(function(x){ return x.date === state.ofDate; })) state.ofDate = days.length ? days[0].date : '';
@@ -550,24 +630,43 @@
     var p = isFin ? '#bFin' : '#bMonth';
     $(p + 'Search').addEventListener('input', function(e){ if(isFin) state.finQ = e.target.value || ''; else state.monthQ = e.target.value || ''; renderBoard(kind); });
     $(p + 'List').addEventListener('click', function(e){ var b = e.target.closest('.bd-row'); if(!b) return; if(isFin) state.finSel = b.getAttribute('data-k'); else state.monthSel = b.getAttribute('data-k'); renderBoard(kind); });
-    $(p + 'New').addEventListener('click', function(){ $(p + 'Card').hidden = false; $(p + 'Err').textContent = ''; $(p + 'Date').value = ''; $(p + 'Title').value = ''; $(p + 'Body').value = ''; $(p + 'Card').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    $(p + 'New').addEventListener('click', function(){ $(p + 'Card').hidden = false; $(p + 'Err').textContent = ''; $(p + 'Ok').textContent = ''; $(p + 'Date').value = ''; $(p + 'Title').value = ''; $(p + 'Body').value = ''; $(p + 'Card').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     $(p + 'Cancel').addEventListener('click', function(){ $(p + 'Card').hidden = true; });
     $(p + 'Save').addEventListener('click', function(){
-      var err = $(p + 'Err'); err.textContent = '';
+      var err = $(p + 'Err'); err.textContent = ''; $(p + 'Ok').textContent = '';
+      if(!isMaster()){ err.textContent = '글 올리기는 목사님(마스터) 로그인에서만 할 수 있습니다.'; return; }
       var date = $(p + 'Date').value, title = $(p + 'Title').value.trim(), body = $(p + 'Body').value.trim();
       if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){ err.textContent = '날짜를 넣어 주세요.'; return; }
       if(!title){ err.textContent = '제목을 넣어 주세요.'; return; }
-      var item = { id: 'd' + Date.now().toString(36), date: date, title: title, body: body, by: state.sess.name };
-      var arr = lsGet(DRAFT[kind]); arr.push(item); lsSet(DRAFT[kind], arr);
-      if(isFin) state.finSel = item.id; else state.monthSel = item.id;
-      $(p + 'Card').hidden = true; renderBoard(kind);
+      var item = { date: date, title: title, body: body };
+      var btn = this; btn.disabled = true;
+      api(isFin ? 'finSave' : 'monthSave', { token: state.sess.token, item: item }).then(function(r){
+        if(!r || !r.ok) throw new Error((r && r.message) || '서버에 저장하지 못했습니다.');
+        var saved = r.item;
+        var key = isFin ? 'serverFin' : 'serverMonth';
+        var l = (state[key] || []).slice(), hit = false;
+        for(var i = 0; i < l.length; i++){ if(l[i].id === saved.id){ l[i] = saved; hit = true; break; } }
+        if(!hit) l.push(saved);
+        state[key] = l;
+        if(isFin) state.finSel = saved.id; else state.monthSel = saved.id;
+        $(p + 'Card').hidden = true; renderBoard(kind);
+        $(p + 'Ok').textContent = (isFin ? '재정보고 자료실' : '자료실') + ' 글을 서버에 저장했습니다 — 홈페이지 교회 자료실에 바로 올라갑니다. (' + fmtDot(saved.date) + ' · ' + saved.title + ')';
+      }).catch(function(e){ err.textContent = (e && e.message) || '저장하지 못했습니다.'; })
+        .then(function(){ btn.disabled = false; });
     });
     $(p + 'Detail').addEventListener('click', function(e){
       var b = e.target.closest('[data-bdel]'); if(!b) return;
+      if(!isMaster()) return;
       var id = b.getAttribute('data-bdel');
-      lsSet(DRAFT[kind], lsGet(DRAFT[kind]).filter(function(x){ return x.id !== id; }));
-      if(isFin) state.finSel = ''; else state.monthSel = '';
-      renderBoard(kind);
+      if(!window.confirm('이 글을 서버에서 지울까요? 홈페이지 교회 자료실에서 내려갑니다.')) return;
+      api(isFin ? 'finDelete' : 'monthDelete', { token: state.sess.token, id: id }).then(function(r){
+        if(!r || !r.ok){ window.alert((r && r.message) || '지우지 못했습니다.'); return; }
+        var key = isFin ? 'serverFin' : 'serverMonth';
+        state[key] = (state[key] || []).filter(function(x){ return x.id !== id; });
+        if(isFin) state.finSel = ''; else state.monthSel = '';
+        renderBoard(kind);
+        $(p + 'Ok').textContent = (isFin ? '재정보고 자료실' : '자료실') + ' 글을 서버에서 지웠습니다 — 홈페이지 교회 자료실에서 내려갔습니다.';
+      }).catch(function(err){ window.alert((err && err.message) || '지우지 못했습니다.'); });
     });
   });
 
@@ -594,6 +693,10 @@
     }
     $('#bdGate').hidden = true; $('#bdApp').hidden = false;
     $('#bdSess').innerHTML = '<span class="adm-role edu">' + esc(sess.office || sess.grade || '회원') + '</span>' + esc(sess.name || '');
+    /* 새 글 올리기 단추는 마스터(목사님)에게만 — 나머지 회원은 보기만 한다 */
+    var ms = isMaster();
+    ['#bJuboNew', '#bOfferNew', '#bFinNew', '#bMonthNew'].forEach(function(sel){ var el = $(sel); if(el) el.hidden = !ms; });
+    var wnote = $('#bdWriteNote'); if(wnote) wnote.hidden = ms;
     var jobs = [
       loadScript('jubo-data.js').catch(function(){}),
       loadScript('jubo-images.js').catch(function(){}),
@@ -618,6 +721,17 @@
           if(r && r.ok && r.days && r.days.length){ state.serverDays = r.days; state.serverOffer = true; showOfferLock(false); mergeOffer(); }
         }).catch(function(){});
       }
+      /* 서버에 저장된 게시판 글(주보 자료실 · 재정보고 자료실 · 자료실) — 공개 읽기. 정적 데이터 위에 덧입힌다 */
+      api('juboData').then(function(r){
+        if(r && r.ok && Array.isArray(r.items) && r.items.length){
+          state.serverJubo = r.items;
+          reloadJubo(); state.week = state.issues.length ? state.issues[0].week : '';
+          renderJuboList(); renderJuboDetail();
+        }
+      }).catch(function(){});
+      api('finData').then(function(r){ if(r && r.ok && Array.isArray(r.items) && r.items.length){ state.serverFin = r.items; renderFin(); } }).catch(function(){});
+      api('monthData').then(function(r){ if(r && r.ok && Array.isArray(r.items) && r.items.length){ state.serverMonth = r.items; renderMonth(); } }).catch(function(){});
+      showLegacy();
     });
   });
 })();
