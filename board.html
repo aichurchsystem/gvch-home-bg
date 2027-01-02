@@ -67,10 +67,6 @@
       </div>
     </div>
 
-    <div class="legacy-drafts" id="legacyBar" hidden>
-      <div class="lg-txt"><b>예전 「임시 저장」으로 이 브라우저에만 남아 있던 글이 있습니다. 아직 홈페이지에는 안 올라갔습니다.</b><span id="legacyList"></span></div>
-      <div class="lg-acts"><a class="adm-btn sm" href="admin.html" style="text-decoration:none;">관리자 페이지에서 서버로 올리기</a></div>
-    </div>
 
     <div class="ms-tabs adm-tabs" role="tablist" aria-label="교회 자료실 메뉴">
       <button type="button" class="ms-tab on" role="tab" id="btabJuboBtn" aria-controls="btabJubo" aria-selected="true" data-btab="jubo">주보 자료실</button>
@@ -740,7 +736,6 @@
       }).catch(function(){});
       api('finData').then(function(r){ if(r && r.ok && Array.isArray(r.items) && r.items.length){ state.serverFin = r.items; renderFin(); } }).catch(function(){});
       api('monthData').then(function(r){ if(r && r.ok && Array.isArray(r.items) && r.items.length){ state.serverMonth = r.items; renderMonth(); } }).catch(function(){});
-      showLegacy();
     });
   });
 })();

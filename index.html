@@ -2800,5 +2800,23 @@
   if(pt){ pt.innerHTML += pt.innerHTML; }
 })();
 </script>
+
+<script>
+/* 로그인한 분에게는 상단의 회원가입·로그인 대신 「직분 이름」을 보여 준다 (2027-01-02) */
+(function(){
+  function show(){
+    var box = document.querySelector('.hd-btns'); if(!box) return;
+    var s = null;
+    try{ s = JSON.parse(localStorage.getItem('gvch_session_v1') || 'null'); }catch(e){}
+    if(!s || !s.name){
+      try{ var k = JSON.parse(localStorage.getItem('gvch_adm_keep') || 'null'); if(k && k.role === 'master') s = { name: k.name || '박재용 목사', office: '목사' }; }catch(e){}
+    }
+    if(!s || !s.name) return;
+    var label = (s.office && String(s.name).indexOf(s.office) < 0) ? (s.name + ' ' + s.office) : s.name;
+    box.innerHTML = '<span class="hd-btn who"><svg><use href="#i-user"/></svg>' + String(label).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }) + '</span>';
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
+})();
+</script>
 </body>
 </html>
