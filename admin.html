@@ -2325,6 +2325,8 @@
     (state.syServer || []).forEach(function(it){
       if(!it || !it.week) return;
       var o = {}; for(var k in it) o[k] = it[k]; o.doc = it.doc || 'h'; o._srv = true;
+      /* 서버 저장분은 weekNo(숫자·문자)로 오고 no 가 없다 — 화면이 쓰는 no 로 맞춘다 */
+      if(!(o.no >= 1)) o.no = parseInt(String(o.weekNo == null ? '' : o.weekNo).replace(/[^0-9]/g, ''), 10) || 0;
       map[syKey(o)] = { srv: o };
     });
     var out = [];
@@ -2473,6 +2475,7 @@
     api('studySave', { token: state.sess.token, item: item }).then(function(r){
       if(!r || !r.ok){ syMsg((r && r.message) || '저장하지 못했습니다.', ''); return; }
       var saved = r.item || item;
+      if(!(saved.no >= 1)) saved.no = parseInt(String(saved.weekNo == null ? '' : saved.weekNo).replace(/[^0-9]/g, ''), 10) || item.no || 0;
       var hit = null;
       for(var i = 0; i < state.syServer.length; i++){ if(syKey(state.syServer[i]) === syKey(saved)){ hit = i; break; } }
       if(hit === null) state.syServer.push(saved); else state.syServer[hit] = saved;
