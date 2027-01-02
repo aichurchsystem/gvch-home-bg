@@ -5,13 +5,62 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>교회 소개 — 글로벌비전교회</title>
-<meta name="description" content="글로벌비전교회 소개 — 담임 목사 소개, 동역자 소개, 교회 소식, 교회 안내, 교회 연혁, 학습·세례 명단, 교역자 부임·사임">
+<meta name="description" content="글로벌비전교회 소개 — 담임 목사 소개, 동역자 소개, 목회 일정, 교회 안내, 교회 연혁, 학습·세례 명단, 교역자 부임·사임">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css">
 <link rel="stylesheet" href="assets/sub.css?v=20261231a">
 <link rel="stylesheet" href="assets/officers.css?v=20270102h">
+<style id="sc-css">
+/* 03 목회 일정 — 한 달씩 넘겨 보는 목회 달력 (2027-01-02) */
+.sect-schedule{--sect-bg:url('officers-bg-ministers.jpg?v=20270102h');--sect-pos:center 46%;
+  --sect-scrim:linear-gradient(180deg,rgba(4,17,29,.80) 0%,rgba(4,17,30,.70) 40%,rgba(3,14,25,.86) 100%);}
+.sect-schedule .pblock-head{margin-bottom:18px;}
+.sc-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:8px 10px;border-radius:14px;
+  background:rgba(5,18,32,.66);border:1px solid rgba(255,255,255,.18);border-top-color:rgba(255,255,255,.32);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+.sc-now{text-align:center;min-width:0;}
+.sc-now b{display:block;font-size:21px;font-weight:800;color:#fff;letter-spacing:-.4px;line-height:1.2;}
+.sc-now span{display:block;margin-top:1px;font-size:12.5px;color:#a9c8d2;letter-spacing:-.1px;}
+.sc-nav{flex:0 0 auto;width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);color:#fff;font-size:22px;line-height:1;cursor:pointer;font-family:inherit;padding:0 0 3px;}
+.sc-nav:hover:not(:disabled){background:rgba(10,166,83,.42);border-color:#8fe3bd;}
+.sc-nav:disabled{opacity:.28;cursor:default;}
+.sc-list{column-count:2;column-gap:22px;}
+.sc-day{break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid;display:flex;gap:11px;margin:0 0 9px;padding:10px 13px 11px;border-radius:13px;
+  background:rgba(6,20,36,.62);border:1px solid rgba(255,255,255,.14);border-top-color:rgba(255,255,255,.24);
+  backdrop-filter:blur(8px) saturate(1.1);-webkit-backdrop-filter:blur(8px) saturate(1.1);
+  box-shadow:0 8px 20px rgba(0,0,0,.22);}
+.sc-date{flex:0 0 44px;text-align:center;padding-top:1px;}
+.sc-date b{display:block;font-size:23px;font-weight:800;color:#fff;line-height:1.05;letter-spacing:-.5px;}
+.sc-date span{display:block;margin-top:1px;font-size:11px;font-weight:700;color:#9dc3cf;letter-spacing:.02em;}
+.sc-date.sun b,.sc-date.sun span{color:#ffd98a;}
+.sc-items{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px;}
+.sc-item{min-width:0;}
+.sc-head{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;}
+.sc-cat{flex:0 0 auto;display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:-.1px;padding:1px 7px 2px;border-radius:20px;line-height:1.4;white-space:nowrap;
+  background:rgba(143,227,189,.16);color:#8fe3bd;border:1px solid rgba(143,227,189,.4);}
+.sc-cat.c-assembly{background:rgba(255,196,120,.16);color:#ffd08a;border-color:rgba(255,196,120,.42);}
+.sc-cat.c-edu{background:rgba(140,200,255,.16);color:#a8d4ff;border-color:rgba(140,200,255,.4);}
+.sc-cat.c-evang{background:rgba(255,150,170,.16);color:#ffb3c1;border-color:rgba(255,150,170,.4);}
+.sc-cat.c-staff{background:rgba(200,180,255,.16);color:#d3c4ff;border-color:rgba(200,180,255,.4);}
+.sc-cat.c-event{background:rgba(255,224,130,.16);color:#ffe08a;border-color:rgba(255,224,130,.4);}
+.sc-kind{font-size:11.5px;font-weight:800;color:#9fd8ff;letter-spacing:-.1px;white-space:nowrap;}
+.sc-t{font-size:14px;font-weight:800;color:#fff;letter-spacing:-.3px;line-height:1.35;word-break:keep-all;}
+.sc-d{font-size:12px;color:#c5d6dd;line-height:1.45;letter-spacing:-.15px;margin-top:1px;word-break:keep-all;}
+.sc-empty{margin:26px 0 8px;padding:34px 16px;text-align:center;border-radius:14px;border:1px dashed rgba(255,255,255,.3);background:rgba(6,20,36,.42);color:#d7e5ea;font-size:15px;font-weight:700;}
+.sc-src{margin-top:12px;font-size:12px;color:rgba(214,230,235,.72);letter-spacing:-.1px;}
+@media (max-width:760px){
+  .sc-list{column-count:1;}
+  .sc-bar{padding:7px 8px;}
+  .sc-now b{font-size:19px;}
+  .sc-day{padding:10px 11px;gap:9px;}
+  .sc-date{flex-basis:38px;}
+  .sc-date b{font-size:21px;}
+  .sc-t{font-size:14.5px;}
+  .sc-d{font-size:12.5px;}
+}
+</style>
 </head>
 <body>
 <header class="subhead">
@@ -39,14 +88,14 @@
   <div class="wrap">
     <p class="crumb"><a href="index.html">홈</a><span>›</span>교회 소개</p>
     <h1>교회 <b>소개</b></h1>
-    <p class="plead">담임 목사 소개 · 동역자 소개 · 교회 소식 · 교회 안내 · 교회 연혁 · 학습·세례 명단 · 교역자 부임·사임을 탭으로 바로 보실 수 있습니다.</p>
+    <p class="plead">담임 목사 소개 · 동역자 소개 · 목회 일정 · 교회 안내 · 교회 연혁 · 학습·세례 명단 · 교역자 부임·사임을 탭으로 바로 보실 수 있습니다.</p>
   </div>
 </section>
 <main class="pwrap wrap">
   <nav class="abt-tabs" role="tablist" aria-label="교회 소개 항목">
     <button type="button" class="abt-tab on" role="tab" aria-selected="true" data-tab="pastor">담임 목사 소개</button>
     <button type="button" class="abt-tab" role="tab" aria-selected="false" data-tab="officers">동역자 소개</button>
-    <button type="button" class="abt-tab" role="tab" aria-selected="false" data-tab="ministry">교회 소식</button>
+    <button type="button" class="abt-tab" role="tab" aria-selected="false" data-tab="schedule">목회 일정</button>
     <button type="button" class="abt-tab" role="tab" aria-selected="false" data-tab="guide">교회 안내</button>
     <button type="button" class="abt-tab" role="tab" aria-selected="false" data-tab="history">교회 연혁</button>
     <button type="button" class="abt-tab" role="tab" aria-selected="false" data-tab="baptism">학습·세례 명단</button>
@@ -218,32 +267,20 @@
   </div>
   </section>
 
-  <!-- 03 교회 소식 -->
-  <section class="abt-panel" id="ministry" data-panel="ministry" role="tabpanel">
-  <div class="pblock-head"><span class="num">03</span><h2>글로벌비전교회 소식</h2><p>사역 · 행사 — 연혁에서 뽑은 최근 소식 (계속 채워집니다)</p></div>
-    <div class="mnews">
-      <a href="index.html#news">
-        <span class="d">2026. 7. 27</span><span class="c">교육</span>
-        <strong>전국 청소년 연합수련회 「2026 비전 컨퍼런스」</strong>
-        <p>승동기도원 · 2박 3일</p>
-      </a>
-      <a href="index.html#news">
-        <span class="d">2026. 10. 25</span><span class="c">교육</span>
-        <strong>교육원 건립을 위한 예배 (현천)</strong>
-        <p>4주 작정 토요전도대회도 같은 주에 시작</p>
-      </a>
-      <a href="index.html#books">
-        <span class="d">2026. 10. 10</span><span class="c">교육</span>
-        <strong>「AI 시대의 설교자」 출간</strong>
-        <p>프롬프트에서 에이전트까지, 설교 준비에 AI를 쓰는 법과 지킬 경계</p>
-      </a>
-      <a href="index.html#books">
-        <span class="d">2026. 5. 9</span><span class="c">교육</span>
-        <strong>「하나님의 빅 픽처」 출간</strong>
-        <p>성경 66권을 하나의 이야기로 꿰는 스토리 성경 안내서</p>
-      </a>
+  <!-- 03 목회 일정 -->
+  <section class="abt-panel sect sect-schedule" id="schedule" data-panel="schedule" role="tabpanel">
+  <div class="sect-deco" aria-hidden="true"><i class="deco-dots deco-dots-tr"></i><i class="deco-dots deco-dots-bl"></i><i class="deco-slashes"></i></div>
+  <div class="pblock-head"><span class="num">03</span><h2>목회 일정</h2><p>담임 목사와 교회의 예배 · 사역 일정 — 한 달씩 넘겨 보는 목회 달력</p></div>
+    <div class="sc-wrap">
+      <div class="sc-bar">
+        <button type="button" class="sc-nav" id="scPrev" aria-label="이전 달">‹</button>
+        <div class="sc-now"><b id="scLabel">2027년 1월</b><span id="scCount">불러오는 중…</span></div>
+        <button type="button" class="sc-nav" id="scNext" aria-label="다음 달">›</button>
+      </div>
+      <div class="sc-list" id="scList" aria-live="polite"></div>
+      <p class="sc-empty" id="scEmpty" hidden>이 달의 목회 일정 기록은 준비 중입니다.</p>
+      <p class="sc-src">※ 주보 · 2027 담임목사 스케줄표 · 교회 연혁에 공개된 자료에서 모은 것입니다. 바뀔 수 있는 일정은 그 주 주보로 확인해 주세요.</p>
     </div>
-    <p class="pnote">※ 사역 · 행사 소식 전체는 <a href="index.html#news">교회 소식</a>에서 이어집니다.</p>
   </section>
 
   <!-- 04 교회 안내 -->
@@ -727,5 +764,215 @@
   }
 })();
 </script>
+<script>
+/* 03 목회 일정 — 공개 자료(주보 jubo-data.js · 2027 담임목사 스케줄표 · 꿈이있는예배 편성 · 교회 연혁)에서
+   그 달의 예배·사역을 날짜순으로 모아 보여 준다. 자료는 이 탭을 처음 열 때만 불러온다. (2027-01-02) */
+(function(){
+  var panel = document.getElementById('schedule');
+  if(!panel) return;
+  var listEl = document.getElementById('scList'), emptyEl = document.getElementById('scEmpty'),
+      labelEl = document.getElementById('scLabel'), countEl = document.getElementById('scCount'),
+      prevEl = document.getElementById('scPrev'), nextEl = document.getElementById('scNext');
+  var MIN = '2016-04', MAX = '2028-02';           /* 자료 범위 밖(2028)은 "기록 준비 중" */
+  var WD = ['일','월','화','수','목','금','토'];
+  var CATCLS = {'예배':'c-worship','총회':'c-assembly','노회':'c-assembly','교육':'c-edu','전도':'c-evang','교역자':'c-staff','행사':'c-event'};
+
+  function pad(n){ return (n<10?'0':'')+n; }
+  function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function curMonth(){ var d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1); }
+  function shift(k, d){ var y=+k.slice(0,4), m=+k.slice(5,7)+d; if(m<1){m=12;y--;} if(m>12){m=1;y++;} return y+'-'+pad(m); }
+  function daysIn(y,m){ return new Date(y, m, 0).getDate(); }
+
+  var loaded=false, loading=null, month='';
+  function loadScript(src){
+    return new Promise(function(res){ var sc=document.createElement('script'); sc.src=src; sc.async=true; sc.onload=function(){res();}; sc.onerror=function(){res();}; document.head.appendChild(sc); });
+  }
+  function ensureData(){
+    if(loaded) return Promise.resolve();
+    if(loading) return loading;
+    countEl.textContent = '불러오는 중…';
+    loading = loadScript('admin-data/history-items.js')
+      .then(function(){ return loadScript('admin-data/schedule-2027.js'); })
+      .then(function(){ return loadScript('admin-data/dream-plan.js'); })
+      .then(function(){ return loadScript('jubo-data.js'); })
+      .then(function(){ loaded=true; });
+    return loading;
+  }
+
+  function mapCat(c){
+    c = c || '';
+    if(c==='정기예배') return '예배';
+    if(c==='사역자 회의') return '교역자';
+    if(c==='강도사') return '교육';
+    if(c==='전도세미나' || c==='전도축제') return '전도';
+    if(c==='바이블컨퍼런스' || c==='성시화' || c==='행사' || c==='교회행사') return '행사';
+    if(c==='총회') return '총회';
+    if(c==='노회') return '노회';
+    if(c==='콘텐츠 업로드') return '교육';
+    return c || '일정';
+  }
+  function cleanLoc(s){
+    s = String(s||'').replace(/\s*\([^)]*$/, '').replace(/\s*\([^)]*\)/g, '').trim();
+    return s;
+  }
+  function cut(s, n){ s = String(s||''); return s.length > n ? s.slice(0, n-1) + '…' : s; }
+
+  function buildMonth(mk){
+    var items=[], seen={};
+    function add(date, cat, title, desc, kind, sub){
+      if(!date || date.slice(0,7)!==mk || !title) return;
+      var k = date + '|' + cat + '|' + title;
+      if(seen[k]) return; seen[k] = 1;
+      items.push({d:date, cat:cat, kind:kind||'', sub:sub||'', title:title, desc:desc||''});
+    }
+    var J = window.JUBO || {};
+    var S = window.GVCH_SCHEDULE_2027 || null;
+    var D = window.DREAM_PLAN || null;
+    var H = window.HISTORY_ITEMS || null;
+
+    /* ① 주보 — 그 주 주일예배 설교 */
+    var juboDates = {};
+    (J.issues || []).forEach(function(it){
+      if(!it.week || it.week.slice(0,7)!==mk) return;
+      juboDates[it.week] = 1;
+      if(!it.sermon) return;
+      var d=[]; if(it.scripture) d.push(it.scripture); if(it.preacher) d.push(it.preacher); if(it.season) d.push(it.season);
+      add(it.week, '예배', it.sermon, d.join(' · '), '주일예배', it.issue ? '주보 ' + it.issue : '');
+    });
+    /* ② 주보가 아직 없는 주일 — 스케줄표의 설교 계획 */
+    if(S && S.worship){
+      Object.keys(S.worship).forEach(function(dt){
+        if(dt.slice(0,7)!==mk || juboDates[dt]) return;
+        (S.worship[dt]||[]).forEach(function(w){
+          if(w.k!=='주일예배' || !w.t) return;
+          var d=[]; if(w.s) d.push(w.s); if(w.c) d.push(w.c); d.push('설교 계획');
+          add(dt, '예배', w.t, d.join(' · '), '주일예배', '');
+        });
+      });
+    }
+    /* ③ 꿈이있는예배 편성 (2027) */
+    if(D){
+      Object.keys(D).forEach(function(dt){
+        if(dt.slice(0,7)!==mk || !D[dt]) return;
+        var x = D[dt];
+        if(x.t){ var d=[]; if(x.s) d.push(x.s); if(x.d) d.push(x.d); add(dt, '예배', x.t, d.join(' · '), '꿈이있는예배', ''); }
+        else if(x.d){ add(dt, '예배', '꿈이있는예배', x.d, '', ''); }
+      });
+    }
+    /* ④ 2027 담임목사 스케줄표 — 사역 일정(매주 반복되는 화요 사역자 예배는 뺀다) */
+    if(S && S.events){
+      (S.events||[]).forEach(function(e){
+        if(!e.date || e.date.slice(0,7)!==mk) return;
+        if(e.title === 'GV 청소년 선교회 사역자 예배') return;
+        var d=[];
+        var unsureTime = /실제 시간 확인|시각\s*미정/.test(e.note||'');
+        if(e.time && e.time !== '종일' && e.time !== '시각 미정' && !unsureTime) d.push(e.time); else if(e.time==='종일') d.push('종일');
+        var loc = cleanLoc(e.location); if(loc) d.push(loc);
+        add(e.date, mapCat(e.category), e.title, d.join(' · '), '', '');
+      });
+      (S.recurring||[]).forEach(function(r){
+        var m = /(\d{4}-\d{2}-\d{2})\s*시작/.exec(r.rule||'');
+        if(!m || m[1].slice(0,7)!==mk) return;
+        var rule = r.rule || '';
+        var lead = rule.replace(/\(.*$/, '').trim();
+        var per = rule.replace(/^[^(]*\(/, '').replace(/\)\s*$/, '').replace(/^\d{4}-\d{2}-\d{2}\s*시작\s*,?\s*/, '').trim();
+        var d=[];
+        if(lead && r.time) d.push(lead + ' ' + r.time); else if(r.time) d.push(r.time);
+        if(per) d.push(per);
+        add(m[1], mapCat(r.category), r.title + ' 시작', d.join(' · '), '', '');
+      });
+    }
+    /* ⑤ 교회 연혁 항목 */
+    if(H && H.items){
+      Object.keys(H.items).forEach(function(y){
+        (H.items[y]||[]).forEach(function(h){
+          var m = /^(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})/.exec(h.date||'');
+          if(!m) return;
+          var dt = m[1] + '-' + pad(+m[2]) + '-' + pad(+m[3]);
+          if(dt.slice(0,7)!==mk) return;
+          add(dt, mapCat(h.cat), h.title, h.desc||'', '', '연혁');
+        });
+      });
+    }
+    /* ⑥ 주보 안내문에 날짜가 박힌 그 달의 예배 (예: 12월 31일 송구 영신예배) */
+    (J.issues || []).forEach(function(it){
+      if(!it.week || it.week.slice(0,7)!==mk || !it.notices) return;
+      (it.notices||[]).forEach(function(g){
+        (g.it||[]).forEach(function(line){
+          var txt = String(line).replace(/\*\*/g, '');
+          var m = /(\d{1,2})일\s+([가-힣A-Za-z·\s]{1,14}?예배)/.exec(txt);
+          if(!m) return;
+          var day = +m[1]; if(day < 1 || day > daysIn(+mk.slice(0,4), +mk.slice(5,7))) return;
+          var dt = mk + '-' + pad(day);
+          var tm = /(저녁|오전|오후)\s*\d{1,2}(?::\d{2})?|\d{1,2}:\d{2}/.exec(txt);
+          add(dt, '예배', m[2].replace(/\s+/g, ' ').trim(), (tm ? tm[0] + ' · ' : '') + '주보 안내', '', '');
+        });
+      });
+    });
+
+    items.sort(function(a,b){
+      if(a.d !== b.d) return a.d < b.d ? -1 : 1;
+      var o = function(x){ return x.kind==='주일예배' ? 0 : x.kind==='꿈이있는예배' ? 1 : 2; };
+      return o(a) - o(b);
+    });
+    return items;
+  }
+
+  function render(mk){
+    month = mk;
+    var y = +mk.slice(0,4), m = +mk.slice(5,7);
+    labelEl.textContent = y + '년 ' + m + '월';
+    prevEl.disabled = (mk <= MIN);
+    nextEl.disabled = (mk >= MAX);
+    if(!loaded){ countEl.textContent = '불러오는 중…'; return; }
+    var items = buildMonth(mk);
+    var html = '', curDay = '', cnt = 0;
+    for(var i=0;i<items.length;i++){
+      var it = items[i];
+      if(it.d !== curDay){
+        if(curDay) html += '</div></div>';
+        curDay = it.d;
+        var dd = +it.d.slice(8,10), wd = new Date(y, m-1, dd, 12).getDay();
+        html += '<div class="sc-day"><div class="sc-date' + (wd===0?' sun':'') + '"><b>' + dd + '</b><span>' + WD[wd] + '</span></div><div class="sc-items">';
+      }
+      cnt++;
+      html += '<div class="sc-item"><div class="sc-head">'
+           + '<span class="sc-cat ' + (CATCLS[it.cat] || 'c-event') + '">' + esc(it.cat) + '</span>'
+           + (it.kind ? '<span class="sc-kind">' + esc(it.kind) + '</span>' : '')
+           + '<strong class="sc-t">' + esc(it.title) + '</strong></div>'
+           + (it.desc ? '<p class="sc-d">' + esc(cut(it.desc, 90)) + '</p>' : '')
+           + '</div>';
+    }
+    if(curDay) html += '</div></div>';
+    listEl.innerHTML = html;
+    listEl.hidden = !html;
+    emptyEl.hidden = !!html;
+    countEl.textContent = html ? ('일정 ' + cnt + '건') : '기록 준비 중';
+  }
+
+  function go(mk){
+    if(mk < MIN) mk = MIN; if(mk > MAX) mk = MAX;
+    render(mk);
+    if(!loaded) ensureData().then(function(){ render(month || mk); });
+  }
+
+  prevEl.addEventListener('click', function(){ go(shift(month, -1)); });
+  nextEl.addEventListener('click', function(){ go(shift(month, 1)); });
+
+  /* 탭을 처음 열 때 자료를 불러와 그린다 — 기본은 이번 달(가장 최근 달) */
+  var started = false;
+  function start(){
+    if(started) return; started = true;
+    var def = curMonth();
+    if(def > '2027-12') def = '2027-12';
+    if(def < MIN) def = MIN;
+    month = def;
+    ensureData().then(function(){ render(month); });
+  }
+  var tabBtn = document.querySelector('.abt-tab[data-tab="schedule"]');
+  if(tabBtn) tabBtn.addEventListener('click', function(){ start(); });
+  if(location.hash === '#schedule') start();
+  window.addEventListener('hashchange', function(){ if(location.hash === '#schedule') start(); });
+})();
 </script></body>
 </html>
