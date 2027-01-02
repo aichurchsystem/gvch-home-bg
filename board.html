@@ -1056,8 +1056,8 @@ A: 답 : …"></textarea></label>
     ['#bJuboNew', '#bOfferNew', '#bFinNew', '#bMonthNew'].forEach(function(sel){ var el = $(sel); if(el) el.hidden = false; });
     if(String(location.hash || '').replace('#','') === 'worship'){ setTab('worship'); }
     var jobs = [
-      loadScript('jubo-data.js?v=20270102b').catch(function(){}),
-      loadScript('jubo-images.js?v=20270102b').catch(function(){}),
+      loadScript('jubo-data.js?v=20270102c').catch(function(){}),
+      loadScript('jubo-images.js?v=20270102c').catch(function(){}),
       loadScript('admin-data/jubo-extra.js').catch(function(){}),
       loadScript('admin-data/board-extra.js').catch(function(){}).then(function(){ if(window.JUBO_IMG) state.imgs = window.JUBO_IMG; }),
       loadScript('admin-data/dream-plan.js').catch(function(){})
