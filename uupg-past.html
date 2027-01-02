@@ -205,6 +205,8 @@
   modal.addEventListener('click', function(e){ if(e.target === modal) closeDetail(); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !modal.hidden) closeDetail(); });
   
+  chips(); render();
+  chips(); render();
   function openFromHash(){ var h=(location.hash||'').replace('#',''); if(h && byId[h]) openDetail(h, false); }
   window.addEventListener('hashchange', openFromHash);
   openFromHash();
