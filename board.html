@@ -598,7 +598,19 @@ A: 답 : …"></textarea></label>
     var base = (window.JUBO && window.JUBO.issues) ? window.JUBO.issues.slice() : [];
     var extra = window.JUBO_EXTRA || {};
     (extra.issues || []).forEach(function(it){ putIssueByWeek(base, it); });
-    (state.serverJubo || []).forEach(function(it){ var y = {}; for(var k in it) y[k] = it[k]; y._srv = true; putIssueByWeek(base, y); });
+    (state.serverJubo || []).forEach(function(it){
+      var y = {}; for(var k in it) y[k] = it[k]; y._srv = true;
+      /* 서버 저장본에 없는 해설·나눔 질문·참고구절은 정적 주보 값에서 채운다(다시 고쳐 저장해도 해설이 사라지지 않게) */
+      if(y.cat){
+        var old = null; for(var i = 0; i < base.length; i++) if(base[i] && base[i].week === y.week) old = base[i];
+        if(old && old.cat){
+          if(!y.cat.explain && old.cat.explain) y.cat.explain = old.cat.explain;
+          if((!y.cat.share || !y.cat.share.length) && old.cat.share && old.cat.share.length) y.cat.share = old.cat.share;
+          if((!y.cat.refs || !y.cat.refs.length) && old.cat.refs && old.cat.refs.length) y.cat.refs = old.cat.refs;
+        }
+      }
+      putIssueByWeek(base, y);
+    });
     base.sort(function(a, b){ return (a.week || '') < (b.week || '') ? 1 : -1; });
     state.issues = base;
     if(!findIssue(state.week)) state.week = base.length ? base[0].week : '';
