@@ -30,7 +30,7 @@
       <li><a href="index.html#news">포토앨범</a></li>
       <li><a href="shorts.html">쇼츠</a></li>
       <li><a href="index.html#map">오시는 길</a></li>
-      <li><a href="board.html?v=20270102h" class="adm-link">교회 자료실</a></li>
+      <li><a href="board.html?v=20270102i" class="adm-link">교회 자료실</a></li>
     </ul>
   </nav>
 </header>
@@ -154,7 +154,7 @@
     COPYRIGHT © 글로벌비전교회 ALL RIGHTS RESERVED.
   </div>
 </footer>
-<script src="worship-2027.js?v=20270102b"></script>
+<script src="worship-2027.js?v=20270102c"></script>
 <script>
 (function () {
   var W = window.GVCH_WORSHIP_2027;
@@ -171,6 +171,20 @@
   var CLS = { '새벽': 'dawn', '주일': 'sun', '꿈이있는예배': 'dream', '수요': 'wed', '철야': 'fri' };
   function defCur() { var t = iso(new Date()); var w = wkStart(t); if (parse(t).getDay() === 6) w = addDays(w, 7); return w; }   /* 토요일엔 다가오는 주일부터 */
   var cur = defCur();
+  /* 담임목사 스케줄표에서 고친 예배(data:schedule.worship) — 있으면 바탕 자료(worship-2027.js) 위에 덮는다 (2027-01-02) */
+  var OV = null;
+  var OVK = { '새벽': '새벽예배', '주일': '주일예배', '꿈이있는예배': '꿈이있는예배', '수요': '수요예배', '철야': '철야예배' };
+  function effList(ds) {
+    var list = (W.days && W.days[ds]) || [];
+    if (!OV) return list;
+    return list.map(function (w) {
+      var o = OV[ds + '|' + (OVK[w.k] || w.k)];
+      if (!o) return w;
+      var x = { k: w.k };
+      ['t', 's', 'g', 'c', 'w', 'tm', 'st', 'h', 'n'].forEach(function (f) { x[f] = o[f] || ''; });
+      return x;
+    });
+  }
   function render() {
     var from = cur, to = addDays(cur, 6);
     var a = parse(from), b = parse(to);
@@ -178,7 +192,7 @@
     var html = '';
     for (var i = 0; i < 7; i++) {
       var ds = addDays(cur, i); var wd = parse(ds).getDay();
-      var list = (W.days && W.days[ds]) || [];
+      var list = effList(ds);
       var fs = (W.feasts && W.feasts[ds]) || [];
       var svc = list.filter(function (w) { return !(w.k === '새벽' && wd === 6) && w.st !== '없음'; });
       if (!svc.length && !fs.length) continue;
@@ -186,12 +200,13 @@
       if (fs.length) html += '<div class="wkd-f">' + fs.map(function (f) { return '<span>' + esc(f) + '</span>'; }).join('') + '</div>';
       svc.forEach(function (w) {
         var zoom = (w.k === '새벽' && (W.zoom || []).indexOf(ds) >= 0);
-        html += '<div class="wki ' + (CLS[w.k] || '') + '"><span class="wki-t">' + (TIME[w.k] || '') + '</span><div class="wki-m"><span class="wki-n">' + esc(NAME[w.k] || w.k) + '</span>'
+        html += '<div class="wki ' + (CLS[w.k] || '') + '"><span class="wki-t">' + esc(w.tm || TIME[w.k] || '') + '</span><div class="wki-m"><span class="wki-n">' + esc(NAME[w.k] || w.k) + '</span>'
           + (zoom ? '<span class="wki-z">ZOOM</span>' : '')
           + (w.t ? '<b class="wki-tt">「' + esc(w.t) + '」</b>' : '')
+          + (w.st === '미정' ? '<span class="wki-h">미정</span>' : '')
           + (w.h ? '<span class="wki-h">성찬 · ' + esc(w.h) + '</span>' : '')
           + '</div>'
-          + (w.s ? '<div class="wki-s">' + esc(w.s) + (w.g ? ' <i>' + esc(w.g) + '</i>' : '') + (w.w ? ' <i>' + esc(w.w) + '</i>' : '') + '</div>' : '')
+          + ((w.s || w.w) ? '<div class="wki-s">' + (w.s ? esc(w.s) : '') + (w.g ? ' <i>' + esc(w.g) + '</i>' : '') + (w.w ? ' <i>' + esc(w.w) + '</i>' : '') + '</div>' : '')
           + (w.st === '휴무' ? '<div class="wki-s"><i>휴무</i></div>' : '')
           + '</div>';
       });
@@ -203,6 +218,13 @@
   document.getElementById('wkNext').addEventListener('click', function () { cur = addDays(cur, 7); render(); });
   document.getElementById('wkToday').addEventListener('click', function () { cur = defCur(); render(); });
   render();
+  /* 공개 읽기 — 담임목사 스케줄표에서 고친 예배가 하나라도 있으면 그 값으로 다시 그린다 */
+  try {
+    fetch('https://api.gvchurch.kr/api', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'scheduleData' }) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) { if (r && r.ok && r.worship && Object.keys(r.worship).length) { OV = r.worship; render(); } })
+      .catch(function () {});
+  } catch (e) {}
 
   /* 주일예배 순서 — 가장 최근 주보(jubo-data.js)의 예배 순서를 그대로 그립니다 (지연 불러오기) */
   var orderBox = document.getElementById('order');
