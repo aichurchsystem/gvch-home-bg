@@ -1291,6 +1291,49 @@
     .lb-nav.next{right:4px;}
     .lb-fig figcaption{font-size:14px;}
   }
+
+  /* ============================================================ 2027-01-02 태블릿(700~1100px) 화면 맞춤 — 세로 768·820 · 가로 1024 ============================================================ */
+  @media (min-width:701px) and (max-width:1100px){
+    /* 폭: 모바일(100%-32)보다 좁아지지 않게 36px 여백으로 통일 */
+    .wrap,.vsec .wrap,.intro .wrap,.duo-grid,.snsban{width:calc(100% - 36px);}
+    .hd-top{padding:12px 18px 0;}
+    #hdnav ul{gap:0 2px;padding:0 8px;width:100%;}
+    #hdnav a{padding:0 12px;}
+    .hero{height:450px;}
+    /* 오른쪽 고정 레일(전체메뉴·위아래)은 태블릿에서 본문을 가리므로 모바일처럼 감춘다(전체메뉴는 머리글 단추에 있음) */
+    .edge,.edge-dots{display:none;}
+    .duo-card{padding:22px 22px 20px;}
+    .mx-half{padding:16px 14px 14px;}
+    .mx-thumbs{gap:8px;}
+    .pa-grid{gap:14px;}
+    .pa-cap{padding:30px 11px 10px;}
+    .pa-cap b{font-size:14px;}
+    .pa-cap em{font-size:12px;}
+    .books-car{padding:0 2px;}
+    .books-arrow.prev{left:-6px;}
+    .books-arrow.next{right:-6px;}
+    .th-grid{gap:26px;}
+    .th-btns a{padding:11px 18px;font-size:14.5px;}
+    .jubo-preview{max-width:min(1100px,100%);}
+  }
+  /* 700~1023px — 주메뉴는 줄바꿈해 두 줄로 다 보이게, 소개 카드·쇼츠는 조금 더 크게 */
+  @media (min-width:701px) and (max-width:1023px){
+    #hdnav ul{flex-wrap:wrap;height:auto;justify-content:center;overflow:visible;padding:3px 8px;}
+    #hdnav a{height:44px;padding:0 12px;font-size:15px;}
+    #hdnav a::after{left:10px;right:10px;}
+    .card{flex:0 0 calc((100% - 36px)/2.6);}
+    .shcard{flex:0 0 calc((100% - 18px)/3);}
+    .shcard span{font-size:11px;}
+    .dawn-thumbs{gap:10px;}
+  }
+  /* 700~1000px — 웹툰 머리(제목+단추)는 세로로, 포스터 칸은 조금 줄여 본문 글자가 눌리지 않게 */
+  @media (min-width:701px) and (max-width:1000px){
+    .th-grid{grid-template-columns:220px minmax(0,1fr);gap:22px;}
+    .th-top{flex-direction:column;gap:12px;}
+    .th-btns{flex-wrap:wrap;width:100%;}
+    .th-body h2{font-size:38px;}
+    .th-minis{grid-template-columns:repeat(4,minmax(0,1fr));}
+  }
 </style>
 <link rel="stylesheet" href="assets/jubo.css">
 </head>
@@ -1429,7 +1472,7 @@
     <li><a href="#dawn">새벽예배</a></li>
     <li><a href="jubo.html">교회 주보</a></li>
     <li><a href="study.html">성경공부</a></li>
-    <li><a href="uupg.html?v=20270102a">선교 소식</a></li>
+    <li><a href="uupg.html?v=20270102b">선교 소식</a></li>
     <li><a href="#books">목사님 저서</a></li>
     <li><a href="#news">포토앨범</a></li>
     <li><a href="shorts.html">쇼츠</a></li>
@@ -1493,7 +1536,7 @@
           </a>
         </article>
         <article class="card">
-          <a class="card-hit" href="uupg.html?v=20270102a">
+          <a class="card-hit" href="uupg.html?v=20270102b">
             <div class="card-img"><img src="assets/card-uupg-mosaic.jpg?v=20261226b" alt="선교 소식 — 세계 여러 종족 사진 모자이크"></div>
             <div class="card-body">
               <h3>선교 소식</h3><span class="cl"></span>
@@ -1543,17 +1586,17 @@
         </div>
         <a class="duo-go" href="https://www.youtube.com/channel/UCrI-ZEvslejdMfQlIOCE_ng/videos" target="_blank" rel="noopener"><i class="play"><svg><use href="#i-play"/></svg></i>채널 보기</a>
       </div>
-      <a class="dawn-hero" href="https://www.youtube.com/channel/UCrI-ZEvslejdMfQlIOCE_ng/videos" target="_blank" rel="noopener">
-        <img src="assets/yt/dawn-20261201.jpg" alt="글로벌비전교회 새벽예배 — 2026. 12. 1. 화요일, 이사야 43:1-13 「너는 내 것이라」">
-        <span class="dh-cap"><b>최근 새벽예배</b> 이사야 강해 · 매일 아침 7시 유튜브</span>
+      <a class="dawn-hero" href="https://www.youtube.com/watch?v=9y0GDmgsBFk" target="_blank" rel="noopener">
+        <img src="assets/yt/9y0GDmgsBFk.jpg" alt="글로벌비전교회 새벽예배 — 2027. 1. 2. 토요일, 마태복음 1:18-25 「임마누엘을 받으십시오」">
+        <span class="dh-cap"><b>최근 새벽예배</b> 마태복음 1:18-25 · 임마누엘을 받으십시오</span>
       </a>
       <div class="vthumbs dawn-thumbs">
-        <a class="thumb" href="https://www.youtube.com/watch?v=nkt26wra7YQ" target="_blank" rel="noopener"><span class="th-im"><img src="assets/yt/nkt26wra7YQ.jpg" alt="새벽예배 이사야 62:1-12 새 이름을 받으십시오" loading="lazy"><i class="th-play"><svg><use href="#i-play"/></svg></i></span><span class="th-t"><b>이사야 62:1-12</b><em>새 이름을 받으십시오</em></span><span class="th-d">12.26</span></a>
-        <a class="thumb" href="https://www.youtube.com/watch?v=IO7rjHdycuE" target="_blank" rel="noopener"><span class="th-im"><img src="assets/yt/IO7rjHdycuE.jpg" alt="새벽예배 이사야 61:1-11 아름다운 소식을 전하십시오" loading="lazy"><i class="th-play"><svg><use href="#i-play"/></svg></i></span><span class="th-t"><b>이사야 61:1-11</b><em>아름다운 소식을 전하십시오</em></span><span class="th-d">12.25</span></a>
-        <a class="thumb" href="https://www.youtube.com/watch?v=1bB6-QfLYPc" target="_blank" rel="noopener"><span class="th-im"><img src="assets/yt/1bB6-QfLYPc.jpg" alt="새벽예배 이사야 60:1-22 일어나 빛을 발하십시오" loading="lazy"><i class="th-play"><svg><use href="#i-play"/></svg></i></span><span class="th-t"><b>이사야 60:1-22</b><em>일어나 빛을 발하십시오</em></span><span class="th-d">12.24</span></a>
-        <a class="thumb" href="https://www.youtube.com/watch?v=z6ZRJbh_gAw" target="_blank" rel="noopener"><span class="th-im"><img src="assets/yt/z6ZRJbh_gAw.jpg" alt="새벽예배 이사야 59:1-21 그분의 팔을 붙드십시오" loading="lazy"><i class="th-play"><svg><use href="#i-play"/></svg></i></span><span class="th-t"><b>이사야 59:1-21</b><em>그분의 팔을 붙드십시오</em></span><span class="th-d">12.23</span></a>
-        <a class="thumb" href="https://www.youtube.com/watch?v=8po17PXVlwY" target="_blank" rel="noopener"><span class="th-im"><img src="assets/yt/8po17PXVlwY.jpg" alt="새벽예배 이사야 58:1-14 주린 자에게 마음을 여십시오" loading="lazy"><i class="th-play"><svg><use href="#i-play"/></svg></i></span><span class="th-t"><b>이사야 58:1-14</b><em>주린 자에게 마음을 여십시오</em></span><span class="th-d">12.22</span></a>
-        <a class="thumb" href="https://www.youtube.com/watch?v=03-qlJtyNnU" target="_blank" rel="noopener"><span class="th-im"><img src="assets/yt/03-qlJtyNnU.jpg" alt="새벽예배 이사야 57:14-21" loading="lazy"><i class="th-play"><svg><use href="#i-play"/></svg></i></span><span class="th-t"><b>이사야 57:14-21</b></span><span class="th-d">12.21</span></a>
+        <a class="thumb" href="https://www.youtube.com/watch?v=F1ws0H8JAOc" target="_blank" rel="noopener"><span class="th-im"><img src="assets/yt/F1ws0H8JAOc.jpg" alt="새벽예배 마태복음 1:1-17 약속을 이어 오신 하나님을 붙드십시오" loading="lazy"><i class="th-play"><svg><use href="#i-play"/></svg></i></span><span class="th-t"><b>마태복음 1:1-17</b><em>약속을 이어 오신 하나님을 붙드십시오</em></span><span class="th-d">01.01</span></a>
+        <a class="thumb" href="https://www.youtube.com/watch?v=v2OcRfNQyDg" target="_blank" rel="noopener"><span class="th-im"><img src="assets/yt/v2OcRfNQyDg.jpg" alt="새벽예배 이사야 66:1-24 새 하늘의 예배를 바라보십시오" loading="lazy"><i class="th-play"><svg><use href="#i-play"/></svg></i></span><span class="th-t"><b>이사야 66:1-24</b><em>새 하늘의 예배를 바라보십시오</em></span><span class="th-d">12.31</span></a>
+        <a class="thumb" href="https://www.youtube.com/watch?v=3n4Pvd_3M7M" target="_blank" rel="noopener"><span class="th-im"><img src="assets/yt/3n4Pvd_3M7M.jpg" alt="새벽예배 이사야 65:17-25 새 하늘과 새 땅을 바라보십시오" loading="lazy"><i class="th-play"><svg><use href="#i-play"/></svg></i></span><span class="th-t"><b>이사야 65:17-25</b><em>새 하늘과 새 땅을 바라보십시오</em></span><span class="th-d">12.30</span></a>
+        <a class="thumb" href="https://www.youtube.com/watch?v=iS7HzqTIjPk" target="_blank" rel="noopener"><span class="th-im"><img src="assets/yt/iS7HzqTIjPk.jpg" alt="새벽예배 이사야 65:1-16 먼저 찾아오신 그분께 응답하십시오" loading="lazy"><i class="th-play"><svg><use href="#i-play"/></svg></i></span><span class="th-t"><b>이사야 65:1-16</b><em>먼저 찾아오신 그분께 응답하십시오</em></span><span class="th-d">12.29</span></a>
+        <a class="thumb" href="https://www.youtube.com/watch?v=CZzFr63TYn0" target="_blank" rel="noopener"><span class="th-im"><img src="assets/yt/CZzFr63TYn0.jpg" alt="새벽예배 이사야 63:15-64:12 토기장이의 손에 맡기십시오" loading="lazy"><i class="th-play"><svg><use href="#i-play"/></svg></i></span><span class="th-t"><b>이사야 63:15-64:12</b><em>토기장이의 손에 맡기십시오</em></span><span class="th-d">12.28</span></a>
+        <a class="thumb" href="https://www.youtube.com/watch?v=qzn0ZQ3epS0" target="_blank" rel="noopener"><span class="th-im"><img src="assets/yt/qzn0ZQ3epS0.jpg" alt="새벽예배 이사야 63:1-14 자비하신 기억을 붙드십시오" loading="lazy"><i class="th-play"><svg><use href="#i-play"/></svg></i></span><span class="th-t"><b>이사야 63:1-14</b><em>자비하신 기억을 붙드십시오</em></span><span class="th-d">12.27</span></a>
       </div>
       <p class="duo-note">최근 새벽예배 6편 — 썸네일을 누르면 유튜브에서 바로 보실 수 있습니다. 지난 새벽예배는 채널에서 이어 보세요.</p>
     </div>
@@ -1607,10 +1650,12 @@
         </div>
         <div class="vthumbs mx-thumbs">
           <a class="thumb" href="https://www.youtube.com/watch?v=Lth6PtxrGJ4" target="_blank" rel="noopener"><span class="th-im"><img src="assets/yt/Lth6PtxrGJ4.jpg" alt="웨스트민스터 소요리문답 107문 — 이 문답은 어디서 왔나? 서론 00" loading="lazy"><i class="th-play"><svg><use href="#i-play"/></svg></i></span><span class="th-t"><b>서론 00</b><em>이 문답은 어디서 왔나?</em></span><span class="th-d">12.23</span></a>
-          <a class="thumb" href="https://www.youtube.com/watch?v=TU3GhtKF0qg" target="_blank" rel="noopener"><span class="th-im"><img src="assets/yt/TU3GhtKF0qg.jpg" alt="웨스트민스터 소요리문답 107문 — 사람의 제일 되는 목적 | 제1문 01" loading="lazy"><i class="th-play"><svg><use href="#i-play"/></svg></i></span><span class="th-t"><b>제1문 01</b><em>사람의 제일 되는 목적</em></span><span class="th-d">12.27</span></a>
+          <a class="thumb" href="https://www.youtube.com/watch?v=TU3GhtKF0qg" target="_blank" rel="noopener"><span class="th-im"><img src="assets/yt/TU3GhtKF0qg.jpg" alt="웨스트민스터 소요리문답 107문 — 사람의 제일 되는 목적 제1문 01" loading="lazy"><i class="th-play"><svg><use href="#i-play"/></svg></i></span><span class="th-t"><b>제1문 01</b><em>사람의 제일 되는 목적</em></span><span class="th-d">12.27</span></a>
+          <a class="thumb" href="https://www.youtube.com/watch?v=cE45MPzgVAY" target="_blank" rel="noopener"><span class="th-im"><img src="assets/yt/cE45MPzgVAY.jpg" alt="웨스트민스터 소요리문답 107문 — 유일한 규칙 성경 제2문 02" loading="lazy"><i class="th-play"><svg><use href="#i-play"/></svg></i></span><span class="th-t"><b>제2문 02</b><em>유일한 규칙 성경</em></span><span class="th-d">01.02</span></a>
+          <a class="thumb" href="https://www.youtube.com/watch?v=V_To_MOg57g" target="_blank" rel="noopener"><span class="th-im"><img src="assets/yt/V_To_MOg57g.jpg" alt="웨스트민스터 소요리문답 107문 — 성경이 가르치는 두 가지 제3문 03" loading="lazy"><i class="th-play"><svg><use href="#i-play"/></svg></i></span><span class="th-t"><b>제3문 03</b><em>성경이 가르치는 두 가지</em></span><span class="th-d">01.02</span></a>
         </div>
-        <p class="mx-note">서론 00 · 제1문 공개 — 매주 토요일 두 편씩</p>
-        <a class="mx-go" href="https://www.youtube.com/playlist?list=PLMHQA0525vFw" target="_blank" rel="noopener">다음 편 — 제2문 · 1월 2일 토요일 · 재생목록 ↗</a>
+        <p class="mx-note">서론 00 · 제1~3문 공개 — 매주 토요일 두 편씩</p>
+        <a class="mx-go" href="https://www.youtube.com/playlist?list=PLMHQA0525vFw" target="_blank" rel="noopener">다음 편 — 제4·5문 · 1월 9일 토요일 · 재생목록 ↗</a>
       </div>
     </div>
 
@@ -1626,14 +1671,14 @@
         <a class="duo-go" href="shorts.html">쇼츠 전체 보기 <b>→</b></a>
       </div>
       <div class="shstrip" aria-label="최신 쇼츠">
+        <a class="shcard" href="https://www.youtube.com/shorts/TVZZ_Vd8rOI" target="_blank" rel="noopener" aria-label="쇼츠 — 임마누엘을 받으십시오"><img src="assets/yt/s-TVZZ_Vd8rOI.jpg" alt="쇼츠 — 임마누엘을 받으십시오" loading="lazy"><i><svg><use href="#i-play"/></svg></i><span>임마누엘을 받으십시오</span></a>
+        <a class="shcard" href="https://www.youtube.com/shorts/mLS1F_-sBvc" target="_blank" rel="noopener" aria-label="쇼츠 — 약속을 이어 오신 하나님을 붙드십시오"><img src="assets/yt/s-mLS1F_-sBvc.jpg" alt="쇼츠 — 약속을 이어 오신 하나님을 붙드십시오" loading="lazy"><i><svg><use href="#i-play"/></svg></i><span>약속을 이어 오신 하나님을 붙드십시오</span></a>
+        <a class="shcard" href="https://www.youtube.com/shorts/VSAWOADI8iQ" target="_blank" rel="noopener" aria-label="쇼츠 — 새 하늘의 예배를 바라보십시오"><img src="assets/yt/s-VSAWOADI8iQ.jpg" alt="쇼츠 — 새 하늘의 예배를 바라보십시오" loading="lazy"><i><svg><use href="#i-play"/></svg></i><span>새 하늘의 예배를 바라보십시오</span></a>
         <a class="shcard" href="https://www.youtube.com/shorts/eqAguAu6iWE" target="_blank" rel="noopener" aria-label="쇼츠 — 먼저 찾아오신 그분께 응답하십시오"><img src="assets/yt/s-eqAguAu6iWE.jpg" alt="쇼츠 — 먼저 찾아오신 그분께 응답하십시오" loading="lazy"><i><svg><use href="#i-play"/></svg></i><span>먼저 찾아오신 그분께 응답하십시오</span></a>
         <a class="shcard" href="https://www.youtube.com/shorts/-2aw8wxkOB0" target="_blank" rel="noopener" aria-label="쇼츠 — 새 하늘과 새 땅을 바라보십시오"><img src="assets/yt/s--2aw8wxkOB0.jpg" alt="쇼츠 — 새 하늘과 새 땅을 바라보십시오" loading="lazy"><i><svg><use href="#i-play"/></svg></i><span>새 하늘과 새 땅을 바라보십시오</span></a>
         <a class="shcard" href="https://www.youtube.com/shorts/lCmjFDwjPHs" target="_blank" rel="noopener" aria-label="쇼츠 — BTL 바이블 타임라인"><img src="assets/yt/s-lCmjFDwjPHs.jpg" alt="쇼츠 — BTL 바이블 타임라인" loading="lazy"><i><svg><use href="#i-play"/></svg></i><span>BTL 바이블 타임라인</span></a>
         <a class="shcard" href="https://www.youtube.com/shorts/qE_JDdnwEsM" target="_blank" rel="noopener" aria-label="쇼츠 — 토기장이의 손에 맡기십시오"><img src="assets/yt/s-qE_JDdnwEsM.jpg" alt="쇼츠 — 토기장이의 손에 맡기십시오" loading="lazy"><i><svg><use href="#i-play"/></svg></i><span>토기장이의 손에 맡기십시오</span></a>
         <a class="shcard" href="https://www.youtube.com/shorts/CbBov6h9r7A" target="_blank" rel="noopener" aria-label="쇼츠 — 자비하신 기억을 붙드십시오"><img src="assets/yt/s-CbBov6h9r7A.jpg" alt="쇼츠 — 자비하신 기억을 붙드십시오" loading="lazy"><i><svg><use href="#i-play"/></svg></i><span>자비하신 기억을 붙드십시오</span></a>
-        <a class="shcard" href="https://www.youtube.com/shorts/T3sDiUve8Gk" target="_blank" rel="noopener" aria-label="쇼츠 — 새 이름을 받으십시오"><img src="assets/yt/s-T3sDiUve8Gk.jpg" alt="쇼츠 — 새 이름을 받으십시오" loading="lazy"><i><svg><use href="#i-play"/></svg></i><span>새 이름을 받으십시오</span></a>
-        <a class="shcard" href="https://www.youtube.com/shorts/Ku_pbOnZek0" target="_blank" rel="noopener" aria-label="쇼츠 — 아름다운 소식을 전하십시오"><img src="assets/yt/s-Ku_pbOnZek0.jpg" alt="쇼츠 — 아름다운 소식을 전하십시오" loading="lazy"><i><svg><use href="#i-play"/></svg></i><span>아름다운 소식을 전하십시오</span></a>
-        <a class="shcard" href="https://www.youtube.com/shorts/hxQ4OlZnrPo" target="_blank" rel="noopener" aria-label="쇼츠 — 일어나 빛을 발하십시오"><img src="assets/yt/s-hxQ4OlZnrPo.jpg" alt="쇼츠 — 일어나 빛을 발하십시오" loading="lazy"><i><svg><use href="#i-play"/></svg></i><span>일어나 빛을 발하십시오</span></a>
       </div>
       <p class="duo-note">최신 쇼츠 8편 — 옆으로 넘겨 보시고, 누르면 유튜브에서 바로 재생됩니다.</p>
     </div>
@@ -2147,9 +2192,9 @@
     <a href="jubo.html#list" class="sub">지난 주보 목록 — 주보 게시판</a>
     <a href="study.html">성경공부 <svg><use href="#i-chev-r"/></svg></a>
     <a href="study.html" class="sub">하이델베르크 · 웨스트민스터 · 벨기에 신앙고백 — 주마다 문답과 해설</a>
-    <a href="uupg.html?v=20270102a">선교 소식 <svg><use href="#i-chev-r"/></svg></a>
-    <a href="uupg.html?v=20270102a" class="sub">UUPG 중보 — 매주 한 종족씩</a>
-    <a href="uupg.html?v=20270102a#status" class="sub">선교 현황 — 중국 · 일본 · 필리핀</a>
+    <a href="uupg.html?v=20270102b">선교 소식 <svg><use href="#i-chev-r"/></svg></a>
+    <a href="uupg.html?v=20270102b" class="sub">UUPG 중보 — 매주 한 종족씩</a>
+    <a href="uupg.html?v=20270102b#status" class="sub">선교 현황 — 중국 · 일본 · 필리핀</a>
     <a href="toon.html">웹툰 「빛을 삼킨 소년」 <svg><use href="#i-chev-r"/></svg></a>
     <a href="toon.html" class="sub">182화 완결 — 빛을 삼킨 소년 웹툰</a>
     <a href="#books">목사님 저서 <svg><use href="#i-chev-r"/></svg></a>
