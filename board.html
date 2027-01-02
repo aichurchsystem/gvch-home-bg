@@ -34,6 +34,7 @@
 .wp-table tbody th{width:74px;background:#fafbfe;text-align:left;padding-left:9px;white-space:nowrap;}
 .wp-table td{font-weight:700;color:#1f2937;word-break:keep-all;}
 .wp-table td.none{color:#c2c7d2;font-weight:600;}
+.wp-wed tbody th small{display:block;font-size:10.5px;font-weight:700;color:#6b7280;margin-top:2px;letter-spacing:-.2px;}
 .wp-sub{margin:26px 0 10px;font-size:17px;font-weight:800;color:#15336b;}
 .wp-sub small{font-size:13px;font-weight:700;color:#6b7280;margin-left:8px;}
 @media (min-width:700px){
@@ -41,6 +42,7 @@
   .wp-table th{font-size:15px;}
   .wp-table tbody th{width:110px;font-size:15.5px;padding-left:12px;}
   .wp-dream td,.wp-dream th{font-size:16px;}
+  .wp-wed tbody th small{font-size:12px;}
   .wp-bar b{font-size:21px;}
   .wp-msg{font-size:16.5px;}
   .wp-sub{font-size:20px;}
@@ -1062,6 +1064,11 @@ A: 답 : …"></textarea></label>
     for(var d = 1; d <= n; d++){ var ds = ym + '-' + pad2(d); if(new Date(+ym.slice(0,4), +ym.slice(5,7)-1, d).getDay() === 0) out.push(ds); }
     return out;
   }
+  function wpWednesdays(ym){
+    var n = new Date(+ym.slice(0,4), +ym.slice(5,7), 0).getDate(), out = [];
+    for(var d = 1; d <= n; d++){ var ds = ym + '-' + pad2(d); if(new Date(+ym.slice(0,4), +ym.slice(5,7)-1, d).getDay() === 3) out.push(ds); }
+    return out;
+  }
   function wpScript(a, b){
     return new Promise(function(res){
       var s = document.createElement('script'); s.src = a; s.async = false;
@@ -1127,6 +1134,42 @@ A: 답 : …"></textarea></label>
         var tit = String(rec.title || d.t || '').trim();
         var scr = String(rec.scripture || d.s || '').trim();
         h += '<tr><th>' + (i + 1) + '주 · ' + (+w.slice(5,7)) + '/' + (+w.slice(8,10)) + '</th>'
+          + '<td' + (pre ? '' : ' class="none"') + '>' + esc(pre || '—') + '</td>'
+          + '<td' + (tit ? '' : ' class="none"') + '>' + esc(tit || '—') + '</td>'
+          + '<td' + (scr ? '' : ' class="none"') + '>' + esc(scr || '—') + '</td></tr>';
+      });
+      h += '</tbody></table></div>';
+    }
+    /* 수요예배 (수요일 오후 7:00 · 여호수아 강해) — 편성·제목·본문은 설교 계획(admin-data/wed-plan.js), 바뀐 값은 교육자 앱 roster의 D:날짜:wed. 2027년 자료만 */
+    var wd = window.WED_PLAN || {};
+    var weds = wpWednesdays(ym).filter(function(w){ return w >= '2027-01-01'; });
+    var hasWed = weds.some(function(w){ return wd[w] || wp.roster['D:' + w + ':wed']; });
+    if (hasWed) {
+      h += '<h3 class="wp-sub">수요예배 <small>수요일 오후 7:00 · 여호수아 강해</small></h3>';
+      h += '<div class="wp-wrap"><table class="wp-table wp-dream wp-wed"><thead><tr><th>수요일</th><th>설교자</th><th>제목</th><th>본문</th></tr></thead><tbody>';
+      weds.forEach(function(w){
+        var d = wd[w] || {};
+        var rec = wp.roster['D:' + w + ':wed'] || {};
+        var md = (+w.slice(5,7)) + '/' + (+w.slice(8,10));
+        var st = d.st || '편성';
+        var hasRec = String(rec.preach || rec.title || rec.scripture || rec.series || '').trim();
+        if (st === '휴무' && !hasRec) {
+          h += '<tr><th>' + md + '</th><td class="none" colspan="3">' + esc('휴무' + (d.n ? ' — ' + d.n : '')) + '</td></tr>';
+          return;
+        }
+        var g = String(rec.series || d.g || '').trim();
+        var pre = String(rec.preach || d.d || '').trim();
+        var tit = String(rec.title || d.t || '').trim();
+        var scr = String(rec.scripture || d.s || '').trim();
+        if (st === '미정' && !hasRec) {
+          h += '<tr><th>' + md + '</th>'
+            + '<td class="none">' + esc(pre || '—') + '</td>'
+            + '<td class="none">' + esc(tit || '미정') + '</td>'
+            + '<td class="none">' + esc(scr || '—') + '</td></tr>';
+          return;
+        }
+        var gm = g.match(/^여호수아\s*강해\s*(\d+강)$/);
+        h += '<tr><th>' + md + (gm ? '<small>' + esc(gm[1]) + '</small>' : '') + '</th>'
           + '<td' + (pre ? '' : ' class="none"') + '>' + esc(pre || '—') + '</td>'
           + '<td' + (tit ? '' : ' class="none"') + '>' + esc(tit || '—') + '</td>'
           + '<td' + (scr ? '' : ' class="none"') + '>' + esc(scr || '—') + '</td></tr>';
@@ -1415,6 +1458,7 @@ A: 답 : …"></textarea></label>
       loadScript('admin-data/jubo-extra.js').catch(function(){}),
       loadScript('admin-data/board-extra.js').catch(function(){}).then(function(){ if(window.JUBO_IMG) state.imgs = window.JUBO_IMG; }),
       loadScript('admin-data/dream-plan.js').catch(function(){}),
+      loadScript('admin-data/wed-plan.js?v=20270102a').catch(function(){}),
       loadScript('admin-data/schedule-2027.js?v=20270102f').catch(function(){})
     ];
     Promise.all(jobs).then(function(){
