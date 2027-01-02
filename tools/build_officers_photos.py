@@ -1,31 +1,41 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""글로벌비전교회 홈페이지 — about.html 「중직자 소개」 교역자 카드(사진 4:3 + 직분·이름)를 만든다.
+"""글로벌비전교회 홈페이지 — about.html 「동역자 소개」 사진 카드(세로 3:4 + 아래 직분·이름 띠)를 만든다.
+
+2027-01-02 목사님 지시(새 방침):
+- 누끼(rembg)·배경 합성·늘임·흐림 없이 **각자 원본 사진의 배경을 그대로** 둔다.
+- 세로 3:4(가로 300 · 세로 400) 틀에 **비율을 유지한 크롭**으로 꽉 채운다(얼굴·어깨 잘림 최소).
+  · 원본이 3:4보다 넓으면 좌우를 가운데 기준으로 조금 자르고,
+    원본이 3:4보다 좁으면(세로로 김) 아래쪽을 잘라 머리 위 여백을 그대로 둔다.
+  · 얼굴은 카드 높이의 40~50% 안팎, 머리 위 여백은 짧게 — 원본 구도를 그대로 살린다.
+- 카드: 사진 아래에 직분·이름 띠(HTML: figure.ostaff-card > div.ostaff-ph + figcaption.ostaff-cap).
 
 사진 출처: 서울강동노회 인명부 자료 `work/dongno-photo-20261222/photos.plain.json`
   names['이름|교회'] → members[id]['photo'] (data:image/webp;base64,…)
   · 김소영 목사는 동명이인이라 반드시 '김소영A|글로벌비전' (B 아님)
   · 박재용 목사는 교회 키가 '글로벌비전교회' (다른 사람은 '글로벌비전')
-사진 파일: assets/officers/2026/<이름>.webp — 400×300 **4:3 완성본**
-  · 사진을 자르지 않고(원본 비율 그대로) 가운데에 올리고, 좌우 빈 자리는 같은 사진을 크게 늘여 흐리게 깐 배경으로 채운다.
-  · 얼굴 크기는 전자옥 전도사 원본(354×472)의 머리 끝~턱 비율(R_REF 0.46)에 맞춰 통일 — 얼굴이 큰 사진은 사진을 더 작게 올린다(FACE_RATIO).
-화면: about.html 의 <!-- OFFICERS:START --> … <!-- OFFICERS:END --> 사이를 다시 쓴다.
+평신도 중직자(백형대 장로·진영옥 권사): 2026-12-26 목사님 첨부 사진
+담임목사 소개 공식 사진: assets/pastor-official.jpg → assets/officers/2026/pastor-official.webp
 
 쓰기: python3 tools/build_officers_photos.py   (work/gvch-home-bg 기준)
 """
 import base64
 import io
+import json
 import pathlib
 import re
 import sys
 
-from PIL import Image
+from PIL import Image, ImageFilter
 
 HERE = pathlib.Path(__file__).resolve().parent.parent          # work/gvch-home-bg
+ROOT = HERE.parent.parent                                      # /workspace
 SRC = HERE.parent / 'dongno-photo-20261222' / 'photos.plain.json'
 OUTDIR = HERE / 'assets' / 'officers' / '2026'
 ABOUT = HERE / 'about.html'
-V = '20270102a'
+V = '20270102e'
+
+OUT_W, OUT_H = 300, 400                                        # 세로 3:4
 
 # (묶음, 직분, 표시 이름, 파일 이름, 인명부 키)
 PEOPLE = [
@@ -60,75 +70,64 @@ LAY_PEOPLE = [
     ('장로', '백형대', '백형대', 'attachments/2026-12-26/백형대3-4-d5b6fdc122a74bcdb11bdd5312446c3b.jpg'),
     ('권사', '진영옥', '진영옥', 'attachments/2026-12-26/진영옥3--758cac764c894760982f5d679aefce11.jpg'),
 ]
-ROOT = HERE.parent.parent                      # /workspace
-
-# 얼굴 크기 통일 (2027-01-02 목사님 지시) — 전자옥 전도사 원본(354×472)에서 머리 끝~턱이 세로의 약 46%.
-# 각 원본 사진의 머리 끝~턱 비율(세로에 대해, 10% 눈금 시트로 셈). 이보다 얼굴이 큰 사진은 줄여서 맞춘다.
-R_REF = 0.46
-FACE_RATIO = {
-    '박재용': 0.58, '김성미': 0.52, '전미영': 0.41, '전자옥': 0.46, '한상효': 0.50, '김소영': 0.49,
-    '윤숙정': 0.41, '이경민': 0.49, '이성신': 0.49, '이재희': 0.49, '한승목': 0.57, '강중현': 0.50,
-    '하혜련': 0.48, '김경희': 0.48, '김명훈': 0.59, '유성아': 0.51, '윤소정': 0.50,
-    '길창욱': 0.46, '김문교': 0.52, '김선희': 0.53, '김향선': 0.48, '김희경': 0.53, '전소희': 0.46,
-    '백형대': 0.59, '진영옥': 0.66,
-}
+EXTRA = [('담임목사 공식', '박재용 목사', 'pastor-official', HERE / 'assets' / 'pastor-official.jpg')]
 
 
 def data_url_to_image(url):
-    head, b64 = url.split(',', 1)
-    if 'webp' in head:
-        pass
+    _, b64 = url.split(',', 1)
     return Image.open(io.BytesIO(base64.b64decode(b64))).convert('RGB')
 
 
-def compose43(im, stem, out_w=400, out_h=300, blur=14):
-    """4:3 완성본 — 사진을 자르지 않고(원본 비율 그대로) 가운데에 올리고,
-    좌우 빈 자리는 같은 사진을 크게 늘여 흐리게 깐 배경으로 채운다.
-    얼굴 크기는 전자옥 사진 비율(R_REF)에 맞춘다 — 얼굴이 큰 사진은 사진을 더 작게(상반신이 더 보이게) 올린다."""
-    from PIL import ImageEnhance, ImageFilter
+def crop34(im):
+    """3:4(가로:세로) 비율로 비율 유지 크롭 — 원본 배경 그대로, 늘이기·자르기 최소.
+    넓으면 좌우 가운데 기준으로, 좁으면(세로로 김) 아래쪽을 잘라 머리 위 여백을 지킨다."""
     w, h = im.size
-    scale = max(out_w / w, out_h / h)
-    bw, bh = int(round(w * scale)), int(round(h * scale))
-    bg = im.resize((bw, bh), Image.LANCZOS)
-    x0, y0 = (bw - out_w) // 2, (bh - out_h) // 2
-    bg = bg.crop((x0, y0, x0 + out_w, y0 + out_h)).filter(ImageFilter.GaussianBlur(blur))
-    bg = ImageEnhance.Brightness(bg).enhance(0.88)
-    canvas = bg.copy()
-    r = FACE_RATIO.get(stem, R_REF)
-    fh = out_h if r <= R_REF else int(round(out_h * R_REF / r))
-    fw = int(round(w * fh / h))
-    if fw > out_w:                                 # 가로 사진이면 가로에 맞춘다
-        fw = out_w
-        fh = int(round(h * fw / w))
-    fg = im.resize((fw, fh), Image.LANCZOS)
-    canvas.paste(fg, ((out_w - fw) // 2, (out_h - fh) // 2))
-    return canvas
+    target = OUT_W / OUT_H
+    if abs(w / h - target) < 0.01:
+        return im
+    if w / h > target:                       # 원본이 더 넓다 → 좌우 크롭
+        nw = int(round(h * target))
+        x0 = (w - nw) // 2
+        return im.crop((x0, 0, x0 + nw, h))
+    nh = int(round(w / target))              # 원본이 더 좁다 → 아래쪽 크롭(머리 위 여백 유지)
+    return im.crop((0, 0, w, nh))
 
 
-def save_webp(im, path, max_kb=40):
-    """비율을 그대로 두고 webp 로. 40KB 를 넘으면 품질을 낮춘다."""
-    best = None
-    for q in (84, 80, 76, 72, 68, 64, 60, 56, 52, 48):
+def compose34(im):
+    """3:4 크롭 → 300×400 리사이즈. 저해상 원본은 약하게 샤픈."""
+    c = crop34(im)
+    low = min(c.size) < 240
+    out = c.resize((OUT_W, OUT_H), Image.LANCZOS)
+    if low:
+        out = out.filter(ImageFilter.UnsharpMask(radius=1.4, percent=55, threshold=2))
+    return out
+
+
+def save_webp(im, max_kb=45):
+    """webp. 45KB 를 넘으면 품질을 낮춘다."""
+    best, bq = None, 82
+    for q in (82, 78, 74, 70, 66, 62, 58, 54, 50):
         buf = io.BytesIO()
         im.save(buf, 'WEBP', quality=q, method=6)
-        best = buf.getvalue()
+        best, bq = buf.getvalue(), q
         if len(best) <= max_kb * 1024:
-            return best, q
-    return best, 48
+            break
+    return best, bq
 
 
-def card_html(group, role, name, stem):
+def card_html(role, name, stem):
     alt = f'{role} {name}'
     fb = re.sub(r'\(.*?\)|\s*목사$|\s*전도사$', '', name).strip() or name
     return (
         '            <li class="ostaff-item">'
-        f'<figure class="ostaff-ph">'
-        f'<img src="assets/officers/2026/{stem}.webp?v={V}" alt="{alt}" width="400" height="300" loading="lazy" '
+        '<figure class="ostaff-card">'
+        f'<div class="ostaff-ph">'
+        f'<img src="assets/officers/2026/{stem}.webp?v={V}" alt="{alt}" width="{OUT_W}" height="{OUT_H}" loading="lazy" '
         f'onerror="this.hidden=true;this.nextElementSibling.classList.add(\'on\')">'
         f'<span class="ostaff-fb" aria-hidden="true">{fb}</span>'
-        f'</figure>'
-        f'<span class="ol-role">{role}</span><strong class="ol-name">{name}</strong>'
-        '</li>'
+        '</div>'
+        f'<figcaption class="ostaff-cap"><span class="ol-role">{role}</span><strong class="ol-name">{name}</strong></figcaption>'
+        '</figure></li>'
     )
 
 
@@ -138,12 +137,12 @@ def build_block():
     out.append('        <h5 class="ostaff-h">전임 교역자</h5>')
     out.append('        <ul class="ostaff-grid ostaff-full">')
     for g, role, name, stem, key in full[:4]:
-        out.append(card_html(g, role, name, stem))
+        out.append(card_html(role, name, stem))
     out.append('        </ul>')
     out.append('        <h5 class="ostaff-h">선교사</h5>')
     out.append('        <ul class="ostaff-grid ostaff-full">')
     for g, role, name, stem, key in full[4:]:
-        out.append(card_html(g, role, name, stem))
+        out.append(card_html(role, name, stem))
     out.append('        </ul>')
     out.append('        <h5 class="ostaff-h">협동 교역자</h5>')
     for cat in COOP_CATS:
@@ -151,7 +150,7 @@ def build_block():
         out.append(f'        <div class="ostaff-cat"><h6>{cat}</h6>')
         out.append('        <ul class="ostaff-grid ostaff-coop">')
         for g, role, name, stem, key in rows:
-            out.append(card_html(g, role, name, stem))
+            out.append(card_html(role, name, stem))
         out.append('        </ul></div>')
     return '\n'.join(out)
 
@@ -159,14 +158,14 @@ def build_block():
 def build_lay_block():
     out = ['        <ul class="ostaff-grid ostaff-full ostaff-lay">']
     for role, name, stem, _ in LAY_PEOPLE:
-        out.append(card_html('lay', role, name, stem))
+        out.append(card_html(role, name, stem))
     out.append('        </ul>')
     out.append('        <p class="ol-ph-line"><b>서리집사 · 권찰</b>명단은 공개 동의를 받은 뒤 게시합니다 (자리표)</p>')
     return '\n'.join(out)
 
 
 def main():
-    data = __import__('json').loads(SRC.read_text(encoding='utf-8'))
+    data = json.loads(SRC.read_text(encoding='utf-8'))
     names, members = data['names'], data['members']
     OUTDIR.mkdir(parents=True, exist_ok=True)
     total = 0
@@ -178,18 +177,27 @@ def main():
         if not url.startswith('data:image'):
             raise SystemExit(f'사진 없음: {key}')
         im = data_url_to_image(url)
-        webp, q = save_webp(compose43(im, stem), OUTDIR / f'{stem}.webp')
+        out = compose34(im)
+        webp, q = save_webp(out)
         (OUTDIR / f'{stem}.webp').write_bytes(webp)
         total += len(webp)
-        print(f'{role:8s} {name:18s} {im.size[0]}x{im.size[1]} → 400x300(4:3 완성) q{q} {len(webp)//1024}KB  ({key})')
+        print(f'{role:8s} {name:18s} {im.size[0]}x{im.size[1]} → 300x400 (3:4) q{q} {len(webp)//1024}KB  ({key})')
 
-    # 평신도 중직자 사진
     for role, name, stem, rel in LAY_PEOPLE:
         im = Image.open(ROOT / rel).convert('RGB')
-        webp, q = save_webp(compose43(im, stem), OUTDIR / f'{stem}.webp')
+        out = compose34(im)
+        webp, q = save_webp(out)
         (OUTDIR / f'{stem}.webp').write_bytes(webp)
         total += len(webp)
-        print(f'{role:8s} {name:18s} {im.size[0]}x{im.size[1]} → 400x300(4:3 완성) q{q} {len(webp)//1024}KB  ({rel})')
+        print(f'{role:8s} {name:18s} {im.size[0]}x{im.size[1]} → 300x400 (3:4) q{q} {len(webp)//1024}KB  ({rel})')
+
+    for role, name, stem, path in EXTRA:
+        im = Image.open(path).convert('RGB')
+        out = compose34(im)
+        webp, q = save_webp(out)
+        (OUTDIR / f'{stem}.webp').write_bytes(webp)
+        total += len(webp)
+        print(f'{role:8s} {name:18s} {im.size[0]}x{im.size[1]} → 300x400 (3:4) q{q} {len(webp)//1024}KB  ({path.name})')
 
     html = ABOUT.read_text(encoding='utf-8')
     start, end = '<!-- OFFICERS:START -->', '<!-- OFFICERS:END -->'
@@ -202,7 +210,7 @@ def main():
     new = re.sub(re.escape(ls) + r'.*?' + re.escape(le), ls + '\n' + build_lay_block() + '\n        ' + le, new, flags=re.S)
     if new != html:
         ABOUT.write_text(new, encoding='utf-8')
-    print(f'교역자 {len(PEOPLE)}명 + 평신도 중직자 {len(LAY_PEOPLE)}명 · 사진 합계 {total//1024}KB · about.html 카드 갱신')
+    print(f'교역자 {len(PEOPLE)}명 + 평신도 중직자 {len(LAY_PEOPLE)}명 + 담임목사 공식 1장 · 사진 합계 {total//1024}KB · about.html 카드 갱신')
 
 
 if __name__ == '__main__':

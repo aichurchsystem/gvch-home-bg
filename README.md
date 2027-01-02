@@ -43,12 +43,16 @@
   - `admin-data/jubo-extra.js` — 손으로 덧붙이는 주보(`window.JUBO_EXTRA = {issues:[], images:{}}`)
   - 검증 `test_admin.py`, 전 페이지 `smoke_all.py` → `preview/admin-*.jpg`
 
-## 중직자 소개 교역자·평신도 사진 카드 (2027-01-02)
+## 사역자 소개 · 동역자 소개 — 사진 카드와 풍경 배경 (2027-01-02)
 
-- `about.html` 「중직자 소개」(`#officers`) — **4:3 완성본 사진 카드** + 아래 직분·이름. 전임 교역자(4)·선교사(2)는 큰 카드(4열), 협동 교역자(17)는 작은 카드(6열), 평신도 중직자(장로 백형대·권사 진영옥)는 큰 카드. 390px에서는 전임 2열·협동 3열. 「섬김 담당」(강단·안내·셀담당·새신자·예배팀)은 카드 아래 따로.
-- 사진: `assets/officers/2026/<이름>.webp` 25장(400×300 4:3, 장당 4~14KB) — **자르지 않고** 원본 비율 그대로 가운데에 올리고 좌우 여백은 같은 사진을 늘여 흐리게 깐 배경으로 채운다(얼굴 크기는 전자옥 원본 비율 0.46 기준으로 통일 — `FACE_RATIO`). 교역자는 서울강동노회 인명부 `work/dongno-photo-20261222/photos.plain.json`(김소영 목사는 동명이인이라 `김소영A`), 평신도는 2026-12-26 첨부 사진.
-- 만드는 스크립트 `tools/build_officers_photos.py` — `about.html` 의 `<!-- OFFICERS:START/END -->`·`<!-- LAY:START/END -->` 사이를 다시 쓴다. 사진 로딩 실패 시 이름 자리표(`.ostaff-fb`). 스타일 `assets/officers.css`(about.html 전용 추가 스타일).
-- 같은 `assets/officers.css`: 담임목사 공식 사진(4:3 틀 `.fit43` — `contain` + 같은 사진 흐린 배경)·건물 외관 사진도 동일 · 담임목사 소개 맨 아래 「저서」 6권 한 줄(작은 표지, 390px 가로 스크롤) · 「04 교회 안내」 왼쪽 사진 4:3 / 오른쪽 카드 6장·예배 시간 압축 2열(390px 1열).
+- `about.html` 탭 이름: `담임목사 소개`→**「사역자 소개」**(`#shepherd`), `중직자 소개`→**「동역자 소개」** (`#officers`). 본문 소제목도 `01 사역자 소개`·`02 동역자 소개`.
+- 「동역자 소개」 사진 카드 25장(교역자 23 + 평신도 2) — **세로 3:4(300×400) · 네 모서리 12px 라운드 · 전원 같은 크기**(6열, ≤900px 4열, ≤760px 3열). 사진은 **누끼·배경 합성 없이 원본 배경 그대로** 비율 유지 크롭으로 꽉 채운다. 사진 아래에 붙는 **짙은 남청 띠**에 직분(연녹색)·이름(흰색)을 함께 적는다(`figure.ostaff-card > .ostaff-ph + figcaption.ostaff-cap`).
+  - 사진 파일 `assets/officers/2026/<이름>.webp` (300×400, 장당 5~14KB) — 교역자는 서울강동노회 인명부 `work/dongno-photo-20261222/photos.plain.json`(김소영 목사는 동명이인이라 `김소영A`), 평신도는 2026-12-26 첨부 사진. 만드는 스크립트 `tools/build_officers_photos.py` — `about.html` 의 `<!-- OFFICERS:START/END -->`·`<!-- LAY:START/END -->` 사이를 다시 쓴다. 사진 로딩 실패 시 이름 자리표(`.ostaff-fb`).
+  - 예외 메모: 김향선 전도사 원본은 야외(하늘·난간) 배경 사진 — 새 방침(원본 배경 그대로)에 따라 그대로 쓴다.
+- **풍경 배경 + 영문 레터링**: `#shepherd`·`#officers` 섹션에 생성 이미지 `assets/officers-bg-ministers.jpg`(MINISTERS)·`assets/officers-bg-fellows.jpg`(FELLOW WORKERS)를 깔고(`.abt-panel.sect::before` + 어두운 스크림 `::after`), 맨 위에 `GLOBAL VISION CHURCH` 작은 부제 + 굵은 큰 영문 단어(`.sect-en`, `aria-hidden`). 한국어 제목은 그대로 보인다.
+- 「사역자 소개」는 **왼쪽 글(약력·학력·채널·저서) / 오른쪽 강의 사진** 좌우 배치(390px에서는 글 → 사진). 오른쪽 사진은 히어로 그림에서 따낸 상반신 누끼 `assets/pastor-hero.webp`(투명 webp, 537×666) — `tools/build_pastor_hero.py`(rembg `u2net_human_seg` + 가장자리 색 정리). CSS 마스크로 아래를 배경에 스며들게 하고, 섹션 오른쪽 끝에 붙인다.
+- **「04 교회 안내」** — 히어로 그림에서 목사님 상반신과 문구를 지운 밤하늘 외관 그림 `assets/guide-bg.jpg`(`images --edit` 로 생성, 1276×768)를 섹션 전체에 full-bleed로 깔고, 상단에 「예배는 잃어버린 중심을 되찾는 것이다 – 박재용 목사 –」 문구, 그 아래 **유리 박스**(`.guide-glass`: 반투명·backdrop blur·은은한 테두리) 하나에 주소·소속·설립·오시는 길·문의·새가족·예배 시간 안내를 담는다. 외관 사진(`figure.g-photo`)·`.fit43` 흐림 배경은 없앴다.
+- 스타일: `assets/officers.css`(about.html 전용 추가 스타일).
 
 ## 교회 연혁 연도별 페이지 · 사진 넣기 (2027-01-02)
 
