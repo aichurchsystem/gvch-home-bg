@@ -71,7 +71,6 @@
       <div class="lg-txt"><b>예전 「임시 저장」으로 이 브라우저에만 남아 있던 글이 있습니다. 아직 홈페이지에는 안 올라갔습니다.</b><span id="legacyList"></span></div>
       <div class="lg-acts"><a class="adm-btn sm" href="admin.html" style="text-decoration:none;">관리자 페이지에서 서버로 올리기</a></div>
     </div>
-    <p class="adm-cap" id="bdWriteNote" hidden>새 글 올리기는 목사님(마스터) 계정에서만 저장됩니다. (관리자 페이지에서 로그인)</p>
 
     <div class="ms-tabs adm-tabs" role="tablist" aria-label="교회 자료실 메뉴">
       <button type="button" class="ms-tab on" role="tab" id="btabJuboBtn" aria-controls="btabJubo" aria-selected="true" data-btab="jubo">주보 자료실</button>
@@ -454,7 +453,7 @@
     if(cur.body) h += '<section class="jbd-sec"><p class="jbd-p">' + md(cur.body).replace(/\n/g, '<br>') + '</p></section>';
     if(cur.note) h += '<p class="jbd-noimg">※ ' + esc(cur.note) + '</p>';
     if((cur.att || []).length) h += '<section class="jbd-sec"><h4>첨부</h4><ul class="jbd-refs">' + cur.att.map(function(a){ return '<li>' + esc(a) + ' — 재정 엑셀 원본은 개인정보·금액이 들어 있어 공개 사이트에 올리지 않았습니다.</li>'; }).join('') + '</ul></section>';
-    if(cur._srv && isMaster()) h += '<div class="jbd-acts"><button type="button" class="adm-btn line sm" data-bdel="' + esc(cur.id) + '">서버에서 지우기</button></div>';
+    if(cur._srv) h += '<div class="jbd-acts"><button type="button" class="adm-btn line sm" data-bedit="' + esc(cur.id) + '">고치기</button><button type="button" class="adm-btn line sm" data-bdel="' + esc(cur.id) + '">서버에서 지우기</button></div>';
     box.innerHTML = h;
   }
   function renderFin(){ renderBoard('fin'); }
@@ -559,7 +558,7 @@
   $('#bJuboCancel').addEventListener('click', function(){ $('#bJuboCard').hidden = true; });
   $('#bJuboSave').addEventListener('click', function(){
     var err = $('#bJuboErr'); err.textContent = ''; $('#bJuboOk').textContent = '';
-    if(!isMaster()){ err.textContent = '주보 올리기는 목사님(마스터) 로그인에서만 할 수 있습니다.'; return; }
+    
     var w = $('#bJuboWeek').value;
     if(!/^\d{4}-\d{2}-\d{2}$/.test(w)){ err.textContent = '주차(주일 날짜)를 넣어 주세요.'; return; }
     var d = new Date(w + 'T00:00:00');
@@ -600,7 +599,7 @@
   $('#bOfferCancel').addEventListener('click', function(){ $('#bOfferCard').hidden = true; });
   $('#bOfferSave').addEventListener('click', function(){
     var err = $('#bOfferErr'); err.textContent = ''; $('#bOfferOk').textContent = '';
-    if(!isMaster()){ err.textContent = '헌금 내역 올리기는 목사님(마스터) 로그인에서만 할 수 있습니다.'; return; }
+    
     var date = $('#bOfferDate').value;
     if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){ err.textContent = '주일 날짜를 넣어 주세요.'; return; }
     var groups; try{ groups = parseOfferingText($('#bOfferText').value); }catch(e){ err.textContent = e.message; return; }
@@ -634,11 +633,12 @@
     $(p + 'Cancel').addEventListener('click', function(){ $(p + 'Card').hidden = true; });
     $(p + 'Save').addEventListener('click', function(){
       var err = $(p + 'Err'); err.textContent = ''; $(p + 'Ok').textContent = '';
-      if(!isMaster()){ err.textContent = '글 올리기는 목사님(마스터) 로그인에서만 할 수 있습니다.'; return; }
+      
       var date = $(p + 'Date').value, title = $(p + 'Title').value.trim(), body = $(p + 'Body').value.trim();
       if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){ err.textContent = '날짜를 넣어 주세요.'; return; }
       if(!title){ err.textContent = '제목을 넣어 주세요.'; return; }
       var item = { date: date, title: title, body: body };
+      var editId = state[isFin ? 'finEdit' : 'monthEdit'] || ''; if(editId) item.id = editId;
       var btn = this; btn.disabled = true;
       api(isFin ? 'finSave' : 'monthSave', { token: state.sess.token, item: item }).then(function(r){
         if(!r || !r.ok) throw new Error((r && r.message) || '서버에 저장하지 못했습니다.');
@@ -648,15 +648,26 @@
         for(var i = 0; i < l.length; i++){ if(l[i].id === saved.id){ l[i] = saved; hit = true; break; } }
         if(!hit) l.push(saved);
         state[key] = l;
-        if(isFin) state.finSel = saved.id; else state.monthSel = saved.id;
+        if(isFin) { state.finSel = saved.id; state.finEdit = ''; } else { state.monthSel = saved.id; state.monthEdit = ''; }
         $(p + 'Card').hidden = true; renderBoard(kind);
         $(p + 'Ok').textContent = (isFin ? '재정보고 자료실' : '자료실') + ' 글을 서버에 저장했습니다 — 홈페이지 교회 자료실에 바로 올라갑니다. (' + fmtDot(saved.date) + ' · ' + saved.title + ')';
       }).catch(function(e){ err.textContent = (e && e.message) || '저장하지 못했습니다.'; })
         .then(function(){ btn.disabled = false; });
     });
     $(p + 'Detail').addEventListener('click', function(e){
+      var eb = e.target.closest('[data-bedit]');
+      if(eb){
+        var eid = eb.getAttribute('data-bedit'), all = boardExtra(kind), found = null;
+        for(var i = 0; i < all.length; i++) if(all[i].id === eid) found = all[i];
+        if(!found) return;
+        state[isFin ? 'finEdit' : 'monthEdit'] = found.id;
+        $(p + 'Card').hidden = false; $(p + 'Err').textContent = ''; $(p + 'Ok').textContent = '';
+        $(p + 'Date').value = found.date || ''; $(p + 'Title').value = found.title || ''; $(p + 'Body').value = found.body || '';
+        var hd = $(p + 'Card').querySelector('.nw-head h3'); if(hd) hd.textContent = (isFin ? '재정보고 자료실' : '자료실') + ' 글 고치기';
+        $(p + 'Card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
       var b = e.target.closest('[data-bdel]'); if(!b) return;
-      if(!isMaster()) return;
       var id = b.getAttribute('data-bdel');
       if(!window.confirm('이 글을 서버에서 지울까요? 홈페이지 교회 자료실에서 내려갑니다.')) return;
       api(isFin ? 'finDelete' : 'monthDelete', { token: state.sess.token, id: id }).then(function(r){
@@ -693,10 +704,8 @@
     }
     $('#bdGate').hidden = true; $('#bdApp').hidden = false;
     $('#bdSess').innerHTML = '<span class="adm-role edu">' + esc(sess.office || sess.grade || '회원') + '</span>' + esc(sess.name || '');
-    /* 새 글 올리기 단추는 마스터(목사님)에게만 — 나머지 회원은 보기만 한다 */
-    var ms = isMaster();
-    ['#bJuboNew', '#bOfferNew', '#bFinNew', '#bMonthNew'].forEach(function(sel){ var el = $(sel); if(el) el.hidden = !ms; });
-    var wnote = $('#bdWriteNote'); if(wnote) wnote.hidden = ms;
+    /* 교회 자료실에 들어올 수 있는 분은 누구나 새 글·고치기·지우기를 한다 (2027-01-02) */
+    ['#bJuboNew', '#bOfferNew', '#bFinNew', '#bMonthNew'].forEach(function(sel){ var el = $(sel); if(el) el.hidden = false; });
     var jobs = [
       loadScript('jubo-data.js').catch(function(){}),
       loadScript('jubo-images.js').catch(function(){}),
